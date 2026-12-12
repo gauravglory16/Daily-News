@@ -1,0 +1,790 @@
+{
+  "_comment": "FICTIONAL SAMPLE DATA - every story, person, figure and link is invented to demonstrate the newsletter layout. Not real news.",
+  "stats": {
+    "candidates": 1234,
+    "sources": 56
+  },
+  "notices": [],
+  "stories": [
+    {
+      "id": "S01",
+      "section": "top_global",
+      "headline": "[Sample] Fictional G20 ministers agree framework on undersea cable security",
+      "country_region": "Global",
+      "category": "Top Global Headlines",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "Finance and digital ministers from a fictional grouping of 20 economies agreed on Thursday to a voluntary framework for protecting undersea internet cables, according to a joint communique published by the meeting's fictional host. The framework commits members to share information about cable incidents within 48 hours, to coordinate repair-ship access, and to run a joint risk assessment by mid-2027. Two members attached statements saying the framework should not be used to restrict trade in telecommunications equipment. No binding enforcement mechanism was announced. Officials described the agreement as a first step, and said detailed technical standards would be negotiated next year by a working group of national cyber agencies.",
+      "background": "Undersea cables carry the overwhelming majority of international internet traffic. In this fictional scenario, several cable faults earlier in the year disrupted connectivity across two regions and prompted calls for coordinated protection.",
+      "why_it_matters": "A shared incident-reporting system could shorten outages that affect banking, cloud services and communications, but the voluntary nature of the deal limits its reach.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Faster repairs reduce the cost of outages for cloud-dependent businesses."
+        },
+        {
+          "area": "International relations",
+          "text": "Reservations from two members show continuing disagreement over technology trade."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australia relies on a small number of international cables, so faster coordinated repairs would matter for business continuity."
+        },
+        {
+          "country": "Nepal",
+          "text": "Nepal's international connectivity runs through neighbouring countries' cable landing points, so regional coordination is relevant."
+        }
+      ],
+      "what_next": "A working group is due to report on technical standards by 30 June 2027 (fictional).",
+      "impact_level": "High",
+      "impact_reason": "Affects critical infrastructure used by most of the world's internet traffic.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Ministers agree cable security framework",
+          "url": "https://example.com/sample/g20-cables",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example News"
+        },
+        {
+          "title": "Joint communique (fictional)",
+          "url": "https://example.com/sample/g20-communique",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Ministry"
+        },
+        {
+          "title": "Cable deal welcomed, with caveats",
+          "url": "https://example.com/sample/g20-cables-2",
+          "kind": "corroborating",
+          "status": "ok",
+          "publisher": "Example Wire"
+        }
+      ],
+      "importance": 9,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Response deadline for incident sharing",
+          "value": "48 hours",
+          "as_of": "11 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-1"
+        }
+      ],
+      "article_ids": [
+        "Asample0001"
+      ]
+    },
+    {
+      "id": "S02",
+      "section": "australia",
+      "headline": "[Sample] Fictional central bank holds cash rate, signals patience on cuts",
+      "country_region": "Australia",
+      "category": "Australia",
+      "event_date": "2026-12-10",
+      "event_time": "2:30 pm AEDT",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "In this fictional example, the Reserve Bank board left the cash rate unchanged at its December meeting, saying underlying inflation was easing but remained above the target band. The board's statement noted that labour-market conditions were still tight and that it wanted to see further evidence of slowing services inflation before considering any reduction. The governor said at a press conference that the board was 'not ruling anything in or out'. Markets had widely expected the hold. The Australian dollar was little changed after the decision, and major banks said they would keep their variable mortgage rates steady.",
+      "background": "Interest rates have been held at elevated levels to bring inflation back into the 2-3 per cent target band. Mortgage holders have faced higher repayments for an extended period.",
+      "why_it_matters": "The decision shapes mortgage repayments, business borrowing costs and the political debate over cost-of-living pressures heading into 2027.",
+      "impacts": [
+        {
+          "area": "Individuals & communities",
+          "text": "No relief yet for variable-rate borrowers."
+        },
+        {
+          "area": "Economy & markets",
+          "text": "Bond yields and the currency were steady because the hold was expected."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The next fictional board meeting is scheduled for February 2027, after the December-quarter inflation release.",
+      "impact_level": "High",
+      "impact_reason": "Directly affects millions of households with mortgages.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Central bank keeps rates on hold",
+          "url": "https://example.com/sample/rba-hold",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example News"
+        },
+        {
+          "title": "Statement by the board (fictional)",
+          "url": "https://example.com/sample/rba-statement",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Central Bank"
+        }
+      ],
+      "importance": 8,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Cash rate target",
+          "value": "3.60% (fictional)",
+          "as_of": "10 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-2"
+        },
+        {
+          "label": "Trimmed mean inflation, annual",
+          "value": "3.1% (fictional)",
+          "as_of": "Sep quarter 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-2"
+        }
+      ],
+      "article_ids": [
+        "Asample0002"
+      ]
+    },
+    {
+      "id": "S03",
+      "section": "australia",
+      "headline": "[Sample] Victorian government announces fictional apprenticeship funding boost",
+      "country_region": "Australia - Victoria",
+      "category": "Australia",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "The Victorian government announced a fictional $150 million package to fund an additional 4,000 apprenticeship places in construction and clean-energy trades over three years. The premier said the program targets shortages identified by industry groups. Employer groups welcomed the funding but said wage subsidies for small businesses were also needed. The opposition said the announcement re-badged existing funding. Applications for training providers open in February.",
+      "background": "Victoria has a large pipeline of housing and infrastructure projects, and industry has warned of skills shortages in several trades.",
+      "why_it_matters": "Skills shortages slow housing construction and raise costs; more apprentices could ease that over time.",
+      "impacts": [
+        {
+          "area": "Business & industry",
+          "text": "Construction firms may gain access to more trainees from 2027."
+        },
+        {
+          "area": "Government & policy",
+          "text": "The opposition disputes how much of the money is new."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "Training providers can apply from February 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Relevant to housing supply but small relative to the overall shortage.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Funding for 4,000 apprenticeships",
+          "url": "https://example.com/sample/vic-apprentices",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Melbourne News"
+        }
+      ],
+      "importance": 7,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "New apprenticeship places",
+          "value": "4,000 (fictional)",
+          "as_of": "11 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-3"
+        }
+      ],
+      "article_ids": [
+        "Asample0003"
+      ]
+    },
+    {
+      "id": "S04",
+      "section": "nepal",
+      "headline": "[Sample] Fictional central bank report shows remittance inflows rising",
+      "country_region": "Nepal",
+      "category": "Nepal",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional monthly report from Nepal's central bank shows remittance inflows grew in the first four months of the fiscal year compared with the same period a year earlier, driven by workers in the Gulf states and Malaysia. The report says foreign-exchange reserves are sufficient to cover more than 12 months of imports. Officials attributed the growth to more workers leaving for foreign employment and to exchange-rate movements. Economists quoted in the report cautioned that heavy reliance on remittances leaves the economy vulnerable to conditions in destination countries.",
+      "background": "Remittances are equivalent to roughly a quarter of Nepal's GDP and are a major source of foreign currency and household income.",
+      "why_it_matters": "Strong remittances support household consumption and the balance of payments, but also reflect limited job opportunities at home.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Higher reserves support the currency peg and import capacity."
+        },
+        {
+          "area": "Individuals & communities",
+          "text": "Many families depend on income from relatives abroad."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australia hosts a large Nepali student and worker community, a growing source of remittances."
+        }
+      ],
+      "what_next": "The next monthly report is expected in mid-January 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Remittances are central to Nepal's economy.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Remittance inflows rise",
+          "url": "https://example.com/sample/nrb-remit",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Kathmandu Daily"
+        },
+        {
+          "title": "Current macroeconomic situation report (fictional)",
+          "url": "https://example.com/sample/nrb-report",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Central Bank of Nepal"
+        }
+      ],
+      "importance": 6,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Import cover from reserves",
+          "value": "12.4 months (fictional)",
+          "as_of": "mid-Nov 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-4"
+        }
+      ],
+      "article_ids": [
+        "Asample0004"
+      ]
+    },
+    {
+      "id": "S05",
+      "section": "nepal",
+      "headline": "[Sample] Fictional parliamentary committee summons officials over road contract delays",
+      "country_region": "Nepal",
+      "category": "Nepal",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional parliamentary committee has asked senior roads department officials to explain delays on several highway contracts, according to a report in a Kathmandu newspaper. Committee members alleged that some contractors had received time extensions without penalties. The department has not yet responded publicly. The hearing is scheduled for next week.",
+      "background": "Delayed infrastructure contracts have been a recurring governance concern, raising costs and affecting travel times.",
+      "why_it_matters": "Parliamentary scrutiny could lead to penalties or contract cancellations, but the allegations have not been tested.",
+      "impacts": [
+        {
+          "area": "Government & policy",
+          "text": "Could prompt tighter contract enforcement rules."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The committee hearing is scheduled for 18 December 2026 (fictional).",
+      "impact_level": "Low",
+      "impact_reason": "Governance issue with limited immediate national impact.",
+      "verification": "Single-source report",
+      "sources": [
+        {
+          "title": "Committee to question roads officials",
+          "url": "https://example.com/sample/np-roads",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Kathmandu Daily"
+        }
+      ],
+      "importance": 10,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "ongoing",
+      "key_figures": [],
+      "article_ids": [
+        "Asample0005"
+      ]
+    },
+    {
+      "id": "S06",
+      "section": "united_states",
+      "headline": "[Sample] Fictional Senate committee advances AI safety disclosure bill",
+      "country_region": "United States",
+      "category": "United States",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional Senate committee voted 14-9 to advance a bill requiring developers of the largest AI models to publish safety testing summaries before release. Supporters said the bill increases transparency; opponents argued it could burden smaller companies and duplicate existing voluntary commitments. Several technology companies issued statements supporting the goal while asking for changes to the definition of covered models. The bill now goes to the full Senate, where its timing is uncertain.",
+      "background": "Federal AI legislation has moved slowly, with most current rules coming from executive actions and state laws.",
+      "why_it_matters": "If passed, it would create the first federal disclosure requirement for frontier AI models.",
+      "impacts": [
+        {
+          "area": "Technology & society",
+          "text": "Would require public safety summaries for the largest models."
+        },
+        {
+          "area": "Business & industry",
+          "text": "Compliance costs depend on which models are covered."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australian policymakers watching US approaches as they consider their own AI guardrails."
+        }
+      ],
+      "what_next": "No date has been set for a full Senate vote.",
+      "impact_level": "Medium",
+      "impact_reason": "First step toward federal AI disclosure rules, but passage is uncertain.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Senate panel advances AI bill",
+          "url": "https://example.com/sample/us-ai-bill",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Capitol News"
+        },
+        {
+          "title": "AI bill clears committee",
+          "url": "https://example.com/sample/us-ai-bill-2",
+          "kind": "corroborating",
+          "status": "ok",
+          "publisher": "Example Wire"
+        }
+      ],
+      "importance": 9,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [],
+      "article_ids": [
+        "Asample0006"
+      ]
+    },
+    {
+      "id": "S07",
+      "section": "science",
+      "headline": "[Sample] Fictional study links coastal wetland restoration to higher fish stocks",
+      "country_region": "Global",
+      "category": "Science & Research",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional peer-reviewed study published this week analysed 120 coastal wetland restoration projects and found that fish populations in nearby waters were on average 20 per cent higher after ten years than at comparable unrestored sites. The authors caution that results varied widely and that the study was observational. They call for longer-term monitoring and standardised measurements.",
+      "background": "Coastal wetlands such as mangroves and salt marshes act as nurseries for many fish species and store large amounts of carbon.",
+      "why_it_matters": "The findings support restoration as both a climate and food-security measure, though the evidence is not yet conclusive.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Potential benefits for commercial and subsistence fisheries."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "No scheduled next steps were reported.",
+      "impact_level": "Low",
+      "impact_reason": "Useful evidence, but observational and not yet replicated.",
+      "verification": "Single-source report",
+      "sources": [
+        {
+          "title": "Restored wetlands linked to more fish",
+          "url": "https://example.com/sample/wetlands-study",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Science Journal"
+        }
+      ],
+      "importance": 8,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Average fish population increase",
+          "value": "20% (fictional)",
+          "as_of": "Study published Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-7"
+        }
+      ],
+      "article_ids": [
+        "Asample0007"
+      ]
+    },
+    {
+      "id": "S08",
+      "section": "technology",
+      "headline": "[Sample] Fictional chipmaker reports record data-centre revenue",
+      "country_region": "United States",
+      "category": "Technology & Artificial Intelligence",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional chipmaker reported quarterly revenue above analyst expectations, driven by demand for data-centre processors used to train and run AI models. The company said supply constraints would ease next year. Shares rose in after-hours trading. Analysts noted that a small number of cloud providers account for most of the demand.",
+      "background": "Demand for AI computing has driven rapid growth in data-centre spending by large technology companies.",
+      "why_it_matters": "Results are a barometer for AI investment and influence technology share prices globally.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Technology indices often move on results from major AI suppliers."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The company will hold an investor day in March 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Signals continuing heavy investment in AI infrastructure.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Chipmaker beats forecasts on AI demand",
+          "url": "https://example.com/sample/chip-earnings",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Business Daily"
+        }
+      ],
+      "importance": 7,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Quarterly data-centre revenue",
+          "value": "US$40.2 billion (fictional)",
+          "as_of": "Quarter ended Nov 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-8"
+        }
+      ],
+      "article_ids": [
+        "Asample0008"
+      ]
+    },
+    {
+      "id": "S09",
+      "section": "cybersecurity",
+      "headline": "[Sample] Fictional national cyber agency warns of actively exploited VPN flaw",
+      "country_region": "Global",
+      "category": "Cybersecurity",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional national cybersecurity agency issued an advisory warning that a vulnerability in a widely used VPN appliance is being actively exploited. The vendor has released a patch and the agency urged organisations to apply it immediately and check for signs of compromise. The advisory lists indicators of compromise and says attackers have targeted government and healthcare networks.",
+      "background": "VPN appliances sit at the edge of corporate networks, making flaws in them a common entry point for attackers.",
+      "why_it_matters": "Unpatched systems could give attackers remote access to sensitive networks.",
+      "impacts": [
+        {
+          "area": "Business & industry",
+          "text": "Organisations using the appliance should patch and investigate now."
+        },
+        {
+          "area": "Government & policy",
+          "text": "Government networks are among those reportedly targeted."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australian organisations using the product are advised to follow the same guidance."
+        }
+      ],
+      "what_next": "The agency says it will update the advisory as more information becomes available.",
+      "impact_level": "High",
+      "impact_reason": "Active exploitation of a widely used product.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Agency warns of VPN exploitation",
+          "url": "https://example.com/sample/vpn-advisory",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Security News"
+        },
+        {
+          "title": "Cybersecurity advisory (fictional)",
+          "url": "https://example.com/sample/vpn-advisory-official",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Cyber Agency"
+        }
+      ],
+      "importance": 6,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [],
+      "article_ids": [
+        "Asample0009"
+      ]
+    },
+    {
+      "id": "S10",
+      "section": "business",
+      "headline": "[Sample] Fictional global shares mixed as oil prices fall",
+      "country_region": "Global",
+      "category": "Business & Economy",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "Global share markets ended mixed in this fictional session as oil prices fell on expectations of higher supply next year. Energy stocks declined while technology shares gained. Bond yields were little changed ahead of several central bank meetings next week.",
+      "background": "Oil prices have been volatile this year because of supply decisions by major producers and uncertain demand.",
+      "why_it_matters": "Lower oil prices can ease fuel costs and inflation but hurt energy producers.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Energy sector weakness offset technology gains."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "Several central banks meet next week (fictional).",
+      "impact_level": "Low",
+      "impact_reason": "Routine market movement with modest implications.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Markets mixed as oil slides",
+          "url": "https://example.com/sample/markets",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Business Daily"
+        }
+      ],
+      "importance": 10,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Brent crude",
+          "value": "US$68.40 a barrel, -2.1% (fictional)",
+          "as_of": "11 Dec 2026 close",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-10"
+        }
+      ],
+      "article_ids": [
+        "Asample0010"
+      ]
+    },
+    {
+      "id": "S11",
+      "section": "sports",
+      "headline": "[Sample] Fictional Nepal cricket team wins T20 series decider",
+      "country_region": "Nepal",
+      "category": "Sports",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "Nepal's men's cricket team won a fictional three-match T20 series 2-1 after chasing down a target of 158 in the final over of the deciding match in Kathmandu. The captain praised the team's middle order. The win lifts Nepal's standing ahead of a regional qualifying tournament next year.",
+      "background": "Nepal has built a strong cricket following and has been seeking more matches against higher-ranked teams.",
+      "why_it_matters": "Series wins strengthen the case for more international fixtures and funding.",
+      "impacts": [
+        {
+          "area": "Individuals & communities",
+          "text": "Cricket has a large and growing fan base in Nepal."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The regional qualifying tournament begins in February 2027 (fictional).",
+      "impact_level": "Low",
+      "impact_reason": "Sporting result with national interest.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Nepal clinch T20 series",
+          "url": "https://example.com/sample/nepal-cricket",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Sports Desk"
+        }
+      ],
+      "importance": 9,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Winning target chased",
+          "value": "158 (fictional)",
+          "as_of": "11 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-11"
+        }
+      ],
+      "article_ids": [
+        "Asample0011"
+      ]
+    }
+  ],
+  "editorial": {
+    "executive_summary": "THIS IS A FICTIONAL SAMPLE. Today's briefing is led by an invented agreement on undersea cable security, which shows how a real edition opens with the most consequential international story. In Australia, the fictional central bank held rates and signalled patience, while Victoria announced new apprenticeship funding. Nepal's sample coverage includes remittance data and parliamentary scrutiny of road contracts. In the United States, a fictional AI disclosure bill advanced. Cybersecurity teams should note a fictional advisory about an actively exploited VPN flaw.\n\nNone of the events, people, figures or links in this sample are real.",
+    "top_developments": [
+      {
+        "story_id": "S01",
+        "why_it_matters": "Critical internet infrastructure protection (fictional).",
+        "headline": "[Sample] Fictional G20 ministers agree framework on undersea cable security",
+        "anchor": "story-S01",
+        "url": "https://example.com/sample/g20-cables"
+      },
+      {
+        "story_id": "S02",
+        "why_it_matters": "Mortgage holders get no relief yet (fictional).",
+        "headline": "[Sample] Fictional central bank holds cash rate, signals patience on cuts",
+        "anchor": "story-S02",
+        "url": "https://example.com/sample/rba-hold"
+      },
+      {
+        "story_id": "S09",
+        "why_it_matters": "Organisations need to patch now (fictional).",
+        "headline": "[Sample] Fictional national cyber agency warns of actively exploited VPN flaw",
+        "anchor": "story-S09",
+        "url": "https://example.com/sample/vpn-advisory"
+      },
+      {
+        "story_id": "S06",
+        "why_it_matters": "First step toward federal AI disclosure rules (fictional).",
+        "headline": "[Sample] Fictional Senate committee advances AI safety disclosure bill",
+        "anchor": "story-S06",
+        "url": "https://example.com/sample/us-ai-bill"
+      },
+      {
+        "story_id": "S04",
+        "why_it_matters": "Remittances underpin Nepal's economy (fictional).",
+        "headline": "[Sample] Fictional central bank report shows remittance inflows rising",
+        "anchor": "story-S04",
+        "url": "https://example.com/sample/nrb-remit"
+      }
+    ],
+    "biggest_issue": {
+      "title": "[Sample] Security of global digital infrastructure",
+      "explanation": "In this fictional example, the cable framework and the VPN advisory both point to the same theme: the systems that carry the world's data are under pressure, and governments are only starting to coordinate. Watch whether the voluntary framework gains binding commitments.",
+      "story_id": "S01",
+      "headline": "[Sample] Fictional G20 ministers agree framework on undersea cable security",
+      "anchor": "story-S01",
+      "url": "https://example.com/sample/g20-cables"
+    },
+    "what_to_watch": [
+      {
+        "item": "Whether organisations patch the fictional VPN flaw before wider exploitation",
+        "story_id": "S09",
+        "headline": "[Sample] Fictional national cyber agency warns of actively exploited VPN flaw",
+        "anchor": "story-S09",
+        "url": "https://example.com/sample/vpn-advisory"
+      },
+      {
+        "item": "Market reaction to lower oil prices ahead of central bank meetings",
+        "story_id": "S10",
+        "headline": "[Sample] Fictional global shares mixed as oil prices fall",
+        "anchor": "story-S10",
+        "url": "https://example.com/sample/markets"
+      },
+      {
+        "item": "Nepal's parliamentary hearing on road contract delays",
+        "story_id": "S05",
+        "headline": "[Sample] Fictional parliamentary committee summons officials over road contract delays",
+        "anchor": "story-S05",
+        "url": "https://example.com/sample/np-roads"
+      }
+    ],
+    "upcoming_events": [
+      {
+        "date": "18 Dec 2026",
+        "event": "Nepal parliamentary committee hearing on road contracts (fictional)",
+        "story_id": "S05",
+        "headline": "[Sample] Fictional parliamentary committee summons officials over road contract delays",
+        "anchor": "story-S05",
+        "url": "https://example.com/sample/np-roads"
+      },
+      {
+        "date": "Feb 2027",
+        "event": "Next central bank board meeting (fictional)",
+        "story_id": "S02",
+        "headline": "[Sample] Fictional central bank holds cash rate, signals patience on cuts",
+        "anchor": "story-S02",
+        "url": "https://example.com/sample/rba-hold"
+      },
+      {
+        "date": "30 Jun 2027",
+        "event": "Cable security working group report due (fictional)",
+        "story_id": "S01",
+        "headline": "[Sample] Fictional G20 ministers agree framework on undersea cable security",
+        "anchor": "story-S01",
+        "url": "https://example.com/sample/g20-cables"
+      }
+    ],
+    "technology_watch": [
+      {
+        "company": "NVIDIA-style chipmaker (fictional)",
+        "update": "Record data-centre revenue on AI demand.",
+        "story_id": "S08",
+        "headline": "[Sample] Fictional chipmaker reports record data-centre revenue",
+        "anchor": "story-S08",
+        "url": "https://example.com/sample/chip-earnings"
+      },
+      {
+        "company": "Other AI & cyber",
+        "update": "Senate panel advances AI disclosure bill; VPN flaw actively exploited.",
+        "story_id": "S06",
+        "headline": "[Sample] Fictional Senate committee advances AI safety disclosure bill",
+        "anchor": "story-S06",
+        "url": "https://example.com/sample/us-ai-bill"
+      }
+    ],
+    "key_statistics": [
+      {
+        "label": "Cash rate target",
+        "value": "3.60% (fictional)",
+        "as_of": "10 Dec 2026",
+        "source_title": "Example News",
+        "source_url": "https://example.com/sample/fig-2",
+        "story_id": "S02",
+        "context": "Unchanged",
+        "anchor": "story-S02"
+      },
+      {
+        "label": "Trimmed mean inflation, annual",
+        "value": "3.1% (fictional)",
+        "as_of": "Sep quarter 2026",
+        "source_title": "Example News",
+        "source_url": "https://example.com/sample/fig-2",
+        "story_id": "S02",
+        "context": "Still above target",
+        "anchor": "story-S02"
+      },
+      {
+        "label": "Import cover from reserves",
+        "value": "12.4 months (fictional)",
+        "as_of": "mid-Nov 2026",
+        "source_title": "Example News",
+        "source_url": "https://example.com/sample/fig-4",
+        "story_id": "S04",
+        "context": "Reserve adequacy",
+        "anchor": "story-S04"
+      },
+      {
+        "label": "Brent crude",
+        "value": "US$68.40 a barrel, -2.1% (fictional)",
+        "as_of": "11 Dec 2026 close",
+        "source_title": "Example News",
+        "source_url": "https://example.com/sample/fig-10",
+        "story_id": "S10",
+        "context": "Oil fell on supply outlook",
+        "anchor": "story-S10"
+      }
+    ]
+  }
+}

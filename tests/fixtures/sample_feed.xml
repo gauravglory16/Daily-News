@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Test Feed</title>
+<item><title>Test: Parliament passes &lt;b&gt;budget&lt;/b&gt; bill</title><link>https://www.abc.net.au/news/2026-12-11/budget/1</link>
+<description>&lt;p&gt;The bill passed 80-60.&lt;/p&gt;</description><pubDate>Fri, 11 Dec 2026 20:00:00 GMT</pubDate></item>
+<item><title>Very old item</title><link>https://www.abc.net.au/news/old</link><pubDate>Mon, 01 Jan 2024 00:00:00 GMT</pubDate></item>
+<item><title>No link item</title></item>
+</channel></rss>

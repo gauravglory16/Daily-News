@@ -1,0 +1,301 @@
+# ---------------------------------------------------------------------------
+# Global Daily Intelligence - main configuration
+# Secrets (API keys, passwords, email addresses) are NEVER stored here.
+# They come from environment variables / GitHub Actions Secrets.
+# ---------------------------------------------------------------------------
+
+newsletter:
+  title: "GLOBAL DAILY INTELLIGENCE"
+  subtitle: "Your Daily Briefing on Politics, Technology, Science, Business & the World."
+  timezone: "Australia/Sydney"      # used for the date, edition and reporting period
+  lookback_hours: 24                # news window; override with LOOKBACK_HOURS env or --lookback-hours
+  attach_html_copy: true            # attach the full HTML as a file (useful if Gmail clips a long email)
+  output_dir: "output"
+
+# Sections, in display order. Targets are flexible upper/lower guides, not quotas.
+sections:
+  - key: top_global
+    title: "Top Global Headlines"
+    description: "The most significant international developments of the last 24 hours."
+    target_min: 5
+    target_max: 8
+  - key: australia
+    title: "Australia"
+    description: "Federal, state and territory politics (especially Victoria), economy, RBA and interest rates, employment, immigration and visas, housing, education, health, business, cybersecurity, infrastructure, public safety, environment."
+    target_min: 3
+    target_max: 5
+  - key: nepal
+    title: "Nepal"
+    description: "Federal politics, parties and parliament, elections, policy, economy, Nepal Rastra Bank, foreign employment and remittances, international relations, infrastructure, education, health, tourism, corruption and governance, social issues, technology."
+    target_min: 3
+    target_max: 5
+  - key: united_states
+    title: "United States"
+    description: "White House, Congress and Senate, federal and state politics, economy, inflation and the Federal Reserve, markets, technology companies, immigration and foreign policy, healthcare, education, military."
+    target_min: 3
+    target_max: 5
+  - key: world_politics
+    title: "World Politics & Geopolitics"
+    description: "International relations, diplomacy, conflicts, elections and government decisions (UK, EU, China, India, Japan, South Korea, Russia/Ukraine, Middle East, Africa, Southeast Asia and others)."
+    target_min: 2
+    target_max: 4
+  - key: science
+    title: "Science & Research"
+    description: "Scientific discoveries, medical research, space exploration, climate research, physics, biology and important peer-reviewed studies."
+    target_min: 2
+    target_max: 4
+  - key: technology
+    title: "Technology & Artificial Intelligence"
+    description: "AI developments; OpenAI, Anthropic, Microsoft, Google, Apple, Amazon, Meta, NVIDIA; cloud, software, robotics and emerging technology."
+    target_min: 2
+    target_max: 4
+  - key: cybersecurity
+    title: "Cybersecurity"
+    description: "Major cyberattacks, ransomware, data breaches, vulnerabilities, security advisories and government cybersecurity announcements."
+    target_min: 1
+    target_max: 3
+  - key: business
+    title: "Business & Economy"
+    description: "Global markets, banking, inflation, interest rates, major businesses, trade, investment and economic policy."
+    target_min: 2
+    target_max: 4
+  - key: sports
+    title: "Sports"
+    description: "Cricket, football/soccer, AFL, NRL, basketball, tennis, Formula 1, Olympics; Australian, Nepali and international sport."
+    target_min: 2
+    target_max: 4
+  - key: society
+    title: "Society & Social Issues"
+    description: "Human rights, education, healthcare, migration, employment, community developments and significant social movements."
+    target_min: 1
+    target_max: 3
+  - key: environment
+    title: "Environment & Climate"
+    description: "Climate change, natural disasters, renewable energy, conservation and environmental policy."
+    target_min: 1
+    target_max: 3
+  - key: other
+    title: "Other Important Developments"
+    description: "Significant news that does not fit the other sections."
+    target_min: 0
+    target_max: 4
+
+# Companies tracked in the Technology Watch panel.
+technology_watch:
+  - OpenAI
+  - Anthropic
+  - Microsoft
+  - Google
+  - Apple
+  - Meta
+  - NVIDIA
+  - Amazon
+
+# ---------------------------------------------------------------------------
+# AI provider. Switch provider by adding a class in src/providers/ and
+# registering it in src/providers/__init__.py.
+# ---------------------------------------------------------------------------
+ai:
+  provider: "anthropic"
+  # Server-side refusal fallback ("default" lets the API pick; set to null to disable)
+  fallbacks: "default"
+  request_timeout_seconds: 600
+  max_retries: 3
+  stages:
+    selection:          # picks and groups the day's stories from all candidates
+      model: "claude-opus-5-5"
+      effort: "medium"
+      max_tokens: 32000
+    writing:            # writes each section's full story analysis
+      model: "claude-opus-5-5"
+      effort: "medium"
+      max_tokens: 48000
+    editorial:          # executive summary, top 5, what to watch, statistics, tech watch
+      model: "claude-opus-5-5"
+      effort: "medium"
+      max_tokens: 24000
+  max_candidates_for_selection: 650   # hard cap on headlines sent to the selection stage
+  max_articles_per_story: 3
+  # USD per million tokens, used only for the cost estimate in the run log.
+  pricing:
+    claude-opus-5-5: {input: 4.00, output: 20.00}
+    claude-sonnet-5-5: {input: 2.00, output: 10.00}
+    claude-haiku-5-5: {input: 0.10, output: 0.50}
+
+# ---------------------------------------------------------------------------
+# News collection
+# ---------------------------------------------------------------------------
+collection:
+  user_agent: "GlobalDailyIntelligence/1.0 (personal news briefing; RSS reader)"
+  request_timeout_seconds: 20
+  max_items_per_feed: 40
+  feeds_file: "config/feeds.yaml"
+
+  providers:
+    rss:
+      enabled: true
+    gdelt:
+      enabled: true
+      min_seconds_between_requests: 6   # GDELT asks for at most 1 request per 5 seconds
+      max_records: 75
+      queries:
+        - {query: "sourcecountry:AS sourcelang:english", region: "Australia"}
+        - {query: "(Nepal OR Kathmandu) sourcelang:english", region: "Nepal"}
+        - {query: "sourcecountry:NP", region: "Nepal"}
+        - {query: "domain:reuters.com", region: "World"}
+        - {query: "domain:apnews.com", region: "World"}
+        - {query: "(\"artificial intelligence\" OR OpenAI OR Anthropic OR NVIDIA) sourcelang:english", region: "World"}
+        - {query: "(ransomware OR \"data breach\" OR cyberattack) sourcelang:english", region: "World"}
+    newsapi:
+      enabled: true                    # only used when NEWS_API_KEY is set
+      # Note: NewsAPI's free Developer plan has limits (e.g. delayed articles,
+      # 100 requests/day). The system works fine without it.
+      top_headlines:
+        - {country: "au", region: "Australia"}
+        - {country: "us", region: "United States"}
+        - {category: "technology", country: "us", region: "World"}
+        - {category: "science", country: "us", region: "World"}
+      everything:
+        - {q: "Nepal", region: "Nepal"}
+        - {q: "\"Reserve Bank of Australia\" OR RBA", region: "Australia"}
+
+# ---------------------------------------------------------------------------
+# De-duplication & history
+# ---------------------------------------------------------------------------
+dedup:
+  title_similarity_threshold: 86     # 0-100 (rapidfuzz token_set_ratio)
+  history_retention_days: 21         # previously-sent articles are never sent again as new
+  require_publish_date: false        # if true, undated articles are discarded
+
+history:
+  processed_articles_file: "data/processed_articles.json"
+  story_tracker_file: "data/story_tracker.json"
+  run_history_file: "data/run_history.json"
+  tracker_retention_days: 30         # ongoing stories without updates are closed after this
+  max_tracked_stories: 60
+  max_run_history: 200
+
+# ---------------------------------------------------------------------------
+# Article text extraction (gives the AI the article body, not just the headline)
+# ---------------------------------------------------------------------------
+fetching:
+  enabled: true
+  max_chars_per_article: 3500
+  concurrency: 6
+  timeout_seconds: 15
+
+# ---------------------------------------------------------------------------
+# Link validation
+# ---------------------------------------------------------------------------
+validation:
+  check_links: true
+  timeout_seconds: 12
+  concurrency: 8
+  # Official / primary-source domains: links to these found inside articles
+  # are offered to the AI as "official sources".
+  official_domain_suffixes:
+    - ".gov"
+    - ".gov.au"
+    - ".gov.np"
+    - ".gov.uk"
+    - ".gc.ca"
+    - ".govt.nz"
+    - ".mil"
+    - ".europa.eu"
+    - ".un.org"
+    - ".who.int"
+    - ".imf.org"
+    - ".worldbank.org"
+    - ".oecd.org"
+    - "rba.gov.au"
+    - "nrb.org.np"
+    - "federalreserve.gov"
+    - "parliament.uk"
+    - "aph.gov.au"
+    - "parliament.vic.gov.au"
+    - "cyber.gov.au"
+    - "cisa.gov"
+    - "ncsc.gov.uk"
+    - "nature.com"
+    - "science.org"
+    - "thelancet.com"
+    - "nejm.org"
+    - "cell.com"
+    - "arxiv.org"
+  blocked_domains:                   # never cited
+    - "news.google.com"
+    - "t.co"
+    - "bit.ly"
+
+# Source reputation tiers (1 = most trusted). Used to rank duplicates and
+# shown to the AI. Unknown domains get tier 3.
+source_tiers:
+  1:
+    - reuters.com
+    - apnews.com
+    - bbc.co.uk
+    - bbc.com
+    - abc.net.au
+    - sbs.com.au
+    - theguardian.com
+    - ft.com
+    - bloomberg.com
+    - npr.org
+    - nytimes.com
+    - washingtonpost.com
+    - kathmandupost.com
+    - rba.gov.au
+    - nrb.org.np
+    - federalreserve.gov
+    - cisa.gov
+    - cyber.gov.au
+    - nature.com
+    - science.org
+  2:
+    - cnbc.com
+    - cnn.com
+    - theaustralian.com.au
+    - theage.com.au
+    - smh.com.au
+    - theconversation.com
+    - thehimalayantimes.com
+    - english.onlinekhabar.com
+    - onlinekhabar.com
+    - setopati.com
+    - myrepublica.nagariknetwork.com
+    - nepalitimes.com
+    - aljazeera.com
+    - news.un.org
+    - arstechnica.com
+    - theverge.com
+    - bleepingcomputer.com
+    - therecord.media
+    - espncricinfo.com
+    - sciencedaily.com
+    - nasa.gov
+    - openai.com
+    - blog.google
+    - blogs.microsoft.com
+    - ncsc.gov.uk
+    - krebsonsecurity.com
+
+# ---------------------------------------------------------------------------
+# Email delivery
+# ---------------------------------------------------------------------------
+email:
+  provider: "smtp"                   # "smtp" or "file" (writes .eml to output/, for testing)
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  use_ssl: true                      # true = SMTPS (465); false = STARTTLS (587)
+  sender_name: "Global Daily Intelligence"
+  max_retries: 3
+
+# ---------------------------------------------------------------------------
+# Schedule guard (see README: "Daylight saving time")
+# The workflow has two UTC cron entries; only the one whose fire time equals
+# this local time actually runs, so delivery stays at the same Sydney time
+# all year round.
+# ---------------------------------------------------------------------------
+schedule:
+  timezone: "Australia/Sydney"
+  run_local_time: "06:30"            # pipeline starts here; email arrives around 7:00 AM

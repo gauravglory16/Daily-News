@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>{{ nl.title }} - {{ nl.date_label }}</title>
+<style>
+  body{margin:0;padding:0;background:#eef0f4;-webkit-text-size-adjust:100%;}
+  table{border-collapse:collapse;}
+  a{color:#0b3d91;}
+  .wrap{width:100%;background:#eef0f4;}
+  .page{width:680px;max-width:680px;background:#ffffff;}
+  .serif{font-family:Georgia,'Times New Roman',Times,serif;}
+  .sans{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;}
+  .masthead{background:#0b1f3a;padding:30px 32px 22px 32px;text-align:center;}
+  .mast-title{font-family:Georgia,'Times New Roman',serif;color:#ffffff;font-size:30px;letter-spacing:4px;font-weight:bold;margin:0;}
+  .mast-sub{font-family:Georgia,serif;color:#d9c27a;font-size:14px;font-style:italic;margin:8px 0 0 0;}
+  .goldrule{height:3px;background:#c9a227;line-height:3px;font-size:0;}
+  .meta{background:#13294b;padding:10px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#cfd6e3;text-align:center;}
+  .meta b{color:#ffffff;}
+  .sample{background:#fff4d6;border:2px dashed #c9a227;padding:14px 18px;margin:18px 32px 0 32px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#6b4e00;}
+  .notice{background:#fdf2f2;border-left:4px solid #b42318;padding:10px 14px;margin:14px 32px 0 32px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#7a1c13;}
+  .block{padding:22px 32px 6px 32px;}
+  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;font-weight:bold;margin:0 0 6px 0;}
+  .h2{font-family:Georgia,serif;font-size:22px;color:#0b1f3a;margin:0 0 12px 0;border-bottom:1px solid #e3e6ec;padding-bottom:8px;}
+  .p{font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#1d2733;margin:0 0 12px 0;}
+  .small{font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5b6573;}
+  .panel{background:#f6f7fa;border:1px solid #e3e6ec;padding:16px 18px;}
+  .issue{background:#0b1f3a;padding:18px 20px;color:#ffffff;}
+  .issue .t{font-family:Georgia,serif;font-size:18px;color:#ffffff;margin:0 0 8px 0;}
+  .issue .x{font-family:Georgia,serif;font-size:15px;line-height:1.55;color:#e4e8f0;margin:0;}
+  .toc a{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#0b3d91;text-decoration:none;}
+  .list{margin:0;padding:0 0 0 18px;}
+  .list li{font-family:Georgia,serif;font-size:15px;line-height:1.55;color:#1d2733;margin:0 0 10px 0;}
+  .list li a{color:#0b1f3a;font-weight:bold;text-decoration:none;}
+  .stat-v{font-family:Georgia,serif;font-size:20px;color:#0b1f3a;font-weight:bold;}
+  .stat-l{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5b6573;}
+  .section-bar{background:#0b1f3a;padding:12px 32px;}
+  .section-bar h2{font-family:Georgia,serif;font-size:20px;color:#ffffff;margin:0;letter-spacing:1px;}
+  .section-bar span{font-family:Helvetica,Arial,sans-serif;font-size:11px;color:#c9a227;letter-spacing:2px;}
+  .story{padding:20px 32px 18px 32px;border-bottom:1px solid #e3e6ec;}
+  .headline{font-family:Georgia,serif;font-size:21px;line-height:1.3;margin:6px 0 8px 0;}
+  .headline a{color:#0b1f3a;text-decoration:none;}
+  .badge{display:inline-block;font-family:Helvetica,Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#ffffff;padding:3px 7px;border-radius:3px;}
+  .tag{display:inline-block;font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#13294b;background:#e9edf5;padding:3px 7px;border-radius:3px;}
+  .facts{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#3b4554;background:#f6f7fa;border-left:3px solid #c9a227;padding:8px 12px;margin:8px 0 12px 0;line-height:1.6;}
+  .label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#0b1f3a;font-weight:bold;margin:14px 0 4px 0;}
+  .sources{font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.7;margin:4px 0 0 0;padding:0 0 0 18px;}
+  .sources a{color:#0b3d91;}
+  .followup{background:#fffaf0;border:1px solid #ecd9a0;padding:8px 12px;font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#5c4400;margin:0 0 10px 0;}
+  .back{font-family:Helvetica,Arial,sans-serif;font-size:11px;}
+  .back a{color:#8a94a6;text-decoration:none;}
+  .footer{background:#0b1f3a;padding:24px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#b9c2d3;}
+  .footer b{color:#ffffff;}
+  @media only screen and (max-width:700px){
+    .page{width:100% !important;}
+    .block,.story{padding-left:18px !important;padding-right:18px !important;}
+    .section-bar,.meta,.footer{padding-left:18px !important;padding-right:18px !important;}
+    .sample,.notice{margin-left:18px !important;margin-right:18px !important;}
+    .mast-title{font-size:22px !important;letter-spacing:2px !important;}
+    .headline{font-size:19px !important;}
+    .stat-cell{display:block !important;width:100% !important;}
+  }
+</style>
+</head>
+<body>
+<table role="presentation" class="wrap" width="100%" bgcolor="#eef0f4" cellpadding="0" cellspacing="0">
+<tr><td align="center" style="padding:16px 8px;">
+<table role="presentation" class="page" width="680" bgcolor="#ffffff" cellpadding="0" cellspacing="0">
+
+  {# ---------------- Masthead ---------------- #}
+  <tr><td class="masthead" bgcolor="#0b1f3a" align="center" style="background:#0b1f3a;padding:30px 32px 22px 32px;">
+    <a name="top" id="top"></a>
+    <p class="mast-title" style="font-family:Georgia,serif;color:#ffffff;font-size:30px;letter-spacing:4px;font-weight:bold;margin:0;">{{ nl.title }}</p>
+    <p class="mast-sub" style="font-family:Georgia,serif;color:#d9c27a;font-size:14px;font-style:italic;margin:8px 0 0 0;">{{ nl.subtitle }}</p>
+  </td></tr>
+  <tr><td class="goldrule" bgcolor="#c9a227" style="height:3px;line-height:3px;font-size:0;">&nbsp;</td></tr>
+  <tr><td class="meta" bgcolor="#13294b" style="padding:10px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#cfd6e3;text-align:center;">
+    <b>{{ nl.date_label }}</b> &nbsp;|&nbsp; Edition <b>{% if nl.is_sample %}SAMPLE{% else %}#{{ nl.edition }}{% endif %}</b> &nbsp;|&nbsp; {{ nl.story_count }} stories<br>
+    Reporting period: {{ nl.period_start }} &ndash; {{ nl.period_end }}
+  </td></tr>
+
+  {% if nl.is_sample %}
+  <tr><td><div class="sample"><b>SAMPLE EDITION - FICTIONAL CONTENT.</b> Every story, figure, name and event in this email is invented to demonstrate the layout. Links point to example.com placeholders. This is not real news.</div></td></tr>
+  {% endif %}
+  {% for n in nl.notices %}
+  <tr><td><div class="notice">{{ n }}</div></td></tr>
+  {% endfor %}
+
+  {# ---------------- Executive summary ---------------- #}
+  {% if nl.executive_summary %}
+  <tr><td class="block">
+    <p class="kicker">Executive Intelligence Summary</p>
+    {% for para in nl.executive_summary | paragraphs %}<p class="p">{{ para }}</p>{% endfor %}
+  </td></tr>
+  {% endif %}
+
+  {% if nl.top_developments %}
+  <tr><td class="block">
+    <p class="kicker">Top {{ nl.top_developments | length }} Developments</p>
+    <ol class="list">
+      {% for t in nl.top_developments %}
+      <li><a href="#{{ t.anchor }}">{{ t.headline }}</a><br><span style="color:#3b4554;">{{ t.why_it_matters }}</span></li>
+      {% endfor %}
+    </ol>
+  </td></tr>
+  {% endif %}
+
+  {% if nl.biggest_issue and nl.biggest_issue.title %}
+  <tr><td class="block">
+    <div class="issue" style="background:#0b1f3a;padding:18px 20px;">
+      <p class="kicker" style="color:#c9a227;">The Biggest Issue to Monitor</p>
+      <p class="t">{{ nl.biggest_issue.title }}</p>
+      <p class="x">{{ nl.biggest_issue.explanation }}{% if nl.biggest_issue.anchor %} <a href="#{{ nl.biggest_issue.anchor }}" style="color:#d9c27a;">Read the story &rarr;</a>{% endif %}</p>
+    </div>
+  </td></tr>
+  {% endif %}
+
+  {# ---------------- Table of contents ---------------- #}
+  <tr><td class="block">
+    <div class="panel toc">
+      <p class="kicker" style="margin-bottom:8px;">In This Edition</p>
+      {% for s in nl.sections %}<a href="#sec-{{ s.key }}">{{ s.title }} ({{ s.stories | length }})</a>{% if not loop.last %} &nbsp;&middot;&nbsp; {% endif %}{% endfor %}
+      {% if nl.key_statistics %} &nbsp;&middot;&nbsp; <a href="#stats">Key Statistics</a>{% endif %}
+      {% if nl.technology_watch %} &nbsp;&middot;&nbsp; <a href="#techwatch">Technology Watch</a>{% endif %}
+      {% if nl.what_to_watch or nl.upcoming_events %} &nbsp;&middot;&nbsp; <a href="#watch">What to Watch</a>{% endif %}
+    </div>
+  </td></tr>
+
+  {# ---------------- Key statistics ---------------- #}
+  {% if nl.key_statistics %}
+  <tr><td class="block"><a name="stats" id="stats"></a>
+    <p class="kicker">Key Statistics &amp; Figures</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      {% for row in nl.key_statistics | batch(2) %}
+      <tr>
+        {% for f in row %}
+        <td class="stat-cell" width="50%" valign="top" style="padding:0 6px 12px 0;">
+          <div class="panel" style="padding:12px 14px;">
+            <div class="stat-v">{{ f.value }}</div>
+            <div class="stat-l"><b>{{ f.label }}</b>{% if f.context %} &ndash; {{ f.context }}{% endif %}</div>
+            <div class="small">As of {{ f.as_of or "date not stated" }} &middot; Source: <a href="{{ f.source_url }}">{{ f.source_title }}</a></div>
+          </div>
+        </td>
+        {% endfor %}
+        {% if row | length < 2 %}<td class="stat-cell" width="50%">&nbsp;</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </table>
+  </td></tr>
+  {% endif %}
+
+  {# ---------------- Sections & stories ---------------- #}
+  {% for section in nl.sections %}
+  <tr><td style="padding-top:14px;"><a name="sec-{{ section.key }}" id="sec-{{ section.key }}"></a></td></tr>
+  <tr><td class="section-bar" bgcolor="#0b1f3a" style="background:#0b1f3a;padding:12px 32px;">
+    <span>SECTION {{ loop.index }}</span>
+    <h2 style="font-family:Georgia,serif;font-size:20px;color:#ffffff;margin:0;letter-spacing:1px;">{{ section.title }}</h2>
+  </td></tr>
+  {% for s in section.stories %}
+  <tr><td class="story"><a name="story-{{ s.id }}" id="story-{{ s.id }}"></a>
+    {% if s.impact_level %}<span class="badge" style="background:{{ impact_colour(s.impact_level) }};">{{ s.impact_level }} impact</span>{% endif %}
+    {% if s.verification %}<span class="tag">{{ s.verification }}</span>{% endif %}
+    {% if s.follow_up_of %}<span class="tag" style="background:#fff0c2;">Follow-up</span>{% endif %}
+    <h3 class="headline"><a href="{{ s.primary_url }}">{{ s.headline }}</a></h3>
+
+    <div class="facts">
+      <b>Country/Region:</b> {{ s.country_region or "Not stated" }} &nbsp;|&nbsp; <b>Category:</b> {{ s.category }}<br>
+      <b>Event date:</b> {{ s.event_date or "Not stated" }}{% if s.event_time %}, {{ s.event_time }}{% endif %}
+      &nbsp;|&nbsp; <b>Published:</b> {{ s.published_date or "Not stated" }}
+      {% if s.date_note %}<br><i>{{ s.date_note }}</i>{% endif %}
+    </div>
+
+    {% if s.what_changed %}<div class="followup"><b>What has changed:</b> {{ s.what_changed }}</div>{% endif %}
+
+    {% if s.what_happened %}
+    <p class="label">What happened?</p>
+    {% for para in s.what_happened | paragraphs %}<p class="p">{{ para }}</p>{% endfor %}
+    {% endif %}
+    {% if s.background %}
+    <p class="label">Background / context</p>
+    {% for para in s.background | paragraphs %}<p class="p">{{ para }}</p>{% endfor %}
+    {% endif %}
+    {% if s.why_it_matters %}
+    <p class="label">Why does it matter?</p>
+    {% for para in s.why_it_matters | paragraphs %}<p class="p">{{ para }}</p>{% endfor %}
+    {% endif %}
+    {% if s.impacts %}
+    <p class="label">Impact and implications</p>
+    <ul class="list" style="padding-left:18px;">
+      {% for i in s.impacts %}<li style="font-size:15px;"><b>{{ i.area }}:</b> {{ i.text }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if s.country_impact %}
+    <p class="label">What it means for Australia, Nepal &amp; the US</p>
+    <ul class="list" style="padding-left:18px;">
+      {% for c in s.country_impact %}<li style="font-size:15px;"><b>{{ c.country }}:</b> {{ c.text }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if s.impact_reason %}<p class="small"><b>Impact rating ({{ s.impact_level }}):</b> {{ s.impact_reason }} <i>(Editorial assessment, not an objective measurement.)</i></p>{% endif %}
+    {% if s.what_next %}
+    <p class="label">What happens next?</p>
+    <p class="p">{{ s.what_next }}</p>
+    {% endif %}
+    {% if s.key_figures %}
+    <p class="small">{% for f in s.key_figures %}<b>{{ f.label }}:</b> {{ f.value }} (as of {{ f.as_of or "n/s" }}, <a href="{{ f.source_url }}">{{ f.source_title }}</a>){% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+    {% endif %}
+
+    <p class="label">Sources / Read the full story</p>
+    <ul class="sources">
+      {% for l in s.sources %}
+      <li><a href="{{ l.url }}">{% if l.publisher %}{{ l.publisher }}: {% endif %}{{ l.title }}</a>{% if l.kind == "official" %} <span class="small">(official / primary source)</span>{% elif l.kind == "corroborating" %} <span class="small">(additional reporting)</span>{% endif %}{% if l.status == "restricted" %} <span class="small">(may require subscription)</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <p class="back"><a href="#top">&uarr; Back to top</a></p>
+  </td></tr>
+  {% endfor %}
+  {% endfor %}
+
+  {# ---------------- Technology watch ---------------- #}
+  {% if nl.technology_watch %}
+  <tr><td class="block"><a name="techwatch" id="techwatch"></a>
+    <p class="kicker">Technology Watch</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="panel">
+      {% for t in nl.technology_watch %}
+      <tr><td valign="top" style="padding:8px 12px;border-bottom:1px solid #e3e6ec;width:120px;" class="sans"><b style="color:#0b1f3a;font-size:13px;">{{ t.company }}</b></td>
+          <td style="padding:8px 12px;border-bottom:1px solid #e3e6ec;" class="sans"><span style="font-size:14px;color:#1d2733;">{{ t.update }}</span> <a href="#{{ t.anchor }}" style="font-size:12px;">More &rarr;</a></td></tr>
+      {% endfor %}
+    </table>
+  </td></tr>
+  {% endif %}
+
+  {# ---------------- What to watch & upcoming ---------------- #}
+  {% if nl.what_to_watch or nl.upcoming_events %}
+  <tr><td class="block"><a name="watch" id="watch"></a>
+    {% if nl.what_to_watch %}
+    <p class="kicker">What to Watch Today</p>
+    <ul class="list">
+      {% for w in nl.what_to_watch %}<li>{{ w.item }} <a href="#{{ w.anchor }}" style="font-weight:normal;font-size:13px;">(story)</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if nl.upcoming_events %}
+    <p class="kicker" style="margin-top:14px;">Upcoming Important Events</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      {% for e in nl.upcoming_events %}
+      <tr><td valign="top" style="padding:6px 10px 6px 0;width:110px;" class="sans"><b style="font-size:13px;color:#0b1f3a;">{{ e.date }}</b></td>
+          <td style="padding:6px 0;" class="serif"><span style="font-size:15px;color:#1d2733;">{{ e.event }}</span> <a href="#{{ e.anchor }}" style="font-size:12px;">(story)</a></td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </td></tr>
+  {% endif %}
+
+  {# ---------------- Footer ---------------- #}
+  <tr><td style="padding-top:20px;"></td></tr>
+  <tr><td class="goldrule" bgcolor="#c9a227" style="height:3px;line-height:3px;font-size:0;">&nbsp;</td></tr>
+  <tr><td class="footer" bgcolor="#0b1f3a" style="background:#0b1f3a;padding:24px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#b9c2d3;">
+    <p style="margin:0 0 10px 0;"><b>Source methodology.</b> Stories are discovered from {{ methodology_sources }}, covering the reporting period above. Duplicate and previously reported articles are removed, then an AI model (Claude) selects the most significant developments and summarises them using only the text of the collected articles. Every link points to an article that was actually collected; links are checked before sending. Impact ratings are editorial assessments, not objective measurements.</p>
+    <p style="margin:0 0 10px 0;"><b>Disclaimer.</b> This briefing is generated automatically and may contain errors or omissions. Summaries can simplify complex events, and developing stories may change after publication. Always consult the original sources before relying on any information, particularly for financial, legal, health or travel decisions. Copyright in linked articles belongs to their publishers.</p>
+    <p style="margin:0;color:#8a94a6;">{{ nl.title }} &middot; Edition #{{ nl.edition }} &middot; {{ nl.local_date }} ({{ tz }}){% if nl.stats.candidates %} &middot; {{ nl.stats.candidates }} articles reviewed from {{ nl.stats.sources }} sources{% endif %}</p>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

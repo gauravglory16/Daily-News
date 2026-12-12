@@ -1,0 +1,116 @@
+name: Daily News Briefing
+
+on:
+  schedule:
+    # GitHub cron is UTC only. Two slots cover Sydney daylight saving:
+    #   19:30 UTC = 06:30 AEDT (summer, UTC+11)
+    #   20:30 UTC = 06:30 AEST (winter, UTC+10)
+    # The schedule guard step lets only the slot that is 06:30 in Sydney run,
+    # so the briefing arrives around 7:00 AM all year.
+    - cron: "30 19 * * *"
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send even if today's edition was already sent"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run: build the newsletter but do not email it (download it from the run's artifacts)"
+        type: boolean
+        default: false
+      sample:
+        description: "Send the fictional SAMPLE newsletter (tests email setup, no AI cost)"
+        type: boolean
+        default: false
+      lookback_hours:
+        description: "News window in hours (blank = settings.yaml default, max 168)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # needed to commit the history files in data/
+
+concurrency:
+  group: daily-news-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Daylight-saving schedule guard
+        id: guard
+        if: github.event_name == 'schedule'
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: python -m src.schedule_guard --cron "$CRON"
+
+      - name: Generate and send newsletter
+        id: run
+        if: github.event_name != 'schedule' || steps.guard.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_EMAIL_PASSWORD: ${{ secrets.SENDER_EMAIL_PASSWORD }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          # Inputs are passed as env vars (never interpolated into the script)
+          FORCE_SEND: ${{ inputs.force }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SAMPLE: ${{ inputs.sample }}
+          LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
+        run: python -m src.main
+
+      - name: Upload newsletter and logs
+        if: always() && steps.run.conclusion != 'skipped'
+        uses: actions/upload-artifact@v7
+        with:
+          name: newsletter-${{ github.run_id }}
+          path: |
+            output/*.html
+            output/run.log
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Save history (dedup, follow-ups, run log)
+        if: always() && steps.run.conclusion != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No history changes"
+            exit 0
+          fi
+          git commit -m "chore: update news history $(date -u +%Y-%m-%d) [skip ci]"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase
+          done
+          echo "::warning::Could not push history changes"
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_EMAIL_PASSWORD: ${{ secrets.SENDER_EMAIL_PASSWORD }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: python -m src.notify_failure --reason "The Daily News Briefing workflow failed. Check the run logs."

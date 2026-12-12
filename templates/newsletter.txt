@@ -1,0 +1,71 @@
+{{ nl.title }}
+{{ nl.subtitle }}
+{{ nl.date_label }} | Edition #{{ nl.edition }}
+Reporting period: {{ nl.period_start }} - {{ nl.period_end }}
+{% if nl.is_sample %}
+
+*** SAMPLE EDITION - FICTIONAL CONTENT. Nothing in this email is real news. ***
+{% endif %}
+{% for n in nl.notices %}
+NOTE: {{ n }}
+{% endfor %}
+{% if nl.executive_summary %}
+
+EXECUTIVE SUMMARY
+{{ nl.executive_summary }}
+{% endif %}
+{% if nl.top_developments %}
+
+TOP DEVELOPMENTS
+{% for t in nl.top_developments %}
+{{ loop.index }}. {{ t.headline }} - {{ t.why_it_matters }}
+{% endfor %}
+{% endif %}
+{% if nl.biggest_issue and nl.biggest_issue.title %}
+
+BIGGEST ISSUE TO MONITOR: {{ nl.biggest_issue.title }}
+{{ nl.biggest_issue.explanation }}
+{% endif %}
+{% for section in nl.sections %}
+
+==================== {{ section.title | upper }} ====================
+{% for s in section.stories %}
+
+{{ s.headline }}{% if s.impact_level %} [{{ s.impact_level }} impact]{% endif %}
+
+Country/Region: {{ s.country_region }} | Category: {{ s.category }}
+Event date: {{ s.event_date }}{% if s.event_time %} {{ s.event_time }}{% endif %} | Published: {{ s.published_date }}
+{% if s.what_changed %}What has changed: {{ s.what_changed }}
+{% endif %}
+{% if s.what_happened %}What happened: {{ s.what_happened }}
+{% endif %}
+{% if s.background %}Background: {{ s.background }}
+{% endif %}
+{% if s.why_it_matters %}Why it matters: {{ s.why_it_matters }}
+{% endif %}
+{% for i in s.impacts %}- {{ i.area }}: {{ i.text }}
+{% endfor %}
+{% for c in s.country_impact %}- For {{ c.country }}: {{ c.text }}
+{% endfor %}
+{% if s.what_next %}What happens next: {{ s.what_next }}
+{% endif %}
+Sources:
+{% for l in s.sources %}  - {% if l.publisher %}{{ l.publisher }}: {% endif %}{{ l.title }} <{{ l.url }}>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+{% if nl.what_to_watch %}
+
+WHAT TO WATCH
+{% for w in nl.what_to_watch %}- {{ w.item }}
+{% endfor %}
+{% endif %}
+{% if nl.upcoming_events %}
+
+UPCOMING EVENTS
+{% for e in nl.upcoming_events %}- {{ e.date }}: {{ e.event }}
+{% endfor %}
+{% endif %}
+
+--
+Generated automatically from RSS feeds, GDELT and official sources, summarised by Claude. May contain errors; check the original sources. Impact ratings are editorial assessments.

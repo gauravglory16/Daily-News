@@ -1,0 +1,23 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated output (uploaded as workflow artifacts instead)
+output/*
+!output/.gitkeep
+
+# State file backups
+data/*.corrupt
+data/*.tmp
+
+.DS_Store
+.idea/
+.vscode/
