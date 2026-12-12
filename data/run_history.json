@@ -164,6 +164,16 @@
       "status": "published",
       "duration_s": 211,
       "finished": "2026-12-12T14:04:38.774748+00:00"
+    },
+    {
+      "started": "2026-12-12T20:41:17.845472+00:00",
+      "trigger": "schedule",
+      "github_run_id": "49023711899",
+      "dry_run": false,
+      "local_date": "2026-12-13",
+      "edition": 2,
+      "status": "skipped_already_sent",
+      "finished": "2026-12-12T20:41:17.846313+00:00"
     }
   ]
 }
