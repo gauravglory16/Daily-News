@@ -57,6 +57,32 @@
       "status": "published",
       "duration_s": 163,
       "finished": "2026-12-12T13:32:25.124685+00:00"
+    },
+    {
+      "started": "2026-12-12T13:45:19.331519+00:00",
+      "trigger": "workflow_dispatch",
+      "github_run_id": "48981413256",
+      "dry_run": false,
+      "local_date": "2026-12-13",
+      "edition": 1,
+      "redo": true,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 472,
+        "sources_ok": 51,
+        "sources_failed": 0,
+        "failed": {}
+      },
+      "candidates": 442,
+      "stories": 61,
+      "html_bytes": 136365,
+      "output": "newsletter-2026-12-13.html",
+      "page": "2026-12-13/index.html",
+      "status": "published",
+      "duration_s": 161,
+      "finished": "2026-12-12T13:48:00.024485+00:00"
     }
   ]
 }
