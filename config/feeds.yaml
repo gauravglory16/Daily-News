@@ -21,10 +21,12 @@ feeds:
 
   # ---------------- Nepal ----------------
   - {name: "The Kathmandu Post", url: "https://kathmandupost.com/rss", region: Nepal, section: nepal}
-  - {name: "The Himalayan Times", url: "https://thehimalayantimes.com/feed", region: Nepal, section: nepal}
+  # Disabled: feed URL returned 404 on 12 Dec 2026. Replace with a working URL to re-enable.
+  - {name: "The Himalayan Times", url: "https://thehimalayantimes.com/feed", region: Nepal, section: nepal, enabled: false}
   - {name: "Onlinekhabar English", url: "https://english.onlinekhabar.com/feed", region: Nepal, section: nepal}
   - {name: "Nepali Times", url: "https://nepalitimes.com/feed", region: Nepal, section: nepal}
-  - {name: "Republica", url: "https://myrepublica.nagariknetwork.com/feed", region: Nepal, section: nepal}
+  # Disabled: site blocked automated requests (HTTP 403) on 12 Dec 2026.
+  - {name: "Republica", url: "https://myrepublica.nagariknetwork.com/feed", region: Nepal, section: nepal, enabled: false}
   - {name: "Setopati (Nepali language)", url: "https://www.setopati.com/feed", region: Nepal, section: nepal}
 
   # ---------------- United States ----------------

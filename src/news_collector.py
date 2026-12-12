@@ -177,7 +177,7 @@ class GDELTSource(NewsSource):
             articles.extend(items)
         return articles, report
 
-    @retry(attempts=3, base_delay=6, exceptions=(requests.RequestException, ValueError))
+    @retry(attempts=2, base_delay=15, exceptions=(requests.RequestException, ValueError))
     def _query(self, query: str, hours: int, max_records: int) -> list[dict[str, Any]]:
         params = {
             "query": query,

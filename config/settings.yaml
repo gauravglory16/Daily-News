@@ -157,16 +157,14 @@ collection:
       enabled: true
     gdelt:
       enabled: true
-      min_seconds_between_requests: 6   # GDELT asks for at most 1 request per 5 seconds
+      # GDELT is free but rate-limits shared GitHub runners heavily, so keep
+      # this list short; RSS feeds provide most of the coverage.
+      min_seconds_between_requests: 10
       max_records: 75
       queries:
         - {query: "sourcecountry:AS sourcelang:english", region: "Australia"}
         - {query: "(Nepal OR Kathmandu) sourcelang:english", region: "Nepal"}
-        - {query: "sourcecountry:NP", region: "Nepal"}
-        - {query: "domain:reuters.com", region: "World"}
-        - {query: "domain:apnews.com", region: "World"}
-        - {query: "(\"artificial intelligence\" OR OpenAI OR Anthropic OR NVIDIA) sourcelang:english", region: "World"}
-        - {query: "(ransomware OR \"data breach\" OR cyberattack) sourcelang:english", region: "World"}
+        - {query: "(domain:reuters.com OR domain:apnews.com)", region: "World"}
     newsapi:
       enabled: true                    # only used when NEWS_API_KEY is set
       # Note: NewsAPI's free Developer plan has limits (e.g. delayed articles,
