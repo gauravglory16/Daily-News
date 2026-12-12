@@ -1,1 +1,333 @@
-{"articles": []}
+{
+  "articles": [
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cwj0538ngd21o",
+      "title": "Senate passes funding bill to avert US government shutdown",
+      "story_id": "S01",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/11/us/milwaukee-islamic-center-shooting-mosque.html",
+      "title": "One Killed in ‘Targeted Attack’ at Milwaukee Mosque, Police Say",
+      "story_id": "S02",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/world/live/2026/dec/12/serbia-explosvies-factory-blast-belgrade-baric-explosion-latest-news-updates",
+      "title": "Seven dead and 1,300 injured after huge blasts at Serbian explosives factory – live",
+      "story_id": "S03",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cjr4g9q5k1eko",
+      "title": "Ex-Catalan separatist leader returns to Spain from self-imposed exile",
+      "story_id": "S04",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/world/europe/oldest-person-dies-england.html",
+      "title": "Ethel Caterham, World’s Oldest Person, Dies at 117",
+      "story_id": "S05",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood",
+      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
+      "story_id": "S06",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-12/serbia-belgrade-explosives-factory-huge-blast/107493070",
+      "title": "Mass casualties feared as huge blast rips through Serbian explosives factory",
+      "story_id": "S07",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt",
+      "title": "Heatwave warnings issued across every part of Australia as hot weather intensifies",
+      "story_id": "S08",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-12/victoria-treaty-anniversary-overshadowed-by-wilson-tear-up/107489196",
+      "title": "Treaty body vows to celebrate every anniversary despite Jess Wilson plan",
+      "story_id": "S09",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-12/memorial-bike-ride-raises-concerns-cyclist-safety-canberra/107492362",
+      "title": "Cyclists turn out to honour man killed in 'tragic' Canberra crash",
+      "story_id": "S10",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-12/liberals-win-sunbury-victoria-election/107493222",
+      "title": "Liberal candidate wins Sunbury in Victorian election",
+      "story_id": "S11",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/world/2026/12/12/kyiv-car-bomb-kills-general-25-people-dead-in-insane-bus-strikes",
+      "title": "Kyiv car bomb kills general, 25 people dead in ‘insane’ bus strikes",
+      "story_id": "S12",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible",
+      "title": "Election Commission for May local polls, says March deadline not feasible",
+      "story_id": "S13",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/11/government-orders-ride-hailing-firms-to-ensure-services-at-hospitals-airports",
+      "title": "Government orders ride-hailing firms to ensure services at hospitals, airports",
+      "story_id": "S14",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/11/nepal-s-procurement-laws-favour-chinese-companies-us-envoy-told-government-minister",
+      "title": "Nepal’s procurement laws favour Chinese companies, US envoy told government minister",
+      "story_id": "S15",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/11/shah-says-local-election-date-will-be-announced-soon",
+      "title": "Shah says local election date will be announced soon",
+      "story_id": "S16",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://npr.org/2026/12/12/nx-s1-6073177/senate-passes-stopgap-bill-narrowly-averting-government-shutdown",
+      "title": "Senate passes stopgap bill, narrowly averting government shutdown",
+      "story_id": "S17",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/us/milwaukee-shooting-islamic-center-mosque.html",
+      "title": "What to Know About the Attack on a Milwaukee Mosque",
+      "story_id": "S18",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/us/politics/the-final-midterms-what-to-know-about-louisianas-house-runoffs-on-saturday.html",
+      "title": "The Final Midterms: What to Know About Louisiana’s House Runoffs on Saturday.",
+      "story_id": "S19",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/us/politics/trump-political-appointees-federal-government.html",
+      "title": "Trump Expands Use of Political Appointees Across Federal Government",
+      "story_id": "S20",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/national-security/2026/12/11/trump-appointee-state-department-charged-with-stealing-government-data",
+      "title": "Trump appointee at State Department charged with stealing government data",
+      "story_id": "S21",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html",
+      "title": "Strike on Yemen Prison Kills Dozens, Houthi Health Ministry Says",
+      "story_id": "S22",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/business/2026/dec/12/90bn-of-water-firms-debts-could-be-reclassified-as-uk-governments",
+      "title": "£90bn of water firms’ debts could be reclassified as UK government’s",
+      "story_id": "S23",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c6y4jkvm2lkvo",
+      "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+      "story_id": "S24",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
+      "title": "Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM",
+      "story_id": "S25",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nature.com/articles/d41586-026-04068-x",
+      "title": "US lawmakers block controversial White House science overhaul",
+      "story_id": "S26",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/world/europe/a-company-says-it-has-turned-pigeons-into-drones-scientists-are-crying-foul.html",
+      "title": "A Company Says It Has Turned Pigeons Into Drones. Scientists Are Crying Foul.",
+      "story_id": "S27",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c6y80dn9xkdyo",
+      "title": "Rare bats get £260,000 home renovation to protect species",
+      "story_id": "S28",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/weather/articles/c6ge3pj23qe1o",
+      "title": "Will there be clear skies for the peak of the Geminid meteor shower?",
+      "story_id": "S29",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://npr.org/2026/12/12/nx-s1-6070616/week-in-politics-government-spending-bill-passes-nvidia-ceo-testifies-to-house",
+      "title": "Week in Politics: Government spending bill passes; Nvidia CEO testifies to House",
+      "story_id": "S30",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+      "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
+      "story_id": "S31",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks",
+      "title": "Supermarkets, banks, government departments: Australia reels from a week of relentless cyber-attacks",
+      "story_id": "S32",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/11/trump-orders-accelerated-ai-effort-protect-against-cyberattacks",
+      "title": "Trump orders accelerated effort to use AI to protect against cyberattacks",
+      "story_id": "S33",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks",
+      "title": "Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks",
+      "story_id": "S34",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-12/tasmanian-government-cyber-attack/107493074",
+      "title": "'Personal data not compromised' in Tasmanian government cyber attack",
+      "story_id": "S35",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cwgkl47djn35o",
+      "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+      "story_id": "S36",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/f0e20b05-819b-4aae-bb88-bfa0ab69d0b0?syn-25a6b1a6=1",
+      "title": "Meloni scuppers extension of EU carbon trading system",
+      "story_id": "S37",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/279cd337-c20c-4e8b-ba73-6fc95491b07c?syn-25a6b1a6=1",
+      "title": "US Senate averts shutdown by passing short-term funding bill",
+      "story_id": "S38",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/1f659276-6b8d-47a9-8eab-72d02a3b3b73?syn-25a6b1a6=1",
+      "title": "Trump, Putin and Zelenskyy agree to Ukraine ‘holiday ceasefire’",
+      "story_id": "S39",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://cnbc.com/2026/12/11/passport-data-cyber-hack-altman-gates-royals.html",
+      "title": "Border cybersecurity flaws exposed passport data of Sam Altman, Bill Gates and British royals, U.S. researcher finds",
+      "story_id": "S40",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/ckreglqz01e2o",
+      "title": "Burnham releases list of 54 events showing dealings with Manchester City",
+      "story_id": "S41",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/politics/2026/dec/12/the-key-questions-about-andy-burnhams-meetings-with-manchester-city-officials",
+      "title": "The key questions about Andy Burnham’s meetings with Manchester City officials",
+      "story_id": "S42",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/sport/football/articles/cm93r5p34ld0o",
+      "title": "Man City auditor investigated by finance regulator",
+      "story_id": "S43",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/football/live/2026/dec/12/chelsea-v-london-city-lionesses-womens-super-league-live",
+      "title": "Chelsea v London City Lionesses: Women’s Super League – live",
+      "story_id": "S44",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/environment/2026/dec/12/bee-killing-pesticides-uk-being-approved-wildlife-trusts",
+      "title": "Use of bee-killing pesticides in UK being approved ‘in secret’, campaigners say",
+      "story_id": "S45",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/environment/2026/dec/11/el-nino-rare-creatures-surface-california",
+      "title": "El Niño brings rare sea creatures to the surface in California: ‘The ocean is reorganizing itself’",
+      "story_id": "S46",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/environment/2026/dec/12/female-climate-activists-confirm-rise-in-abuse-as-thunberg-denounces-misogyny",
+      "title": "Female climate activists confirm rise in abuse as Thunberg denounces misogyny",
+      "story_id": "S47",
+      "edition": 1,
+      "sent_at": "2026-12-12T13:27:58.571389+00:00"
+    }
+  ]
+}
