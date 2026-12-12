@@ -80,6 +80,7 @@
   <tr><td class="meta" bgcolor="#13294b" style="padding:10px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#cfd6e3;text-align:center;">
     <b>{{ nl.date_label }}</b> &nbsp;|&nbsp; Edition <b>{% if nl.is_sample %}SAMPLE{% else %}#{{ nl.edition }}{% endif %}</b> &nbsp;|&nbsp; {{ nl.story_count }} stories<br>
     Reporting period: {{ nl.period_start }} &ndash; {{ nl.period_end }}
+    {% if nl.archive_url %}<br><a href="{{ nl.archive_url }}" style="color:#d9c27a;">&larr; All editions</a>{% endif %}
   </td></tr>
 
   {% if nl.is_sample %}
@@ -88,6 +89,10 @@
   {% for n in nl.notices %}
   <tr><td><div class="notice">{{ n }}</div></td></tr>
   {% endfor %}
+
+  {% if nl.mode == "free" %}
+  <tr><td class="block" style="padding-bottom:0;"><p class="small" style="margin:0;">This edition is assembled automatically without AI analysis: stories are ranked by source reputation, how many outlets reported them and how recent they are. Headlines and summaries are the publishers' own; follow the links for the full story.</p></td></tr>
+  {% endif %}
 
   {# ---------------- Executive summary ---------------- #}
   {% if nl.executive_summary %}
@@ -99,7 +104,7 @@
 
   {% if nl.top_developments %}
   <tr><td class="block">
-    <p class="kicker">Top {{ nl.top_developments | length }} Developments</p>
+    <p class="kicker">{% if nl.mode == "free" %}Most-Reported Stories{% else %}Top {{ nl.top_developments | length }} Developments{% endif %}</p>
     <ol class="list">
       {% for t in nl.top_developments %}
       <li><a href="#{{ t.anchor }}">{{ t.headline }}</a><br><span style="color:#3b4554;">{{ t.why_it_matters }}</span></li>
@@ -168,15 +173,15 @@
 
     <div class="facts">
       <b>Country/Region:</b> {{ s.country_region or "Not stated" }} &nbsp;|&nbsp; <b>Category:</b> {{ s.category }}<br>
-      <b>Event date:</b> {{ s.event_date or "Not stated" }}{% if s.event_time %}, {{ s.event_time }}{% endif %}
-      &nbsp;|&nbsp; <b>Published:</b> {{ s.published_date or "Not stated" }}
+      {% if s.event_date %}<b>Event date:</b> {{ s.event_date }}{% if s.event_time %}, {{ s.event_time }}{% endif %}
+      &nbsp;|&nbsp; {% endif %}<b>Published:</b> {{ s.published_date or "Not stated" }}
       {% if s.date_note %}<br><i>{{ s.date_note }}</i>{% endif %}
     </div>
 
     {% if s.what_changed %}<div class="followup"><b>What has changed:</b> {{ s.what_changed }}</div>{% endif %}
 
     {% if s.what_happened %}
-    <p class="label">What happened?</p>
+    <p class="label">{% if nl.mode == "free" %}Summary (from the publisher){% else %}What happened?{% endif %}</p>
     {% for para in s.what_happened | paragraphs %}<p class="p">{{ para }}</p>{% endfor %}
     {% endif %}
     {% if s.background %}
@@ -257,7 +262,7 @@
   <tr><td style="padding-top:20px;"></td></tr>
   <tr><td class="goldrule" bgcolor="#c9a227" style="height:3px;line-height:3px;font-size:0;">&nbsp;</td></tr>
   <tr><td class="footer" bgcolor="#0b1f3a" style="background:#0b1f3a;padding:24px 32px;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#b9c2d3;">
-    <p style="margin:0 0 10px 0;"><b>Source methodology.</b> Stories are discovered from {{ methodology_sources }}, covering the reporting period above. Duplicate and previously reported articles are removed, then an AI model (Claude) selects the most significant developments and summarises them using only the text of the collected articles. Every link points to an article that was actually collected; links are checked before sending. Impact ratings are editorial assessments, not objective measurements.</p>
+    <p style="margin:0 0 10px 0;"><b>Source methodology.</b> Stories are discovered from {{ methodology_sources }}, covering the reporting period above. Duplicate and previously reported articles are removed. {% if nl.mode == "free" %}Stories are then ranked automatically (source reputation, number of outlets reporting, recency); headlines and summaries are the publishers' own and are not rewritten.{% else %}An AI model (Claude) then selects the most significant developments and summarises them using only the text of the collected articles.{% endif %} Every link points to an article that was actually collected; links are checked before sending. {% if nl.mode != "free" %}Impact ratings are editorial assessments, not objective measurements.{% endif %}</p>
     <p style="margin:0 0 10px 0;"><b>Disclaimer.</b> This briefing is generated automatically and may contain errors or omissions. Summaries can simplify complex events, and developing stories may change after publication. Always consult the original sources before relying on any information, particularly for financial, legal, health or travel decisions. Copyright in linked articles belongs to their publishers.</p>
     <p style="margin:0;color:#8a94a6;">{{ nl.title }} &middot; Edition #{{ nl.edition }} &middot; {{ nl.local_date }} ({{ tz }}){% if nl.stats.candidates %} &middot; {{ nl.stats.candidates }} articles reviewed from {{ nl.stats.sources }} sources{% endif %}</p>
   </td></tr>

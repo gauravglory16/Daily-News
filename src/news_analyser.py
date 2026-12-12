@@ -305,25 +305,3 @@ class NewsAnalyser:
                 stats.append({**f, "context": item.get("context", ""), "anchor": f"story-{f['story_id']}"})
         out["key_statistics"] = stats
         return out
-
-
-def build_fallback_digest(settings: Settings, articles: list[Article], per_section: int = 4) -> list[Story]:
-    """Headline-only digest used when the AI is unavailable. No analysis is
-    claimed; every item is the outlet's own headline and summary with its link."""
-    stories: list[Story] = []
-    n = 0
-    for section in settings.sections:
-        picks = [a for a in articles if a.section_hint == section["key"] and a.tier <= 2]
-        picks.sort(key=lambda a: (a.tier, -(a.published.timestamp() if a.published else 0)))
-        for a in picks[:per_section]:
-            n += 1
-            stories.append(Story(
-                id=f"S{n:02d}", section=section["key"], headline=a.title, country_region=a.region_hint,
-                category=section["title"], event_date="Not stated", event_time="",
-                published_date=a.published.strftime("%Y-%m-%d") if a.published else "Not stated",
-                date_note="", what_happened=a.summary or "Summary not available - see the original article.",
-                background="", why_it_matters="", impacts=[], country_impact=[], what_next="",
-                impact_level="", impact_reason="", verification="Unanalysed headline",
-                sources=[SourceLink(title=a.title, url=a.url, publisher=a.source)], article_ids=[a.id],
-            ))
-    return stories

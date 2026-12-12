@@ -6,21 +6,25 @@ on:
     #   19:30 UTC = 06:30 AEDT (summer, UTC+11)
     #   20:30 UTC = 06:30 AEST (winter, UTC+10)
     # The schedule guard step lets only the slot that is 06:30 in Sydney run,
-    # so the briefing arrives around 7:00 AM all year.
+    # so the new page is online around 7:00 AM all year.
     - cron: "30 19 * * *"
     - cron: "30 20 * * *"
   workflow_dispatch:
     inputs:
       force:
-        description: "Send even if today's edition was already sent"
+        description: "Redo today's edition even if it was already published"
         type: boolean
         default: false
       dry_run:
-        description: "Dry run: build the newsletter but do not email it (download it from the run's artifacts)"
+        description: "Dry run: build it but don't publish (download it from the run's artifacts)"
         type: boolean
         default: false
-      sample:
-        description: "Send the fictional SAMPLE newsletter (tests email setup, no AI cost)"
+      use_ai:
+        description: "Use Claude analysis for this run (needs ANTHROPIC_API_KEY, costs a few cents)"
+        type: boolean
+        default: false
+      send_email:
+        description: "Also email this edition (needs the email secrets)"
         type: boolean
         default: false
       lookback_hours:
@@ -29,7 +33,9 @@ on:
         default: ""
 
 permissions:
-  contents: write   # needed to commit the history files in data/
+  contents: write   # commit the dated pages (docs/) and history (data/)
+  pages: write      # deploy to GitHub Pages
+  id-token: write   # required by actions/deploy-pages
 
 concurrency:
   group: daily-news-briefing
@@ -39,6 +45,9 @@ jobs:
   briefing:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -59,10 +68,11 @@ jobs:
           CRON: ${{ github.event.schedule }}
         run: python -m src.schedule_guard --cron "$CRON"
 
-      - name: Generate and send newsletter
+      - name: Build today's edition
         id: run
         if: github.event_name != 'schedule' || steps.guard.outputs.run == 'true'
         env:
+          # All optional in free mode. Needed only if you turn on AI or email.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
@@ -70,42 +80,60 @@ jobs:
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
-          # Inputs are passed as env vars (never interpolated into the script)
+          # Inputs are passed as env vars (never interpolated into the script).
+          # Empty = use config/settings.yaml.
           FORCE_SEND: ${{ inputs.force }}
           DRY_RUN: ${{ inputs.dry_run }}
-          SAMPLE: ${{ inputs.sample }}
+          AI_ENABLED: ${{ inputs.use_ai && 'true' || '' }}
+          SEND_EMAIL: ${{ inputs.send_email && 'true' || '' }}
           LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
         run: python -m src.main
 
-      - name: Upload newsletter and logs
+      - name: Upload edition and logs
         if: always() && steps.run.conclusion != 'skipped'
         uses: actions/upload-artifact@v7
         with:
-          name: newsletter-${{ github.run_id }}
+          name: edition-${{ github.run_id }}
           path: |
             output/*.html
             output/run.log
           retention-days: 30
           if-no-files-found: ignore
 
-      - name: Save history (dedup, follow-ups, run log)
+      - name: Save pages and history to the repository
         if: always() && steps.run.conclusion != 'skipped'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ docs/
           if git diff --cached --quiet; then
-            echo "No history changes"
+            echo "No changes to save"
             exit 0
           fi
-          git commit -m "chore: update news history $(date -u +%Y-%m-%d) [skip ci]"
+          git commit -m "Daily edition $(TZ=Australia/Sydney date +%Y-%m-%d) [skip ci]"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
             git pull --rebase
           done
-          echo "::warning::Could not push history changes"
+          echo "::error::Could not push the new edition"
+          exit 1
 
-      - name: Notify on failure
+      - name: Configure GitHub Pages
+        if: steps.run.outcome == 'success' && inputs.dry_run != true
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        if: steps.run.outcome == 'success' && inputs.dry_run != true
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        if: steps.run.outcome == 'success' && inputs.dry_run != true
+        uses: actions/deploy-pages@v5
+
+      - name: Notify on failure (email, only if configured)
         if: failure()
         env:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}

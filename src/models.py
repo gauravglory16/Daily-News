@@ -103,6 +103,8 @@ class Newsletter:
     key_statistics: list[dict[str, Any]] = field(default_factory=list)
     notices: list[str] = field(default_factory=list)
     is_sample: bool = False
+    mode: str = "ai"                 # "ai" (Claude analysis) or "free" (no AI, publisher summaries)
+    archive_url: str = ""            # link back to the list of editions (web page version)
     stats: dict[str, Any] = field(default_factory=dict)
 
     @property

@@ -41,6 +41,7 @@ def build_newsletter(
     now: datetime | None = None,
     is_sample: bool = False,
     stats: dict[str, Any] | None = None,
+    mode: str = "ai",
 ) -> Newsletter:
     tz = ZoneInfo(settings.timezone)
     local_now = (now or datetime.now(tz)).astimezone(tz)
@@ -68,6 +69,7 @@ def build_newsletter(
         key_statistics=editorial.get("key_statistics", []),
         notices=list(notices or []),
         is_sample=is_sample,
+        mode=mode,
         stats=stats or {},
     )
 

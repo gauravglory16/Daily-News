@@ -2,45 +2,58 @@
 
 *Your Daily Briefing on Politics, Technology, Science, Business & the World.*
 
-An automated news intelligence system that collects the last 24 hours of news from
-reputable sources worldwide, uses Claude to select, verify and analyse the most
-important developments, and emails you a newspaper-style briefing every morning at
-about **7:00 AM Sydney/Melbourne time**. It runs entirely on GitHub Actions, so your
-computer doesn't need to be on.
+An automated news briefing that collects the last 24 hours of news from reputable
+sources worldwide and publishes a newspaper-style page every morning at about
+**7:00 AM Sydney/Melbourne time**, with its own dated link:
 
-- **Coverage:** Australia (with Victoria), Nepal, the United States and the rest of the world, in 13 sections.
-- **Every story** has: headline, country/region, category, event date vs publication date, what happened,
-  background, why it matters, impacts, implications for Australia/Nepal/US, what happens next, an
-  impact rating with its reason, a verification label, and working source links.
-- **Front page:** executive summary, top 5 developments, the biggest issue to monitor, key statistics
-  (each with date and source), Technology Watch, what to watch today and upcoming events.
-- **Memory:** articles already sent are never sent again as new; important ongoing stories are tracked
-  so later editions say *what has changed*.
+- Archive of all editions: **https://gauravglory16.github.io/Daily-News/**
+- One edition: `https://gauravglory16.github.io/Daily-News/YYYY-MM-DD/`
 
-See a rendered example: [`examples/sample_newsletter.html`](examples/sample_newsletter.html)
-(download it and open it in a browser). **All of its content is fictional sample data.**
+It runs entirely on GitHub Actions and GitHub Pages, so your computer doesn't need to be on, and
+**by default it costs nothing**: no AI, no paid APIs, no secrets needed.
+
+### Two modes
+
+| | **Free mode** (default) | **AI mode** (optional) |
+|---|---|---|
+| Cost | $0 | about US$1-2 per month with Claude Haiku 5.5 |
+| Story choice | Rules: source reputation, how many outlets reported it, recency, hard-news keywords | Claude reads all candidates and picks by importance |
+| Story text | Publisher's own headline and summary | Full analysis: what happened, background, why it matters, impacts, what's next |
+| Front page | Most-reported stories, Technology Watch | Executive summary, top 5, biggest issue, key statistics, what to watch, upcoming events |
+| Follow-ups of ongoing stories | No | Yes ("what has changed") |
+
+Both modes de-duplicate stories, never repeat articles from earlier editions, group by section and
+link every item to the original articles. Turn on AI mode with `ai.enabled: true` in
+`config/settings.yaml` (or for a single run, tick **use_ai** when running the workflow manually) and add the
+`ANTHROPIC_API_KEY` secret. Email delivery is also optional (`delivery.send_email`).
+
+Coverage: Australia (with Victoria), Nepal, the United States and the rest of the world, in 13 sections.
+
+An example of an AI-mode edition: [`examples/sample_newsletter.html`](examples/sample_newsletter.html)
+(download and open in a browser). **All of its content is fictional sample data.**
 
 ---
 
 ## 1. Architecture
 
 ```
-            ┌──────────── GitHub Actions (daily cron + manual "Run workflow") ────────────┐
-            │                                                                             │
- RSS feeds ─┤                                                                             │
- GDELT API ─┼─► 1 Collect ─► 2 De-duplicate ─► 3 Select (Claude) ─► 4 Fetch article text  │
- NewsAPI* ──┤   news_collector   news_deduplicator   news_analyser       article_fetcher    │
-            │                                                                             │
-            │   ─► 5 Write each section (Claude) ─► 6 Validate links ─► 7 Front page (Claude)│
-            │        news_analyser                   source_validator      news_analyser   │
-            │                                                                             │
-            │   ─► 8 Render HTML + text (Jinja2) ─► 9 Email (Gmail SMTP) ─► 10 Save history │
-            │        newsletter_generator              email_sender          history → git  │
-            └─────────────────────────────────────────────────────────────────────────────┘
-                                         * optional
+GitHub Actions, every morning (or "Run workflow")
+  1. Collect        RSS feeds, GDELT, NewsAPI*                 news_collector.py
+  2. De-duplicate   same URL / near-identical headlines /      news_deduplicator.py
+                    already used in an earlier edition
+  3. Choose & write FREE: rule-based ranking, publisher text   free_digest.py
+                    AI*:  Claude selects, writes, edits        news_analyser.py
+  4. Check links    remove dead links                          source_validator.py
+  5. Render         HTML page (Jinja2)                         newsletter_generator.py
+  6. Publish        docs/YYYY-MM-DD/ + archive docs/index.html site_publisher.py
+                    -> deployed to GitHub Pages
+  7. Email*         Gmail SMTP                                 email_sender.py
+  8. Save history   data/*.json committed to the repo          history.py
+                                                     * optional
 ```
 
-**How fabrication is prevented.** Claude never writes URLs. Every article gets an id, the model refers to
+**How fabrication is prevented.** In free mode nothing is rewritten: every headline and summary is the
+publisher's own. In AI mode, Claude never writes URLs. Every article gets an id, the model refers to
 sources only by id, and the code maps ids back to the URLs that were actually collected. Anything the model
 returns that doesn't match a collected article (an invented id, URL, statistic source or story reference)
 is discarded. Links are then checked over HTTP; dead links are removed, and a story with no working link is
@@ -57,7 +70,9 @@ interface, so any of them can be swapped without touching the rest.
 | `src/news_collector.py` | RSS/Atom, GDELT DOC API, NewsAPI collectors |
 | `src/news_deduplicator.py` | URL canonicalisation, near-duplicate headlines, already-sent filter |
 | `src/article_fetcher.py` | Article body extraction (trafilatura) and official-source links |
-| `src/news_analyser.py` | The three Claude stages (selection, writing, editorial) |
+| `src/free_digest.py` | Free mode: rule-based ranking and grouping (no AI) |
+| `src/news_analyser.py` | AI mode: the three Claude stages (selection, writing, editorial) |
+| `src/site_publisher.py` | Writes `docs/YYYY-MM-DD/index.html` and the archive `docs/index.html` |
 | `src/prompts.py` | Prompts and JSON schemas |
 | `src/providers/` | AI provider interface + Claude implementation |
 | `src/source_validator.py` | URL safety and link checking |
@@ -66,60 +81,53 @@ interface, so any of them can be swapped without touching the rest.
 | `src/history.py` | Processed articles, story tracker, run history |
 | `src/schedule_guard.py` | Daylight-saving time guard |
 | `src/notify_failure.py` | Failure alert emails |
-| `templates/newsletter.html` / `.txt` | Email templates (HTML + plain-text alternative) |
+| `templates/newsletter.html` / `.txt` | Edition templates (HTML + plain-text for email) |
+| `templates/site_index.html` | Archive page listing every edition by date |
+| `docs/` | The published website (committed by the workflow) |
 | `config/settings.yaml` | All settings (sections, models, sources, schedule, email) |
 | `config/feeds.yaml` | RSS feed list |
 | `data/*.json` | History, committed back to the repo after each run |
-| `.github/workflows/daily_news.yml` | Daily automation |
+| `.github/workflows/daily_news.yml` | Daily automation and GitHub Pages deployment |
 | `.github/workflows/tests.yml` | Unit tests on every push |
 
 ---
 
-## 2. Setup (about 15 minutes)
+## 2. Setup
 
-### Step 1 - Get an Anthropic API key
-1. Sign in at <https://platform.claude.com> (create an account if needed) and add a payment method / credits.
-2. Go to **API Keys → Create Key**, and copy the key (starts with `sk-ant-`).
+### Free mode (default) - about 2 minutes, no accounts or keys
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Settings → Actions → General → Workflow permissions → Read and write permissions → Save.**
+   (The workflow commits each day's page and the history files.)
+3. **Actions → Daily News Briefing → Run workflow** to publish today's edition straight away.
+   When it finishes, the run page shows the site link. After that it runs by itself every morning.
 
-### Step 2 - Create a Gmail App Password
-Gmail requires an App Password for SMTP; your normal password will not work.
-1. Turn on **2-Step Verification** for the Google account that will send the email:
-   <https://myaccount.google.com/security>.
-2. Open <https://myaccount.google.com/apppasswords>, create an app password named e.g. "Daily News",
-   and copy the 16-character password (spaces don't matter).
+GitHub emails you if a run fails (GitHub → Settings → Notifications → Actions).
 
-You can send from and to the same Gmail address.
+> The repository is public, so the pages are public too (anyone with the link can read them). GitHub
+> Pages and Actions are free for public repositories.
 
-### Step 3 - (Optional) NewsAPI key
-The system works well with RSS + GDELT alone (both free). If you want NewsAPI too, register at
-<https://newsapi.org>. Note the free Developer plan has limits (around 100 requests/day, delayed
-articles, and terms that restrict production use), so check that it suits you.
+### Optional: AI mode (Claude analysis)
+1. Create an API key at <https://platform.claude.com> → API Keys, and add some credit. Setting a monthly
+   spend limit there is a good safeguard.
+2. Add it as a repository secret: **Settings → Secrets and variables → Actions → New repository secret**,
+   name `ANTHROPIC_API_KEY`.
+3. Either set `ai.enabled: true` in `config/settings.yaml` (every day), or tick **use_ai** when running the
+   workflow manually (just that run). If the AI fails on a given day, the free edition is published instead.
 
-### Step 4 - Add GitHub Secrets
-In your repository: **Settings → Secrets and variables → Actions → New repository secret**. Add:
+### Optional: email delivery
+Set `delivery.send_email: true` (or tick **send_email** on a manual run) and add these secrets:
 
-| Secret | Required | Value |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | yes | your Anthropic key |
-| `SENDER_EMAIL` | yes | the Gmail address that sends |
-| `SENDER_EMAIL_PASSWORD` | yes* | the 16-character App Password (*or name it `APP_PASSWORD`) |
-| `RECIPIENT_EMAIL` | yes | where the briefing goes (comma-separate several addresses) |
-| `NEWS_API_KEY` | no | NewsAPI key |
-| `NOTIFY_EMAIL` | no | where failure alerts go (defaults to `RECIPIENT_EMAIL`) |
+| Secret | Value |
+|---|---|
+| `SENDER_EMAIL` | the Gmail address that sends |
+| `SENDER_EMAIL_PASSWORD` (or `APP_PASSWORD`) | a Gmail **App Password**: turn on 2-Step Verification, then create one at <https://myaccount.google.com/apppasswords> |
+| `RECIPIENT_EMAIL` | where it goes (comma-separate several) |
+| `NOTIFY_EMAIL` | optional, for failure alerts |
 
-Secrets are never printed: GitHub masks them, and the app also redacts them from its own logs and alerts.
+When email secrets are present, failures are also emailed to you. `NEWS_API_KEY` (optional, <https://newsapi.org>)
+adds NewsAPI as a source; the free plan has limits, and the system works fine without it.
 
-### Step 5 - Allow the workflow to save history
-**Settings → Actions → General → Workflow permissions → Read and write permissions → Save.**
-(The workflow commits `data/*.json` so tomorrow's run knows what was already sent.)
-
-### Step 6 - Test the email (no AI cost)
-**Actions → Daily News Briefing → Run workflow**, tick **"Send the fictional SAMPLE newsletter"**, and run.
-Within a minute or two you should receive an email marked *[SAMPLE]*. If not, open the run's logs.
-
-### Step 7 - Run a real edition
-**Run workflow** again with no boxes ticked. A full run takes roughly 5-15 minutes. The HTML and the log are
-also saved as a downloadable artifact on the run page. After that it runs by itself every morning.
+Secrets are never printed: GitHub masks them, and the app also redacts them from its own logs.
 
 ---
 
@@ -128,13 +136,13 @@ also saved as a downloadable artifact on the run page. After that it runs by its
 GitHub's cron runs in UTC only, and Sydney/Melbourne switch between AEST (UTC+10) and AEDT (UTC+11).
 The workflow therefore has **two** daily triggers, at 19:30 and 20:30 UTC. A guard step
 (`src/schedule_guard.py`) converts the trigger time to `Australia/Sydney` for that day and lets only the one
-that equals **06:30 local** proceed. The pipeline starts at 06:30 and the email typically arrives around
-7:00 AM. This works on DST changeover days too, and is covered by tests that check every day of the year.
+that equals **06:30 local** proceed. The pipeline starts at 06:30 and the new page is
+usually online a few minutes later (comfortably before 7:00 AM in free mode). This works on DST changeover days too, and is covered by tests that check every day of the year.
 
 To change the time, edit `schedule.run_local_time` in `config/settings.yaml` **and** both cron lines (they must
 be the same local time in AEDT and AEST respectively). Note that GitHub may start scheduled jobs late during
 busy periods (often 5-30 minutes); the guard uses the intended time, so a late start still runs. A safety
-check also prevents a second email on the same day (use **"Send even if already sent"** to override).
+check also prevents a second edition on the same day (tick **force** to redo it).
 
 GitHub disables scheduled workflows in repositories with no activity for 60 days. The daily history commit
 counts as activity, so this shouldn't happen, but if the schedule ever stops, re-enable it under **Actions**.
@@ -145,10 +153,11 @@ counts as activity, so this shouldn't happen, but if the schedule ever stops, re
 
 **Actions → Daily News Briefing → Run workflow** offers:
 
-- **Send even if already sent** - generate and send another edition today.
-- **Dry run** - build the newsletter without emailing; download it from the run's artifacts.
-- **Send the fictional SAMPLE newsletter** - tests delivery and the template, no AI cost.
-- **News window in hours** - e.g. `48` after a long weekend (1-168).
+- **force** - rebuild and republish today's edition.
+- **dry_run** - build it without publishing; download it from the run's artifacts.
+- **use_ai** - use Claude analysis for this run only (needs `ANTHROPIC_API_KEY`).
+- **send_email** - also email this run's edition (needs the email secrets).
+- **lookback_hours** - e.g. `48` after a long weekend (1-168).
 
 ### Running locally
 
@@ -158,10 +167,11 @@ pip install -r requirements-dev.txt
 cp .env.example .env            # fill it in; never commit .env
 set -a; source .env; set +a
 
-python -m src.main --sample --dry-run   # renders output/sample-newsletter.html
+python -m src.main --sample --dry-run   # renders output/sample-newsletter.html (AI-mode example)
 python -m src.main --check-feeds        # shows which RSS feeds work
-python -m src.main --dry-run            # full pipeline, no email, history unchanged
-python -m src.main                      # full run and send
+python -m src.main --dry-run            # full pipeline, nothing published, history unchanged
+python -m src.main                      # full run: writes docs/YYYY-MM-DD/ and docs/index.html
+AI_ENABLED=true python -m src.main --dry-run   # try AI mode once
 python -m pytest -q                     # tests
 ```
 
@@ -179,9 +189,10 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 - **Source tiers** (`source_tiers`): which outlets are preferred when the same story appears several times.
 - **Official domains** (`validation.official_domain_suffixes`): government, central bank, journal and
   advisory domains whose links inside articles are offered as primary sources.
-- **Models and effort** (`ai.stages`): each stage's model, effort level and output limit.
+- **Delivery** (`delivery`, `site`): web pages and/or email; `site.keep_days` limits the archive.
+- **AI** (`ai.enabled`, `ai.stages`): on/off, and each stage's model, effort level and output limit.
 - **Technology Watch companies** (`technology_watch`).
-- **Email** (`email`): SMTP host/port. For a non-Gmail provider change the host, port and `use_ssl`.
+- **Email** (`email`): SMTP host/port, used only when email delivery is on.
 
 ### Switching providers
 - **AI:** add `src/providers/<name>_provider.py` implementing `AIProvider.generate_json`, register it in
@@ -193,14 +204,12 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 
 ## 6. Costs
 
-- GitHub Actions: free for this usage (one ~10-minute job a day).
-- RSS, GDELT: free. NewsAPI: optional.
-- Claude API: the only meaningful cost. With the default `claude-opus-5-5` at `medium` effort, expect
-  roughly **US$1-2.50 per day** depending on how much news there is. Each run logs its token use and an
-  estimated cost (see the run summary and `data/run_history.json`).
-  To roughly halve it, set the stages' `model` to `claude-sonnet-5-5`; lowering `effort` to `low`,
-  `ai.max_candidates_for_selection`, `ai.max_articles_per_story` or `fetching.max_chars_per_article`
-  also reduces cost. Set a monthly spend limit in the Anthropic Console as a safeguard.
+- **Free mode: $0.** GitHub Actions and GitHub Pages are free for public repositories; RSS feeds and GDELT
+  are free.
+- **AI mode (optional):** with the default `claude-haiku-5-5`, roughly US$0.03-0.07 per edition, i.e. about
+  **US$1-2 per month**. Each run logs its token use and estimated cost (`data/run_history.json`). Higher
+  quality models cost more: `claude-sonnet-5-5` is about 20x Haiku, `claude-opus-5-5` about 40x
+  (roughly US$1-2.50 per day). Set the model per stage in `ai.stages`.
 
 ---
 
@@ -209,14 +218,13 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 - **Retries:** feeds, GDELT, NewsAPI, link checks and SMTP retry with exponential backoff; the Anthropic SDK
   retries rate limits and server errors; an unusable AI response is retried once.
 - **Rate limits:** GDELT requests are spaced 6 seconds apart; feeds are fetched with modest concurrency.
-- **Graceful degradation:** a failing feed or provider is logged and skipped. If one section fails, the rest
-  are still sent with a notice. If the AI is completely unavailable, a clearly labelled headline-only digest
-  from trusted outlets is sent instead, and you get a failure alert.
-- **Failure alerts:** any failure emails you a short alert with the reason and a link to the run logs
-  (secrets redacted). GitHub also emails the repository owner when a workflow fails (configurable in your
-  GitHub notification settings).
-- **No duplicates:** one edition per Sydney date unless forced; previously sent articles are excluded for
-  21 days (`dedup.history_retention_days`).
+- **Graceful degradation:** a failing feed or provider is logged and skipped. In AI mode, if one section
+  fails the rest are still published with a notice, and if the AI is completely unavailable the free edition
+  is published instead (clearly labelled).
+- **Failure alerts:** GitHub notifies you when a workflow fails. If email secrets are set, you also get an
+  email with the reason and a link to the run logs (secrets redacted).
+- **No duplicates:** one edition per Sydney date unless forced; articles used in earlier editions are
+  excluded for 21 days (`dedup.history_retention_days`).
 - **History:** `data/run_history.json` (every run, status, counts, AI usage and cost),
   `data/processed_articles.json`, `data/story_tracker.json`.
 - **Secrets:** only via GitHub Secrets / environment variables; redacted from logs; NewsAPI key sent in a
@@ -235,11 +243,13 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
   feeds; their stories are discovered through GDELT.
 - **Paywalls** (FT, NYT, The Australian, etc.): headlines and summaries are used when the full text can't
   be read; links are marked "may require subscription".
-- **Gmail clipping:** Gmail truncates emails over ~102 KB with a "View entire message" link (it still opens
-  inside Gmail). A full HTML copy is attached to every email as a backup.
-- **AI output can be wrong.** The system is designed to minimise errors (source-only writing, id-based
+- **Free mode is a curated list, not analysis.** Ranking by rules is good at surfacing widely reported
+  stories but can't judge importance like an editor; some sections may be thin on quiet days or when a
+  feed is down. Summary quality depends on what each publisher puts in its RSS feed.
+- **AI output can be wrong.** AI mode is designed to minimise errors (source-only writing, id-based
   citations, link validation), but always check the original source before acting on anything important.
   Impact ratings are editorial judgements.
+- **Gmail clipping (email only):** Gmail truncates emails over ~102 KB; a full HTML copy is attached.
 
 ---
 
@@ -247,12 +257,14 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 
 | Symptom | Fix |
 |---|---|
+| Site link shows 404 | Settings → Pages → Source must be **GitHub Actions**; then run the workflow once. |
+| Deploy step fails with an environment error | Settings → Environments → github-pages: allow the `main` branch. |
 | `SMTP login failed` | Use a Gmail **App Password**, and check `SENDER_EMAIL` matches that Google account. |
-| `Missing required secrets` | Add the named secret (Step 4). Names are case-sensitive. |
+| `Missing required secrets` | Only for AI or email mode: add the named secret (§2). Names are case-sensitive. |
 | `Anthropic API key was rejected` | Recreate the key and update `ANTHROPIC_API_KEY`; check your credit balance. |
-| No email but the run succeeded | Check Spam; check `RECIPIENT_EMAIL`; check the run summary status (`skipped_already_sent`?). |
+| No new page today | Check the run summary status (`skipped_already_sent`?) and the run logs. |
 | Scheduled run "skipped" | Normal: one of the two daily triggers always skips (see §3). |
-| History commit failed | Enable read and write workflow permissions (Step 5). |
+| History commit failed | Enable read and write workflow permissions (§2). |
 | Many failed sources | Run `--check-feeds` and update `config/feeds.yaml`. |
 
 ---
@@ -262,22 +274,23 @@ Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 ```
 .
 ├── .github/workflows/
-│   ├── daily_news.yml          # daily schedule, manual dispatch, failure alert
+│   ├── daily_news.yml          # daily schedule, manual dispatch, Pages deploy, failure alert
 │   └── tests.yml               # unit tests on push
 ├── config/
 │   ├── settings.yaml
 │   └── feeds.yaml
 ├── data/                       # history (committed by the workflow)
+├── docs/                       # the website: index.html + one folder per date
 ├── examples/
 │   ├── sample_newsletter.html  # rendered example (FICTIONAL data)
 │   └── sample_newsletter.json
 ├── src/
-│   ├── main.py  news_collector.py  news_deduplicator.py  article_fetcher.py
-│   ├── news_analyser.py  prompts.py  source_validator.py  newsletter_generator.py
+│   ├── main.py  news_collector.py  news_deduplicator.py  free_digest.py  article_fetcher.py
+│   ├── news_analyser.py  prompts.py  source_validator.py  newsletter_generator.py  site_publisher.py
 │   ├── email_sender.py  history.py  schedule_guard.py  notify_failure.py
 │   ├── config.py  models.py  utils.py
 │   └── providers/  (base.py, anthropic_provider.py)
-├── templates/  (newsletter.html, newsletter.txt)
+├── templates/  (newsletter.html, newsletter.txt, site_index.html)
 ├── tests/
 ├── requirements.txt  requirements-dev.txt
 ├── .env.example  .gitignore

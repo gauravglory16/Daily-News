@@ -38,9 +38,9 @@ class Secrets:
             notify_emails=split(os.environ.get("NOTIFY_EMAIL")) or recipients,
         )
 
-    def missing_for_run(self, send_email: bool) -> list[str]:
+    def missing_for_run(self, send_email: bool, use_ai: bool = True) -> list[str]:
         missing = []
-        if not self.anthropic_api_key:
+        if use_ai and not self.anthropic_api_key:
             missing.append("ANTHROPIC_API_KEY")
         if send_email:
             missing += self.missing_for_email()
@@ -106,6 +106,26 @@ class Settings:
                 raise ValueError("LOOKBACK_HOURS must be between 1 and 168")
             return value
         return float(self.get("newsletter.lookback_hours", 24))
+
+    def _flag(self, env_name: str, dotted: str, default: bool) -> bool:
+        override = os.environ.get(env_name, "").strip().lower()
+        if override in ("1", "true", "yes", "on"):
+            return True
+        if override in ("0", "false", "no", "off"):
+            return False
+        return bool(self.get(dotted, default))
+
+    @property
+    def ai_enabled(self) -> bool:
+        return self._flag("AI_ENABLED", "ai.enabled", False)
+
+    @property
+    def send_email(self) -> bool:
+        return self._flag("SEND_EMAIL", "delivery.send_email", False)
+
+    @property
+    def publish_site(self) -> bool:
+        return bool(self.get("delivery.publish_site", True))
 
     def source_tier(self, domain: str) -> int:
         domain = (domain or "").lower()

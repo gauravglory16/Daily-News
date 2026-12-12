@@ -138,6 +138,9 @@ class StoryTracker:
         save_json(self.path, self.data)
 
 
+DELIVERED_STATUSES = {"sent", "sent_fallback", "published", "published_fallback"}
+
+
 class RunHistory:
     def __init__(self, path: Any, max_runs: int = 200) -> None:
         self.path = path
@@ -146,11 +149,12 @@ class RunHistory:
         self.data.setdefault("runs", [])
 
     def already_sent(self, local_date: str) -> bool:
-        return any(r.get("local_date") == local_date and r.get("status") == "sent" and not r.get("sample")
+        return any(r.get("local_date") == local_date and r.get("status") in DELIVERED_STATUSES and not r.get("sample")
                    for r in self.data["runs"])
 
     def next_edition(self) -> int:
-        editions = [r.get("edition", 0) for r in self.data["runs"] if r.get("status") == "sent" and not r.get("sample")]
+        editions = [r.get("edition", 0) for r in self.data["runs"]
+                    if r.get("status") in DELIVERED_STATUSES and not r.get("sample")]
         return (max(editions) if editions else 0) + 1
 
     def record(self, entry: dict[str, Any]) -> None:

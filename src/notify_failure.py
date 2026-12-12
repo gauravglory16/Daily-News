@@ -33,7 +33,7 @@ def send_failure_alert(reason: str, details: str = "") -> bool:
     settings = load_settings()
     secrets = Secrets.from_env()
     if secrets.missing_for_email() or not secrets.notify_emails:
-        log.error("Cannot send failure alert: email secrets missing")
+        log.info("Email alerts not configured (GitHub's own failure notification still applies)")
         return False
     url = run_url()
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -75,7 +75,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     log_path = settings_root / args.log_file
     details = log_path.read_text(encoding="utf-8", errors="replace")[-6000:] if log_path.exists() else ""
-    return 0 if send_failure_alert(args.reason, details) else 1
+    send_failure_alert(args.reason, details)
+    return 0
 
 
 if __name__ == "__main__":

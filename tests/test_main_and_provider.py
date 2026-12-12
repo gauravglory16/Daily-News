@@ -28,6 +28,9 @@ def wired(settings, monkeypatch):
                  domain="kathmandupost.com", published=now - timedelta(hours=3), tier=1, section_hint="nepal")
     monkeypatch.setattr(main_mod, "collect_all", lambda s, sec, since: ([a1, a2], CollectionReport(ok={"f": 2})))
     settings.raw["fetching"]["enabled"] = False
+    settings.raw["ai"]["enabled"] = True
+    settings.raw["delivery"] = {"publish_site": True, "send_email": True}
+    settings.raw["site"] = {"dir": str(settings.path("history.run_history_file").parent / "site"), "keep_days": 0}
     settings.raw["validation"]["check_links"] = False
     fake = FakeAI(settings)
     orig = fake.generate_json
@@ -49,7 +52,8 @@ def test_full_run_sends_once_and_records_history(wired):
     settings, secrets, sent, _ = wired
     run = {}
     assert main_mod.run_pipeline(settings, secrets, _args(), run) == 0
-    assert run["status"] == "sent" and len(sent) == 1 and sent[0].story_count == 2
+    assert run["status"] == "published" and run["mode"] == "ai"
+    assert len(sent) == 1 and sent[0].story_count == 2
     hist = main_mod.RunHistory(settings.path("history.run_history_file"))
     hist.record(run)
     hist.save()
@@ -79,8 +83,9 @@ def test_ai_outage_sends_labelled_fallback_and_alerts(wired, monkeypatch):
     monkeypatch.setattr(main_mod, "get_provider", lambda s, k: Down(settings))
     run = {}
     main_mod.run_pipeline(settings, secrets, _args(), run)
-    assert run["status"] == "sent_fallback" and len(sent) == 1
+    assert run["status"] == "published_fallback" and run["mode"] == "free" and len(sent) == 1
     assert "AI analysis was unavailable" in sent[0].notices[0]
+    assert sent[0].mode == "free"
     assert alerts
 
 
@@ -88,6 +93,22 @@ def test_missing_api_key_fails(wired):
     settings, _, _, _ = wired
     with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
         main_mod.run_pipeline(settings, Secrets(None, None, "a", "b", ["c"], ["c"]), _args(), {})
+
+
+def test_free_mode_needs_no_secrets_and_publishes_dated_page(wired, monkeypatch):
+    settings, _, sent, _ = wired
+    settings.raw["ai"]["enabled"] = False
+    settings.raw["delivery"]["send_email"] = False
+    monkeypatch.setattr(main_mod, "get_provider", lambda s, k: pytest.fail("AI must not be called in free mode"))
+    run = {}
+    assert main_mod.run_pipeline(settings, Secrets(None, None, None, None, [], []), _args(), run) == 0
+    assert run["status"] == "published" and run["mode"] == "free" and not sent
+    site = settings.root / settings.get("site.dir")
+    page = site / run["local_date"] / "index.html"
+    html = page.read_text()
+    assert "assembled automatically without AI" in html and 'href="../"' in html
+    index = (site / "index.html").read_text()
+    assert f'href="{run["local_date"]}/"' in index
 
 
 def test_anthropic_provider_request_shape(settings, monkeypatch):
@@ -108,6 +129,8 @@ def test_anthropic_provider_request_shape(settings, monkeypatch):
         def get_final_message(self):
             return message
 
+    settings.raw["ai"]["fallbacks"] = "default"
+    settings.raw["ai"]["stages"]["selection"]["model"] = "claude-opus-5-5"
     provider = ap.AnthropicProvider(settings, "sk-ant-test")
     monkeypatch.setattr(provider.client.beta.messages, "stream", lambda **kw: captured.update(kw) or Stream())
     out = provider.generate_json(stage="selection", system="sys", user="u", schema={"type": "object"})
@@ -118,6 +141,29 @@ def test_anthropic_provider_request_shape(settings, monkeypatch):
     assert captured["fallbacks"] == "default" and captured["betas"] == [ap.FALLBACK_BETA]
     assert "temperature" not in captured
     assert provider.usage.calls == 1
+
+
+def test_haiku_default_sends_no_fallbacks(settings, monkeypatch):
+    from src.providers import anthropic_provider as ap
+    captured = {}
+    message = SimpleNamespace(model="claude-haiku-5-5", stop_reason="end_turn",
+                              content=[SimpleNamespace(type="text", text="{}")],
+                              usage=SimpleNamespace(input_tokens=1, output_tokens=1))
+
+    class Stream:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get_final_message(self):
+            return message
+
+    provider = ap.AnthropicProvider(settings, "k")
+    monkeypatch.setattr(provider.client.beta.messages, "stream", lambda **kw: captured.update(kw) or Stream())
+    provider.generate_json(stage="writing", system="s", user="u", schema={})
+    assert captured["model"] == "claude-haiku-5-5" and "fallbacks" not in captured and "betas" not in captured
 
 
 def test_refusal_raises(settings, monkeypatch):

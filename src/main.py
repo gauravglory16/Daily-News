@@ -1,13 +1,15 @@
 """Global Daily Intelligence - pipeline entry point.
 
-    python -m src.main                 # full run: collect, analyse, email
-    python -m src.main --dry-run       # everything except sending; HTML saved to output/
-    python -m src.main --force         # send even if today's edition was already sent
-    python -m src.main --sample        # render (and send, unless --dry-run) the fictional sample
+    python -m src.main                 # full run: collect, rank/analyse, publish the dated page
+    python -m src.main --dry-run       # build only; HTML saved to output/, nothing published
+    python -m src.main --force         # redo today's edition even if already published
+    python -m src.main --sample        # render the fictional sample to output/
     python -m src.main --check-feeds   # report which RSS feeds work
 
-The workflow passes options as environment variables (DRY_RUN, FORCE_SEND,
-SAMPLE, LOOKBACK_HOURS) so user input is never interpolated into shell code.
+Free mode (no AI) is the default; AI analysis and email are optional (see
+config/settings.yaml). The workflow passes options as environment variables
+(DRY_RUN, FORCE_SEND, SAMPLE, LOOKBACK_HOURS, AI_ENABLED, SEND_EMAIL) so user
+input is never interpolated into shell code.
 """
 
 from __future__ import annotations
@@ -29,12 +31,14 @@ from .config import Secrets, Settings, load_settings
 from .email_sender import build_message, get_sender
 from .history import ProcessedArticles, RunHistory, StoryTracker
 from .models import Newsletter, SourceLink, Story
-from .news_analyser import NewsAnalyser, build_fallback_digest
+from .free_digest import build_free_digest
+from .news_analyser import NewsAnalyser
 from .news_collector import check_feeds, collect_all
 from .news_deduplicator import Deduplicator
 from .newsletter_generator import NewsletterRenderer, build_newsletter
 from .notify_failure import send_failure_alert
 from .providers import AIError, get_provider
+from .site_publisher import SitePublisher
 from .source_validator import SourceValidator
 from .utils import setup_logging
 
@@ -47,8 +51,8 @@ def env_flag(name: str) -> bool:
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Global Daily Intelligence newsletter")
-    p.add_argument("--dry-run", action="store_true", default=env_flag("DRY_RUN"), help="do not send email or update history")
-    p.add_argument("--force", action="store_true", default=env_flag("FORCE_SEND"), help="send even if already sent today")
+    p.add_argument("--dry-run", action="store_true", default=env_flag("DRY_RUN"), help="do not publish, send or update history")
+    p.add_argument("--force", action="store_true", default=env_flag("FORCE_SEND"), help="redo today's edition even if already published")
     p.add_argument("--sample", action="store_true", default=env_flag("SAMPLE"), help="use the fictional sample newsletter")
     p.add_argument("--check-feeds", action="store_true", help="test every RSS feed and exit")
     p.add_argument("--lookback-hours", type=float, help="override the news window (1-168)")
@@ -111,34 +115,41 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
     edition = history.next_edition()
     run["edition"] = edition
 
-    # ---------- Sample mode: test the template and email setup without AI costs
+    # ---------- Sample mode: preview the layout (and test email, if enabled) at no cost
     if args.sample:
         nl = load_sample_newsletter(settings, edition=0)
         html = renderer.render_html(nl)
         path = renderer.save(nl, html, output_dir)
         log.info("Sample newsletter written to %s", path)
-        if not args.dry_run:
+        if not args.dry_run and settings.send_email:
             missing = secrets.missing_for_email()
             if missing:
                 raise RuntimeError("Missing secrets: " + ", ".join(missing))
             send_newsletter(settings, secrets, renderer, nl, html)
-        run.update(status="sample_sent" if not args.dry_run else "sample_rendered", sample=True)
+        sent = not args.dry_run and settings.send_email
+        run.update(status="sample_sent" if sent else "sample_rendered", sample=True)
         return 0
 
     # ---------- Duplicate protection
     if history.already_sent(local_date) and not args.force:
-        log.info("Edition for %s was already sent - nothing to do (use --force / FORCE_SEND to resend)", local_date)
+        log.info("Edition for %s was already published - nothing to do (use --force / FORCE_SEND to redo)", local_date)
         run["status"] = "skipped_already_sent"
         return 0
 
-    missing = secrets.missing_for_run(send_email=not args.dry_run)
+    use_ai = settings.ai_enabled
+    send_email = settings.send_email
+    publish_site = settings.publish_site
+    if not (send_email or publish_site):
+        raise RuntimeError("Nothing to do: both delivery.publish_site and delivery.send_email are off")
+    missing = secrets.missing_for_run(send_email=send_email and not args.dry_run, use_ai=use_ai)
     if missing:
         raise RuntimeError("Missing required secrets: " + ", ".join(missing))
+    run.update(mode="ai" if use_ai else "free", publish_site=publish_site, send_email=send_email)
 
     lookback = args.lookback_hours or settings.lookback_hours
     since = now_utc - timedelta(hours=lookback)
     period = (since, now_utc)
-    log.info("Edition #%d for %s, lookback %.0fh", edition, local_date, lookback)
+    log.info("Edition #%d for %s, lookback %.0fh, mode=%s", edition, local_date, lookback, run["mode"])
 
     # ---------- 1. Collect
     t0 = time.monotonic()
@@ -155,66 +166,83 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
     articles_by_id = {a.id: a for a in candidates}
     run["candidates"] = len(candidates)
 
-    # ---------- 3-6. Analyse, fetch, write, validate, edit
+    # ---------- 3-6. Select, (analyse), validate
     notices: list[str] = []
     editorial: dict[str, Any] = {}
-    status = "sent"
-    try:
-        provider = get_provider(settings, secrets.anthropic_api_key)
-        analyser = NewsAnalyser(settings, provider)
-        selected = analyser.select(candidates, period, tracker.context_for_prompt())
-        if not selected:
-            raise AIError("The selection stage returned no stories")
-        chosen = [articles_by_id[aid] for s in selected for aid in s.article_ids]
-        ArticleFetcher(settings).enrich(chosen)
-        stories = analyser.write(selected, articles_by_id, {t["id"]: t for t in tracker.data["stories"]}, local_date)
-        stories, link_notes = SourceValidator(settings).validate_stories(stories)
-        log.info("%d stories after link validation (%s)", len(stories), "; ".join(link_notes) or "no drops")
-        if not stories:
-            raise AIError("No stories survived writing and validation")
-        editorial = analyser.editorial(stories)
-        notices.extend(analyser.notices)
-        usage = provider.usage
-        run["ai"] = {"calls": usage.calls, "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
-                     "cache_read_tokens": usage.cache_read_tokens,
-                     "estimated_cost_usd": usage.estimated_cost(settings.get("ai.pricing", {}) or {})}
-    except AIError as exc:
-        # AI unavailable: still deliver something useful, clearly labelled, and alert.
-        log.error("AI analysis failed: %s - sending headline-only digest", exc)
-        stories, _ = SourceValidator(settings).validate_stories(build_fallback_digest(settings, candidates))
-        if not stories:
-            raise
-        notices.append("AI analysis was unavailable today, so this edition lists headlines and publisher summaries "
-                       "from trusted outlets without analysis. Reason: " + str(exc))
-        status = "sent_fallback"
-        run["ai_error"] = str(exc)
+    mode = "free"
+    fallback = False
+    stories: list[Story] = []
+    if use_ai:
+        try:
+            stories, editorial, notices = run_ai_analysis(settings, secrets, candidates, articles_by_id, period,
+                                                          tracker, local_date, run)
+            mode = "ai"
+        except AIError as exc:
+            # AI unavailable: publish the free edition instead, clearly labelled.
+            log.error("AI analysis failed: %s - publishing the free (no-AI) edition instead", exc)
+            notices = ["AI analysis was unavailable today, so this edition was assembled without it. "
+                       "Reason: " + str(exc)]
+            run["ai_error"] = str(exc)
+            fallback = True
+    if mode == "free":
+        stories, editorial = build_free_digest(settings, candidates)
+        stories, _ = SourceValidator(settings).validate_stories(stories)
+    if not stories:
+        raise RuntimeError("No stories to publish (no usable articles were collected)")
 
     # ---------- 7. Render
     nl = build_newsletter(settings, stories, editorial, edition=edition, period=period, notices=notices,
-                          stats={"candidates": len(candidates), "sources": len(report.ok)})
+                          stats={"candidates": len(candidates), "sources": len(report.ok)}, mode=mode)
     html = renderer.render_html(nl)
     path = renderer.save(nl, html, output_dir)
-    run.update(stories=nl.story_count, html_bytes=len(html.encode("utf-8")), output=path.name)
-    log.info("Newsletter rendered: %d stories, %d KB -> %s", nl.story_count, len(html) // 1024, path)
-    if len(html.encode("utf-8")) > 102_000:
-        log.info("Email is over ~100 KB, so Gmail may show 'View entire message'; the full copy is attached.")
+    run.update(mode=mode, stories=nl.story_count, html_bytes=len(html.encode("utf-8")), output=path.name)
+    log.info("Edition rendered: %d stories, %d KB -> %s", nl.story_count, len(html) // 1024, path)
 
-    # ---------- 8. Send & record
+    # ---------- 8. Publish / send & record
     if args.dry_run:
         run["status"] = "dry_run"
-        log.info("Dry run: email not sent, history not updated")
+        log.info("Dry run: nothing published or sent, history not updated")
         return 0
-    send_newsletter(settings, secrets, renderer, nl, html)
-    run["status"] = status
+    if publish_site:
+        nl.archive_url = "../"
+        page = SitePublisher(settings).publish(nl, renderer.render_html(nl))
+        run["page"] = f"{page.parent.name}/{page.name}"
+        nl.archive_url = ""
+    if send_email:
+        send_newsletter(settings, secrets, renderer, nl, html)
+    run["status"] = ("published" if publish_site else "sent") + ("_fallback" if fallback else "")
     processed.record(stories, articles_by_id, edition)
-    if status == "sent":
+    if mode == "ai":
         tracker.update(stories, local_date)
     processed.save()
     tracker.save()
     run["duration_s"] = round(time.monotonic() - t0)
-    if status == "sent_fallback":
-        send_failure_alert("AI analysis failed; a headline-only digest was sent instead.", run.get("ai_error", ""))
+    if fallback:
+        send_failure_alert("AI analysis failed; the free (no-AI) edition was published instead.",
+                           run.get("ai_error", ""))
     return 0
+
+
+def run_ai_analysis(settings, secrets, candidates, articles_by_id, period, tracker, local_date, run):
+    """Claude stages: select -> fetch text -> write -> validate links -> editorial."""
+    provider = get_provider(settings, secrets.anthropic_api_key)
+    analyser = NewsAnalyser(settings, provider)
+    selected = analyser.select(candidates, period, tracker.context_for_prompt())
+    if not selected:
+        raise AIError("The selection stage returned no stories")
+    chosen = [articles_by_id[aid] for s in selected for aid in s.article_ids]
+    ArticleFetcher(settings).enrich(chosen)
+    stories = analyser.write(selected, articles_by_id, {t["id"]: t for t in tracker.data["stories"]}, local_date)
+    stories, link_notes = SourceValidator(settings).validate_stories(stories)
+    log.info("%d stories after link validation (%s)", len(stories), "; ".join(link_notes) or "no drops")
+    if not stories:
+        raise AIError("No stories survived writing and validation")
+    editorial = analyser.editorial(stories)
+    usage = provider.usage
+    run["ai"] = {"calls": usage.calls, "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
+                 "cache_read_tokens": usage.cache_read_tokens,
+                 "estimated_cost_usd": usage.estimated_cost(settings.get("ai.pricing", {}) or {})}
+    return stories, editorial, list(analyser.notices)
 
 
 def main(argv: list[str] | None = None) -> int:

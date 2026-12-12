@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths-ignore: ["data/**", "README.md"]
+    paths-ignore: ["data/**", "docs/**", "README.md"]
   pull_request:
   workflow_dispatch:
 

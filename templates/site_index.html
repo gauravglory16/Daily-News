@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} - Archive</title>
+<style>
+  body{margin:0;background:#eef0f4;font-family:Georgia,'Times New Roman',serif;color:#1d2733;}
+  .page{max-width:760px;margin:0 auto;background:#fff;min-height:100vh;}
+  header{background:#0b1f3a;color:#fff;text-align:center;padding:34px 24px 24px;border-bottom:3px solid #c9a227;}
+  header h1{margin:0;font-size:30px;letter-spacing:4px;}
+  header p{margin:8px 0 0;color:#d9c27a;font-style:italic;font-size:15px;}
+  main{padding:24px 28px 40px;}
+  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a227;font-weight:bold;margin:0 0 8px;}
+  .latest{display:block;background:#0b1f3a;color:#fff;text-decoration:none;padding:20px 22px;margin:0 0 28px;}
+  .latest .d{font-size:24px;}
+  .latest .h{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#cfd6e3;margin-top:8px;line-height:1.5;}
+  .latest .go{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#d9c27a;margin-top:10px;}
+  h2{font-size:18px;color:#0b1f3a;border-bottom:1px solid #e3e6ec;padding-bottom:6px;margin:26px 0 8px;}
+  ul{list-style:none;margin:0;padding:0;}
+  li{border-bottom:1px solid #f0f1f4;}
+  li a{display:flex;gap:14px;align-items:baseline;padding:10px 4px;text-decoration:none;color:#1d2733;}
+  li a:hover{background:#f6f7fa;}
+  .date{font-family:'Courier New',monospace;font-weight:bold;color:#0b3d91;font-size:16px;white-space:nowrap;}
+  .sum{font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#5b6573;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  footer{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#8a94a6;padding:0 28px 30px;line-height:1.6;}
+  @media (max-width:600px){header h1{font-size:22px;letter-spacing:2px;} main{padding:18px;} .sum{display:none;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }}</p>
+  </header>
+  <main>
+    {% if latest %}
+    <p class="kicker">Latest edition</p>
+    <a class="latest" href="{{ latest.date }}/">
+      <div class="d">{{ latest.date }} &middot; {{ latest.label }}</div>
+      <div class="h">{{ latest.stories }} stories{% if latest.highlights %} &middot; {{ latest.highlights | join(" · ") }}{% endif %}</div>
+      <div class="go">Read today's briefing &rarr;</div>
+    </a>
+    {% else %}
+    <p>No editions yet. The first one will appear after the next scheduled run.</p>
+    {% endif %}
+
+    <p class="kicker">All editions</p>
+    {% for month, items in months.items() %}
+    <h2>{{ month }}</h2>
+    <ul>
+      {% for e in items %}
+      <li><a href="{{ e.date }}/"><span class="date">{{ e.date }}</span><span class="sum">{{ e.stories }} stories{% if e.highlights %} &middot; {{ e.highlights[0] }}{% endif %}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </main>
+  <footer>
+    New edition every morning at about 7:00 AM ({{ tz }}). Headlines and summaries come from the original publishers; follow the links to read the full stories. Generated automatically and may contain errors.
+  </footer>
+</div>
+</body>
+</html>
