@@ -26,7 +26,10 @@ TOP DEVELOPMENTS
 BIGGEST ISSUE TO MONITOR: {{ nl.biggest_issue.title }}
 {{ nl.biggest_issue.explanation }}
 {% endif %}
-{% for section in nl.sections %}
+{% for country in nl.countries %}
+
+#################### {{ country.title | upper }} ####################
+{% for section in country.sections %}
 
 ==================== {{ section.title | upper }} ====================
 {% for s in section.stories %}
@@ -51,6 +54,7 @@ Event date: {{ s.event_date }}{% if s.event_time %} {{ s.event_time }}{% endif %
 {% endif %}
 Sources:
 {% for l in s.sources %}  - {% if l.publisher %}{{ l.publisher }}: {% endif %}{{ l.title }} <{{ l.url }}>
+{% endfor %}
 {% endfor %}
 {% endfor %}
 {% endfor %}

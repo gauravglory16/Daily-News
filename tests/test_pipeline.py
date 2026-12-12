@@ -21,14 +21,14 @@ class FakeAI(AIProvider):
         self.calls.append(stage)
         if stage == "selection":
             return {"stories": [
-                {"section": "australia", "article_ids": ["__A1__", "NOT_REAL"], "working_headline": "RBA holds",
+                {"section": "australia_economy", "article_ids": ["__A1__", "NOT_REAL"], "working_headline": "RBA holds",
                  "importance": 8, "follow_up_of": "bogus", "reason": "rates"},
-                {"section": "nepal", "article_ids": ["__A2__"], "working_headline": "Nepal budget",
+                {"section": "nepal_politics", "article_ids": ["__A2__"], "working_headline": "Nepal budget",
                  "importance": 6, "follow_up_of": "", "reason": "budget"},
                 # duplicate lead article in another section -> must be dropped
-                {"section": "top_global", "article_ids": ["__A1__"], "working_headline": "dup",
+                {"section": "world_politics", "article_ids": ["__A1__"], "working_headline": "dup",
                  "importance": 9, "follow_up_of": "", "reason": "dup"},
-                {"section": "sports", "article_ids": ["INVENTED"], "working_headline": "fake",
+                {"section": "world_sports", "article_ids": ["INVENTED"], "working_headline": "fake",
                  "importance": 5, "follow_up_of": "", "reason": "x"},
             ]}
         if stage == "writing":
@@ -78,7 +78,7 @@ def test_pipeline_never_uses_invented_ids_or_urls(settings):
     ai.generate_json = patched
     analyser = NewsAnalyser(settings, ai)
     selected = analyser.select([a1, a2], (NOW - timedelta(hours=24), NOW), [])
-    assert [s.section for s in selected] == ["australia", "nepal"]  # dup + invented dropped
+    assert [s.section for s in selected] == ["australia_economy", "nepal_politics"]  # dup + invented dropped
     assert selected[0].article_ids == [a1.id] and selected[0].follow_up_of == ""
 
     stories = analyser.write(selected, {a1.id: a1, a2.id: a2}, {}, "2026-12-12")
@@ -97,7 +97,7 @@ def test_pipeline_never_uses_invented_ids_or_urls(settings):
     html = renderer.render_html(nl)
     assert "GLOBAL DAILY INTELLIGENCE" in html and "Edition <b>#7</b>" in html
     assert a1.url in html and "made-up-url" not in html and "evil.example" not in html
-    assert 'href="#sec-australia"' in html and 'id="story-S01"' in html
+    assert 'href="#sec-australia_economy"' in html and 'id="story-S01"' in html
     text = renderer.render_text(nl)
     assert "Headline S01" in text and a2.url in text
     assert renderer.subject(nl).endswith("Edition #7")
@@ -117,14 +117,14 @@ def test_writer_can_exclude_story(settings):
                                  "key_figures": [], "source_refs": []}]}
 
     from src.news_analyser import SelectedStory
-    sel = [SelectedStory(id="S01", section="australia", article_ids=[a1.id], working_headline="x", importance=5)]
+    sel = [SelectedStory(id="S01", section="australia_economy", article_ids=[a1.id], working_headline="x", importance=5)]
     assert NewsAnalyser(settings, Excluder(settings)).write(sel, {a1.id: a1}, {}, "2026-12-12") == []
 
 
 def test_html_escapes_untrusted_text(settings):
     a1, _ = make_articles()
     from src.models import SourceLink, Story
-    s = Story(id="S01", section="australia", headline="<script>alert(1)</script>", country_region="", category="Australia",
+    s = Story(id="S01", section="australia_politics", headline="<script>alert(1)</script>", country_region="", category="Australia",
               event_date="", event_time="", published_date="", date_note="", what_happened="", background="",
               why_it_matters="", impacts=[], country_impact=[], what_next="", impact_level="Low", impact_reason="",
               verification="", sources=[SourceLink(title="t", url=a1.url)])

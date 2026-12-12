@@ -8,6 +8,7 @@ Paywalled or blocked pages are fine: the RSS summary is used instead.
 from __future__ import annotations
 
 import logging
+import re
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -79,6 +80,24 @@ def extract_official_links(html: str, base_url: str, suffixes: list[str], limit:
     return found
 
 
+_OG_IMAGE = re.compile(
+    r"<meta[^>]+(?:property|name)=[\"'](?:og:image|og:image:secure_url|twitter:image)[\"'][^>]*content=[\"']([^\"']+)[\"']"
+    r"|<meta[^>]+content=[\"']([^\"']+)[\"'][^>]*(?:property|name)=[\"'](?:og:image|twitter:image)[\"']",
+    re.I,
+)
+
+
+def find_og_image(html_head: str, base_url: str) -> str:
+    from html import unescape
+
+    from .news_collector import safe_image
+
+    m = _OG_IMAGE.search(html_head)
+    if not m:
+        return ""
+    return safe_image(urljoin(base_url, unescape(m.group(1) or m.group(2))))
+
+
 class ArticleFetcher:
     def __init__(self, settings: Settings, session: requests.Session | None = None) -> None:
         self.settings = settings
@@ -96,6 +115,33 @@ class ArticleFetcher:
             results = list(pool.map(self._fetch_one, articles))
         log.info("Fetched article text for %d/%d articles", sum(results), len(articles))
 
+    def add_images(self, articles: list[Article]) -> None:
+        """Fill in a picture (og:image) for articles whose feed had none. Reads only the page head."""
+        missing = [a for a in articles if not a.image]
+        if not missing:
+            return
+        workers = int(self.settings.get("fetching.concurrency", 6))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            found = sum(pool.map(self._image_one, missing))
+        log.info("Pictures: %d from feeds, %d from article pages, %d without",
+                 len(articles) - len(missing), found, len(missing) - found)
+
+    def _image_one(self, article: Article) -> bool:
+        try:
+            with self.session.get(article.url, timeout=self.timeout, stream=True, allow_redirects=True) as resp:
+                if resp.status_code >= 400:
+                    return False
+                chunk = b""
+                for part in resp.iter_content(16384):
+                    chunk += part
+                    if b"</head>" in chunk.lower() or len(chunk) > 400_000:
+                        break
+                html = chunk.decode(resp.encoding or "utf-8", errors="replace")
+                article.image = find_og_image(html, resp.url)
+        except requests.RequestException:
+            return False
+        return bool(article.image)
+
     def _fetch_one(self, article: Article) -> bool:
         try:
             resp = self.session.get(article.url, timeout=self.timeout, allow_redirects=True)
@@ -109,4 +155,6 @@ class ArticleFetcher:
         if text:
             article.text = truncate(text, self.max_chars)
         article.official_links = extract_official_links(html, resp.url, self.suffixes)
+        if not article.image:
+            article.image = find_og_image(html[:400_000], resp.url)
         return bool(text)

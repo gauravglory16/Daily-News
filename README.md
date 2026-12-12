@@ -27,7 +27,12 @@ link every item to the original articles. Turn on AI mode with `ai.enabled: true
 `config/settings.yaml` (or for a single run, tick **use_ai** when running the workflow manually) and add the
 `ANTHROPIC_API_KEY` secret. Email delivery is also optional (`delivery.send_email`).
 
-Coverage: Australia (with Victoria), Nepal, the United States and the rest of the world, in 13 sections.
+**Layout:** one block per country, in this order: 🇦🇺 **Australia**, 🇳🇵 **Nepal**, 🇺🇸 **United States**, then
+🌍 **World News**. Each block has the same sections: Politics & Government, Economy & Business, Society &
+Social Issues, Science/Technology/Environment, and Sports. Only the most important stories are kept (up
+to 3 per section, 4 for World), and sections with nothing important that day are left out. Stories show the
+publisher's picture where one is available (from the RSS feed, or the article page's preview image), linked
+from the publisher's site rather than copied.
 
 An example of an AI-mode edition: [`examples/sample_newsletter.html`](examples/sample_newsletter.html)
 (download and open in a browser). **All of its content is fictional sample data.**
@@ -181,10 +186,12 @@ python -m pytest -q                     # tests
 
 Everything lives in `config/settings.yaml` and `config/feeds.yaml`:
 
-- **Sections and story targets** (`sections`): titles, scope descriptions and min/max targets. Targets are
-  guides; the AI sends fewer stories when news is thin.
+- **Countries and sections** (`layout`): the country blocks and their order, the topic sections inside each,
+  `max_stories` per section, and `show_images`. `free_mode.min_score` controls how important a story must be
+  to appear (higher = fewer, more important stories).
 - **Lookback window** (`newsletter.lookback_hours`, default 24).
-- **Feeds** (`config/feeds.yaml`): add/remove feeds, or set `enabled: false`.
+- **Feeds** (`config/feeds.yaml`): add/remove feeds, or set `enabled: false`. A feed's `region` decides its
+  country block; `topic` is optional for topical feeds (e.g. a sports feed).
 - **GDELT / NewsAPI queries** (`collection.providers`).
 - **Source tiers** (`source_tiers`): which outlets are preferred when the same story appears several times.
 - **Official domains** (`validation.official_domain_suffixes`): government, central bank, journal and

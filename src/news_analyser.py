@@ -74,7 +74,7 @@ class NewsAnalyser:
         for a in ranked:
             when = a.published.strftime("%Y-%m-%d %H:%MZ") if a.published else "date n/a"
             extra = f" | +{len(a.corroborating)} other outlets" if a.corroborating else ""
-            hint = f" section-hint:{a.section_hint}" if a.section_hint else ""
+            hint = f" topic-hint:{a.topic_hint}" if a.topic_hint else ""
             summary = f" — {truncate(a.summary, 220)}" if a.summary else ""
             lines.append(f"{a.id} | {when} | {a.source} ({a.domain}, tier {a.tier}) | region:{a.region_hint}{hint}"
                          f"{extra} | {a.title}{summary}")
@@ -139,7 +139,7 @@ class NewsAnalyser:
             try:
                 return self._write_section(section_key, by_section[section_key], articles_by_id, tracker, local_date)
             except AIError as exc:
-                title = self.settings.section(section_key)["title"]
+                title = self.settings.section(section_key).get("full_title", section_key)
                 log.error("Writing failed for section %s: %s", section_key, exc)
                 self.notices.append(f"The {title} section could not be generated today.")
                 return []
@@ -189,7 +189,7 @@ class NewsAnalyser:
             refs_by_story[s.id] = refs
             blocks.append("\n".join(parts))
 
-        user = (f"Today's date: {local_date}\nSection: {section['title']} ({section_key})\n\n"
+        user = (f"Today's date: {local_date}\nSection: {section.get('full_title', section['title'])} ({section_key})\n\n"
                 + "\n\n".join(blocks))
         data = self.ai.generate_json(stage="writing", system=prompts.writing_system(self.settings.sections),
                                      user=user, schema=prompts.writing_schema())
@@ -231,7 +231,7 @@ class NewsAnalyser:
             section=sel.section,
             headline=item.get("headline") or sel.working_headline,
             country_region=item.get("country_region", ""),
-            category=section["title"],
+            category=section.get("full_title", section["title"]),
             event_date=item.get("event_date", ""),
             event_time=item.get("event_time", ""),
             published_date=item.get("published_date", ""),

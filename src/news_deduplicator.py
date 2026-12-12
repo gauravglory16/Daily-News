@@ -86,8 +86,10 @@ class Deduplicator:
                 stats["same_url"] += 1
                 if not existing.summary and art.summary:
                     existing.summary = art.summary
-                if not existing.section_hint and art.section_hint:
-                    existing.section_hint = art.section_hint
+                if not existing.topic_hint and art.topic_hint:
+                    existing.topic_hint = art.topic_hint
+                if not existing.image and art.image:
+                    existing.image = art.image
                 continue
             by_url[art.canonical_url] = art
 
@@ -108,6 +110,8 @@ class Deduplicator:
             if match is not None:
                 stats["similar_title"] += 1
                 primary = kept[match]
+                if not primary.image and art.image:
+                    primary.image = art.image
                 if art.domain != primary.domain and len(primary.corroborating) < 6:
                     primary.corroborating.append({"source": art.source, "url": art.url, "title": art.title})
                 continue

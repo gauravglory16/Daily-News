@@ -23,11 +23,12 @@ def wired(settings, monkeypatch):
     from src.models import Article
     now = datetime.now(timezone.utc)
     a1 = Article(title="RBA holds cash rate", url="https://www.abc.net.au/news/rba", source="ABC", domain="abc.net.au",
-                 published=now - timedelta(hours=2), tier=1, section_hint="australia")
+                 published=now - timedelta(hours=2), tier=1, topic_hint="australia")
     a2 = Article(title="Nepal budget passes", url="https://kathmandupost.com/budget", source="KP",
-                 domain="kathmandupost.com", published=now - timedelta(hours=3), tier=1, section_hint="nepal")
+                 domain="kathmandupost.com", published=now - timedelta(hours=3), tier=1, topic_hint="nepal")
     monkeypatch.setattr(main_mod, "collect_all", lambda s, sec, since: ([a1, a2], CollectionReport(ok={"f": 2})))
     settings.raw["fetching"]["enabled"] = False
+    settings.raw["layout"]["show_images"] = False
     settings.raw["ai"]["enabled"] = True
     settings.raw["delivery"] = {"publish_site": True, "send_email": True}
     settings.raw["site"] = {"dir": str(settings.path("history.run_history_file").parent / "site"), "keep_days": 0}

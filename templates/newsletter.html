@@ -127,8 +127,11 @@
   <tr><td class="block">
     <div class="panel toc">
       <p class="kicker" style="margin-bottom:8px;">In This Edition</p>
-      {% for s in nl.sections %}<a href="#sec-{{ s.key }}">{{ s.title }} ({{ s.stories | length }})</a>{% if not loop.last %} &nbsp;&middot;&nbsp; {% endif %}{% endfor %}
-      {% if nl.key_statistics %} &nbsp;&middot;&nbsp; <a href="#stats">Key Statistics</a>{% endif %}
+      {% for c in nl.countries %}
+      <div style="margin:0 0 8px 0;"><a href="#country-{{ c.key }}" style="font-weight:bold;color:#0b1f3a;">{{ c.flag }} {{ c.title }}</a>
+        <span style="font-size:12px;color:#5b6573;">&nbsp;&ndash;&nbsp;{% for s in c.sections %}<a href="#sec-{{ s.key }}" style="font-size:12px;">{{ s.title }} ({{ s.stories | length }})</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</span></div>
+      {% endfor %}
+      {% if nl.key_statistics %}<a href="#stats">Key Statistics</a>{% endif %}
       {% if nl.technology_watch %} &nbsp;&middot;&nbsp; <a href="#techwatch">Technology Watch</a>{% endif %}
       {% if nl.what_to_watch or nl.upcoming_events %} &nbsp;&middot;&nbsp; <a href="#watch">What to Watch</a>{% endif %}
     </div>
@@ -158,11 +161,15 @@
   {% endif %}
 
   {# ---------------- Sections & stories ---------------- #}
-  {% for section in nl.sections %}
-  <tr><td style="padding-top:14px;"><a name="sec-{{ section.key }}" id="sec-{{ section.key }}"></a></td></tr>
-  <tr><td class="section-bar" bgcolor="#0b1f3a" style="background:#0b1f3a;padding:12px 32px;">
-    <span>SECTION {{ loop.index }}</span>
-    <h2 style="font-family:Georgia,serif;font-size:20px;color:#ffffff;margin:0;letter-spacing:1px;">{{ section.title }}</h2>
+  {% for country in nl.countries %}
+  <tr><td style="padding-top:18px;"><a name="country-{{ country.key }}" id="country-{{ country.key }}"></a></td></tr>
+  <tr><td class="section-bar" bgcolor="#0b1f3a" style="background:#0b1f3a;padding:14px 32px;">
+    <span>{{ country.sections | map(attribute="stories") | map("length") | sum }} STORIES</span>
+    <h2 style="font-family:Georgia,serif;font-size:24px;color:#ffffff;margin:0;letter-spacing:1px;">{{ country.flag }} {{ country.title }}</h2>
+  </td></tr>
+  {% for section in country.sections %}
+  <tr><td style="padding:18px 32px 0 32px;"><a name="sec-{{ section.key }}" id="sec-{{ section.key }}"></a>
+    <p style="font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#0b1f3a;font-weight:bold;margin:0;padding-bottom:6px;border-bottom:2px solid #c9a227;">{{ section.title }}</p>
   </td></tr>
   {% for s in section.stories %}
   <tr><td class="story"><a name="story-{{ s.id }}" id="story-{{ s.id }}"></a>
@@ -170,6 +177,7 @@
     {% if s.verification %}<span class="tag">{{ s.verification }}</span>{% endif %}
     {% if s.follow_up_of %}<span class="tag" style="background:#fff0c2;">Follow-up</span>{% endif %}
     <h3 class="headline"><a href="{{ s.primary_url }}">{{ s.headline }}</a></h3>
+    {% if nl.show_images and s.image %}<a href="{{ s.primary_url }}"><img src="{{ s.image }}" alt="{{ s.headline }}" loading="lazy" referrerpolicy="no-referrer" width="616" style="display:block;width:100%;max-width:616px;height:auto;max-height:340px;object-fit:cover;border:0;margin:4px 0 10px 0;background:#eef0f4;" onerror="this.style.display='none'"></a>{% endif %}
 
     <div class="facts">
       <b>Country/Region:</b> {{ s.country_region or "Not stated" }} &nbsp;|&nbsp; <b>Category:</b> {{ s.category }}<br>
@@ -221,6 +229,7 @@
     </ul>
     <p class="back"><a href="#top">&uarr; Back to top</a></p>
   </td></tr>
+  {% endfor %}
   {% endfor %}
   {% endfor %}
 

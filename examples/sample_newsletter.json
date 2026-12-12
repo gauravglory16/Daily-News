@@ -7,11 +7,399 @@
   "notices": [],
   "stories": [
     {
+      "id": "S02",
+      "section": "australia_economy",
+      "headline": "[Sample] Fictional central bank holds cash rate, signals patience on cuts",
+      "country_region": "Australia",
+      "category": "Australia - Economy & Business",
+      "event_date": "2026-12-10",
+      "event_time": "2:30 pm AEDT",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "In this fictional example, the Reserve Bank board left the cash rate unchanged at its December meeting, saying underlying inflation was easing but remained above the target band. The board's statement noted that labour-market conditions were still tight and that it wanted to see further evidence of slowing services inflation before considering any reduction. The governor said at a press conference that the board was 'not ruling anything in or out'. Markets had widely expected the hold. The Australian dollar was little changed after the decision, and major banks said they would keep their variable mortgage rates steady.",
+      "background": "Interest rates have been held at elevated levels to bring inflation back into the 2-3 per cent target band. Mortgage holders have faced higher repayments for an extended period.",
+      "why_it_matters": "The decision shapes mortgage repayments, business borrowing costs and the political debate over cost-of-living pressures heading into 2027.",
+      "impacts": [
+        {
+          "area": "Individuals & communities",
+          "text": "No relief yet for variable-rate borrowers."
+        },
+        {
+          "area": "Economy & markets",
+          "text": "Bond yields and the currency were steady because the hold was expected."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The next fictional board meeting is scheduled for February 2027, after the December-quarter inflation release.",
+      "impact_level": "High",
+      "impact_reason": "Directly affects millions of households with mortgages.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Central bank keeps rates on hold",
+          "url": "https://example.com/sample/rba-hold",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example News"
+        },
+        {
+          "title": "Statement by the board (fictional)",
+          "url": "https://example.com/sample/rba-statement",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Central Bank"
+        }
+      ],
+      "importance": 8,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Cash rate target",
+          "value": "3.60% (fictional)",
+          "as_of": "10 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-2"
+        },
+        {
+          "label": "Trimmed mean inflation, annual",
+          "value": "3.1% (fictional)",
+          "as_of": "Sep quarter 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-2"
+        }
+      ],
+      "article_ids": [
+        "Asample0002"
+      ]
+    },
+    {
+      "id": "S03",
+      "section": "australia_society",
+      "headline": "[Sample] Victorian government announces fictional apprenticeship funding boost",
+      "country_region": "Australia - Victoria",
+      "category": "Australia - Society & Social Issues",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "The Victorian government announced a fictional $150 million package to fund an additional 4,000 apprenticeship places in construction and clean-energy trades over three years. The premier said the program targets shortages identified by industry groups. Employer groups welcomed the funding but said wage subsidies for small businesses were also needed. The opposition said the announcement re-badged existing funding. Applications for training providers open in February.",
+      "background": "Victoria has a large pipeline of housing and infrastructure projects, and industry has warned of skills shortages in several trades.",
+      "why_it_matters": "Skills shortages slow housing construction and raise costs; more apprentices could ease that over time.",
+      "impacts": [
+        {
+          "area": "Business & industry",
+          "text": "Construction firms may gain access to more trainees from 2027."
+        },
+        {
+          "area": "Government & policy",
+          "text": "The opposition disputes how much of the money is new."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "Training providers can apply from February 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Relevant to housing supply but small relative to the overall shortage.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Funding for 4,000 apprenticeships",
+          "url": "https://example.com/sample/vic-apprentices",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Melbourne News"
+        }
+      ],
+      "importance": 7,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "New apprenticeship places",
+          "value": "4,000 (fictional)",
+          "as_of": "11 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-3"
+        }
+      ],
+      "article_ids": [
+        "Asample0003"
+      ]
+    },
+    {
+      "id": "S04",
+      "section": "nepal_economy",
+      "headline": "[Sample] Fictional central bank report shows remittance inflows rising",
+      "country_region": "Nepal",
+      "category": "Nepal - Economy & Business",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional monthly report from Nepal's central bank shows remittance inflows grew in the first four months of the fiscal year compared with the same period a year earlier, driven by workers in the Gulf states and Malaysia. The report says foreign-exchange reserves are sufficient to cover more than 12 months of imports. Officials attributed the growth to more workers leaving for foreign employment and to exchange-rate movements. Economists quoted in the report cautioned that heavy reliance on remittances leaves the economy vulnerable to conditions in destination countries.",
+      "background": "Remittances are equivalent to roughly a quarter of Nepal's GDP and are a major source of foreign currency and household income.",
+      "why_it_matters": "Strong remittances support household consumption and the balance of payments, but also reflect limited job opportunities at home.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Higher reserves support the currency peg and import capacity."
+        },
+        {
+          "area": "Individuals & communities",
+          "text": "Many families depend on income from relatives abroad."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australia hosts a large Nepali student and worker community, a growing source of remittances."
+        }
+      ],
+      "what_next": "The next monthly report is expected in mid-January 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Remittances are central to Nepal's economy.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Remittance inflows rise",
+          "url": "https://example.com/sample/nrb-remit",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Kathmandu Daily"
+        },
+        {
+          "title": "Current macroeconomic situation report (fictional)",
+          "url": "https://example.com/sample/nrb-report",
+          "kind": "official",
+          "status": "ok",
+          "publisher": "Example Central Bank of Nepal"
+        }
+      ],
+      "importance": 6,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Import cover from reserves",
+          "value": "12.4 months (fictional)",
+          "as_of": "mid-Nov 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-4"
+        }
+      ],
+      "article_ids": [
+        "Asample0004"
+      ]
+    },
+    {
+      "id": "S05",
+      "section": "nepal_politics",
+      "headline": "[Sample] Fictional parliamentary committee summons officials over road contract delays",
+      "country_region": "Nepal",
+      "category": "Nepal - Politics & Government",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional parliamentary committee has asked senior roads department officials to explain delays on several highway contracts, according to a report in a Kathmandu newspaper. Committee members alleged that some contractors had received time extensions without penalties. The department has not yet responded publicly. The hearing is scheduled for next week.",
+      "background": "Delayed infrastructure contracts have been a recurring governance concern, raising costs and affecting travel times.",
+      "why_it_matters": "Parliamentary scrutiny could lead to penalties or contract cancellations, but the allegations have not been tested.",
+      "impacts": [
+        {
+          "area": "Government & policy",
+          "text": "Could prompt tighter contract enforcement rules."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The committee hearing is scheduled for 18 December 2026 (fictional).",
+      "impact_level": "Low",
+      "impact_reason": "Governance issue with limited immediate national impact.",
+      "verification": "Single-source report",
+      "sources": [
+        {
+          "title": "Committee to question roads officials",
+          "url": "https://example.com/sample/np-roads",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Kathmandu Daily"
+        }
+      ],
+      "importance": 10,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "ongoing",
+      "key_figures": [],
+      "article_ids": [
+        "Asample0005"
+      ]
+    },
+    {
+      "id": "S11",
+      "section": "nepal_sports",
+      "headline": "[Sample] Fictional Nepal cricket team wins T20 series decider",
+      "country_region": "Nepal",
+      "category": "Nepal - Sports",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "Nepal's men's cricket team won a fictional three-match T20 series 2-1 after chasing down a target of 158 in the final over of the deciding match in Kathmandu. The captain praised the team's middle order. The win lifts Nepal's standing ahead of a regional qualifying tournament next year.",
+      "background": "Nepal has built a strong cricket following and has been seeking more matches against higher-ranked teams.",
+      "why_it_matters": "Series wins strengthen the case for more international fixtures and funding.",
+      "impacts": [
+        {
+          "area": "Individuals & communities",
+          "text": "Cricket has a large and growing fan base in Nepal."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The regional qualifying tournament begins in February 2027 (fictional).",
+      "impact_level": "Low",
+      "impact_reason": "Sporting result with national interest.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Nepal clinch T20 series",
+          "url": "https://example.com/sample/nepal-cricket",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Sports Desk"
+        }
+      ],
+      "importance": 9,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Winning target chased",
+          "value": "158 (fictional)",
+          "as_of": "11 Dec 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-11"
+        }
+      ],
+      "article_ids": [
+        "Asample0011"
+      ]
+    },
+    {
+      "id": "S06",
+      "section": "united_states_politics",
+      "headline": "[Sample] Fictional Senate committee advances AI safety disclosure bill",
+      "country_region": "United States",
+      "category": "United States - Politics & Government",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional Senate committee voted 14-9 to advance a bill requiring developers of the largest AI models to publish safety testing summaries before release. Supporters said the bill increases transparency; opponents argued it could burden smaller companies and duplicate existing voluntary commitments. Several technology companies issued statements supporting the goal while asking for changes to the definition of covered models. The bill now goes to the full Senate, where its timing is uncertain.",
+      "background": "Federal AI legislation has moved slowly, with most current rules coming from executive actions and state laws.",
+      "why_it_matters": "If passed, it would create the first federal disclosure requirement for frontier AI models.",
+      "impacts": [
+        {
+          "area": "Technology & society",
+          "text": "Would require public safety summaries for the largest models."
+        },
+        {
+          "area": "Business & industry",
+          "text": "Compliance costs depend on which models are covered."
+        }
+      ],
+      "country_impact": [
+        {
+          "country": "Australia",
+          "text": "Australian policymakers watching US approaches as they consider their own AI guardrails."
+        }
+      ],
+      "what_next": "No date has been set for a full Senate vote.",
+      "impact_level": "Medium",
+      "impact_reason": "First step toward federal AI disclosure rules, but passage is uncertain.",
+      "verification": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "title": "Senate panel advances AI bill",
+          "url": "https://example.com/sample/us-ai-bill",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Capitol News"
+        },
+        {
+          "title": "AI bill clears committee",
+          "url": "https://example.com/sample/us-ai-bill-2",
+          "kind": "corroborating",
+          "status": "ok",
+          "publisher": "Example Wire"
+        }
+      ],
+      "importance": 9,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [],
+      "article_ids": [
+        "Asample0006"
+      ]
+    },
+    {
+      "id": "S08",
+      "section": "united_states_science",
+      "headline": "[Sample] Fictional chipmaker reports record data-centre revenue",
+      "country_region": "United States",
+      "category": "United States - Science, Technology & Environment",
+      "event_date": "2026-12-11",
+      "event_time": "",
+      "published_date": "2026-12-11",
+      "date_note": "",
+      "what_happened": "A fictional chipmaker reported quarterly revenue above analyst expectations, driven by demand for data-centre processors used to train and run AI models. The company said supply constraints would ease next year. Shares rose in after-hours trading. Analysts noted that a small number of cloud providers account for most of the demand.",
+      "background": "Demand for AI computing has driven rapid growth in data-centre spending by large technology companies.",
+      "why_it_matters": "Results are a barometer for AI investment and influence technology share prices globally.",
+      "impacts": [
+        {
+          "area": "Economy & markets",
+          "text": "Technology indices often move on results from major AI suppliers."
+        }
+      ],
+      "country_impact": [],
+      "what_next": "The company will hold an investor day in March 2027 (fictional).",
+      "impact_level": "Medium",
+      "impact_reason": "Signals continuing heavy investment in AI infrastructure.",
+      "verification": "Official announcement",
+      "sources": [
+        {
+          "title": "Chipmaker beats forecasts on AI demand",
+          "url": "https://example.com/sample/chip-earnings",
+          "kind": "article",
+          "status": "ok",
+          "publisher": "Example Business Daily"
+        }
+      ],
+      "importance": 7,
+      "follow_up_of": "",
+      "what_changed": "",
+      "story_status": "new",
+      "key_figures": [
+        {
+          "label": "Quarterly data-centre revenue",
+          "value": "US$40.2 billion (fictional)",
+          "as_of": "Quarter ended Nov 2026",
+          "source_title": "Example News",
+          "source_url": "https://example.com/sample/fig-8"
+        }
+      ],
+      "article_ids": [
+        "Asample0008"
+      ]
+    },
+    {
       "id": "S01",
-      "section": "top_global",
+      "section": "world_politics",
       "headline": "[Sample] Fictional G20 ministers agree framework on undersea cable security",
       "country_region": "Global",
-      "category": "Top Global Headlines",
+      "category": "World News - Politics & Government",
       "event_date": "2026-12-11",
       "event_time": "",
       "published_date": "2026-12-11",
@@ -84,299 +472,11 @@
       ]
     },
     {
-      "id": "S02",
-      "section": "australia",
-      "headline": "[Sample] Fictional central bank holds cash rate, signals patience on cuts",
-      "country_region": "Australia",
-      "category": "Australia",
-      "event_date": "2026-12-10",
-      "event_time": "2:30 pm AEDT",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "In this fictional example, the Reserve Bank board left the cash rate unchanged at its December meeting, saying underlying inflation was easing but remained above the target band. The board's statement noted that labour-market conditions were still tight and that it wanted to see further evidence of slowing services inflation before considering any reduction. The governor said at a press conference that the board was 'not ruling anything in or out'. Markets had widely expected the hold. The Australian dollar was little changed after the decision, and major banks said they would keep their variable mortgage rates steady.",
-      "background": "Interest rates have been held at elevated levels to bring inflation back into the 2-3 per cent target band. Mortgage holders have faced higher repayments for an extended period.",
-      "why_it_matters": "The decision shapes mortgage repayments, business borrowing costs and the political debate over cost-of-living pressures heading into 2027.",
-      "impacts": [
-        {
-          "area": "Individuals & communities",
-          "text": "No relief yet for variable-rate borrowers."
-        },
-        {
-          "area": "Economy & markets",
-          "text": "Bond yields and the currency were steady because the hold was expected."
-        }
-      ],
-      "country_impact": [],
-      "what_next": "The next fictional board meeting is scheduled for February 2027, after the December-quarter inflation release.",
-      "impact_level": "High",
-      "impact_reason": "Directly affects millions of households with mortgages.",
-      "verification": "Official announcement",
-      "sources": [
-        {
-          "title": "Central bank keeps rates on hold",
-          "url": "https://example.com/sample/rba-hold",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example News"
-        },
-        {
-          "title": "Statement by the board (fictional)",
-          "url": "https://example.com/sample/rba-statement",
-          "kind": "official",
-          "status": "ok",
-          "publisher": "Example Central Bank"
-        }
-      ],
-      "importance": 8,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [
-        {
-          "label": "Cash rate target",
-          "value": "3.60% (fictional)",
-          "as_of": "10 Dec 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-2"
-        },
-        {
-          "label": "Trimmed mean inflation, annual",
-          "value": "3.1% (fictional)",
-          "as_of": "Sep quarter 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-2"
-        }
-      ],
-      "article_ids": [
-        "Asample0002"
-      ]
-    },
-    {
-      "id": "S03",
-      "section": "australia",
-      "headline": "[Sample] Victorian government announces fictional apprenticeship funding boost",
-      "country_region": "Australia - Victoria",
-      "category": "Australia",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "The Victorian government announced a fictional $150 million package to fund an additional 4,000 apprenticeship places in construction and clean-energy trades over three years. The premier said the program targets shortages identified by industry groups. Employer groups welcomed the funding but said wage subsidies for small businesses were also needed. The opposition said the announcement re-badged existing funding. Applications for training providers open in February.",
-      "background": "Victoria has a large pipeline of housing and infrastructure projects, and industry has warned of skills shortages in several trades.",
-      "why_it_matters": "Skills shortages slow housing construction and raise costs; more apprentices could ease that over time.",
-      "impacts": [
-        {
-          "area": "Business & industry",
-          "text": "Construction firms may gain access to more trainees from 2027."
-        },
-        {
-          "area": "Government & policy",
-          "text": "The opposition disputes how much of the money is new."
-        }
-      ],
-      "country_impact": [],
-      "what_next": "Training providers can apply from February 2027 (fictional).",
-      "impact_level": "Medium",
-      "impact_reason": "Relevant to housing supply but small relative to the overall shortage.",
-      "verification": "Official announcement",
-      "sources": [
-        {
-          "title": "Funding for 4,000 apprenticeships",
-          "url": "https://example.com/sample/vic-apprentices",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Melbourne News"
-        }
-      ],
-      "importance": 7,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [
-        {
-          "label": "New apprenticeship places",
-          "value": "4,000 (fictional)",
-          "as_of": "11 Dec 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-3"
-        }
-      ],
-      "article_ids": [
-        "Asample0003"
-      ]
-    },
-    {
-      "id": "S04",
-      "section": "nepal",
-      "headline": "[Sample] Fictional central bank report shows remittance inflows rising",
-      "country_region": "Nepal",
-      "category": "Nepal",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "A fictional monthly report from Nepal's central bank shows remittance inflows grew in the first four months of the fiscal year compared with the same period a year earlier, driven by workers in the Gulf states and Malaysia. The report says foreign-exchange reserves are sufficient to cover more than 12 months of imports. Officials attributed the growth to more workers leaving for foreign employment and to exchange-rate movements. Economists quoted in the report cautioned that heavy reliance on remittances leaves the economy vulnerable to conditions in destination countries.",
-      "background": "Remittances are equivalent to roughly a quarter of Nepal's GDP and are a major source of foreign currency and household income.",
-      "why_it_matters": "Strong remittances support household consumption and the balance of payments, but also reflect limited job opportunities at home.",
-      "impacts": [
-        {
-          "area": "Economy & markets",
-          "text": "Higher reserves support the currency peg and import capacity."
-        },
-        {
-          "area": "Individuals & communities",
-          "text": "Many families depend on income from relatives abroad."
-        }
-      ],
-      "country_impact": [
-        {
-          "country": "Australia",
-          "text": "Australia hosts a large Nepali student and worker community, a growing source of remittances."
-        }
-      ],
-      "what_next": "The next monthly report is expected in mid-January 2027 (fictional).",
-      "impact_level": "Medium",
-      "impact_reason": "Remittances are central to Nepal's economy.",
-      "verification": "Official announcement",
-      "sources": [
-        {
-          "title": "Remittance inflows rise",
-          "url": "https://example.com/sample/nrb-remit",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Kathmandu Daily"
-        },
-        {
-          "title": "Current macroeconomic situation report (fictional)",
-          "url": "https://example.com/sample/nrb-report",
-          "kind": "official",
-          "status": "ok",
-          "publisher": "Example Central Bank of Nepal"
-        }
-      ],
-      "importance": 6,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [
-        {
-          "label": "Import cover from reserves",
-          "value": "12.4 months (fictional)",
-          "as_of": "mid-Nov 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-4"
-        }
-      ],
-      "article_ids": [
-        "Asample0004"
-      ]
-    },
-    {
-      "id": "S05",
-      "section": "nepal",
-      "headline": "[Sample] Fictional parliamentary committee summons officials over road contract delays",
-      "country_region": "Nepal",
-      "category": "Nepal",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "A fictional parliamentary committee has asked senior roads department officials to explain delays on several highway contracts, according to a report in a Kathmandu newspaper. Committee members alleged that some contractors had received time extensions without penalties. The department has not yet responded publicly. The hearing is scheduled for next week.",
-      "background": "Delayed infrastructure contracts have been a recurring governance concern, raising costs and affecting travel times.",
-      "why_it_matters": "Parliamentary scrutiny could lead to penalties or contract cancellations, but the allegations have not been tested.",
-      "impacts": [
-        {
-          "area": "Government & policy",
-          "text": "Could prompt tighter contract enforcement rules."
-        }
-      ],
-      "country_impact": [],
-      "what_next": "The committee hearing is scheduled for 18 December 2026 (fictional).",
-      "impact_level": "Low",
-      "impact_reason": "Governance issue with limited immediate national impact.",
-      "verification": "Single-source report",
-      "sources": [
-        {
-          "title": "Committee to question roads officials",
-          "url": "https://example.com/sample/np-roads",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Kathmandu Daily"
-        }
-      ],
-      "importance": 10,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "ongoing",
-      "key_figures": [],
-      "article_ids": [
-        "Asample0005"
-      ]
-    },
-    {
-      "id": "S06",
-      "section": "united_states",
-      "headline": "[Sample] Fictional Senate committee advances AI safety disclosure bill",
-      "country_region": "United States",
-      "category": "United States",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "A fictional Senate committee voted 14-9 to advance a bill requiring developers of the largest AI models to publish safety testing summaries before release. Supporters said the bill increases transparency; opponents argued it could burden smaller companies and duplicate existing voluntary commitments. Several technology companies issued statements supporting the goal while asking for changes to the definition of covered models. The bill now goes to the full Senate, where its timing is uncertain.",
-      "background": "Federal AI legislation has moved slowly, with most current rules coming from executive actions and state laws.",
-      "why_it_matters": "If passed, it would create the first federal disclosure requirement for frontier AI models.",
-      "impacts": [
-        {
-          "area": "Technology & society",
-          "text": "Would require public safety summaries for the largest models."
-        },
-        {
-          "area": "Business & industry",
-          "text": "Compliance costs depend on which models are covered."
-        }
-      ],
-      "country_impact": [
-        {
-          "country": "Australia",
-          "text": "Australian policymakers watching US approaches as they consider their own AI guardrails."
-        }
-      ],
-      "what_next": "No date has been set for a full Senate vote.",
-      "impact_level": "Medium",
-      "impact_reason": "First step toward federal AI disclosure rules, but passage is uncertain.",
-      "verification": "Confirmed by multiple sources",
-      "sources": [
-        {
-          "title": "Senate panel advances AI bill",
-          "url": "https://example.com/sample/us-ai-bill",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Capitol News"
-        },
-        {
-          "title": "AI bill clears committee",
-          "url": "https://example.com/sample/us-ai-bill-2",
-          "kind": "corroborating",
-          "status": "ok",
-          "publisher": "Example Wire"
-        }
-      ],
-      "importance": 9,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [],
-      "article_ids": [
-        "Asample0006"
-      ]
-    },
-    {
       "id": "S07",
-      "section": "science",
+      "section": "world_science",
       "headline": "[Sample] Fictional study links coastal wetland restoration to higher fish stocks",
       "country_region": "Global",
-      "category": "Science & Research",
+      "category": "World News - Science, Technology & Environment",
       "event_date": "2026-12-11",
       "event_time": "",
       "published_date": "2026-12-11",
@@ -422,61 +522,11 @@
       ]
     },
     {
-      "id": "S08",
-      "section": "technology",
-      "headline": "[Sample] Fictional chipmaker reports record data-centre revenue",
-      "country_region": "United States",
-      "category": "Technology & Artificial Intelligence",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "A fictional chipmaker reported quarterly revenue above analyst expectations, driven by demand for data-centre processors used to train and run AI models. The company said supply constraints would ease next year. Shares rose in after-hours trading. Analysts noted that a small number of cloud providers account for most of the demand.",
-      "background": "Demand for AI computing has driven rapid growth in data-centre spending by large technology companies.",
-      "why_it_matters": "Results are a barometer for AI investment and influence technology share prices globally.",
-      "impacts": [
-        {
-          "area": "Economy & markets",
-          "text": "Technology indices often move on results from major AI suppliers."
-        }
-      ],
-      "country_impact": [],
-      "what_next": "The company will hold an investor day in March 2027 (fictional).",
-      "impact_level": "Medium",
-      "impact_reason": "Signals continuing heavy investment in AI infrastructure.",
-      "verification": "Official announcement",
-      "sources": [
-        {
-          "title": "Chipmaker beats forecasts on AI demand",
-          "url": "https://example.com/sample/chip-earnings",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Business Daily"
-        }
-      ],
-      "importance": 7,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [
-        {
-          "label": "Quarterly data-centre revenue",
-          "value": "US$40.2 billion (fictional)",
-          "as_of": "Quarter ended Nov 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-8"
-        }
-      ],
-      "article_ids": [
-        "Asample0008"
-      ]
-    },
-    {
       "id": "S09",
-      "section": "cybersecurity",
+      "section": "world_science",
       "headline": "[Sample] Fictional national cyber agency warns of actively exploited VPN flaw",
       "country_region": "Global",
-      "category": "Cybersecurity",
+      "category": "World News - Science, Technology & Environment",
       "event_date": "2026-12-11",
       "event_time": "",
       "published_date": "2026-12-11",
@@ -531,10 +581,10 @@
     },
     {
       "id": "S10",
-      "section": "business",
+      "section": "world_economy",
       "headline": "[Sample] Fictional global shares mixed as oil prices fall",
       "country_region": "Global",
-      "category": "Business & Economy",
+      "category": "World News - Economy & Business",
       "event_date": "2026-12-11",
       "event_time": "",
       "published_date": "2026-12-11",
@@ -577,56 +627,6 @@
       ],
       "article_ids": [
         "Asample0010"
-      ]
-    },
-    {
-      "id": "S11",
-      "section": "sports",
-      "headline": "[Sample] Fictional Nepal cricket team wins T20 series decider",
-      "country_region": "Nepal",
-      "category": "Sports",
-      "event_date": "2026-12-11",
-      "event_time": "",
-      "published_date": "2026-12-11",
-      "date_note": "",
-      "what_happened": "Nepal's men's cricket team won a fictional three-match T20 series 2-1 after chasing down a target of 158 in the final over of the deciding match in Kathmandu. The captain praised the team's middle order. The win lifts Nepal's standing ahead of a regional qualifying tournament next year.",
-      "background": "Nepal has built a strong cricket following and has been seeking more matches against higher-ranked teams.",
-      "why_it_matters": "Series wins strengthen the case for more international fixtures and funding.",
-      "impacts": [
-        {
-          "area": "Individuals & communities",
-          "text": "Cricket has a large and growing fan base in Nepal."
-        }
-      ],
-      "country_impact": [],
-      "what_next": "The regional qualifying tournament begins in February 2027 (fictional).",
-      "impact_level": "Low",
-      "impact_reason": "Sporting result with national interest.",
-      "verification": "Confirmed by multiple sources",
-      "sources": [
-        {
-          "title": "Nepal clinch T20 series",
-          "url": "https://example.com/sample/nepal-cricket",
-          "kind": "article",
-          "status": "ok",
-          "publisher": "Example Sports Desk"
-        }
-      ],
-      "importance": 9,
-      "follow_up_of": "",
-      "what_changed": "",
-      "story_status": "new",
-      "key_figures": [
-        {
-          "label": "Winning target chased",
-          "value": "158 (fictional)",
-          "as_of": "11 Dec 2026",
-          "source_title": "Example News",
-          "source_url": "https://example.com/sample/fig-11"
-        }
-      ],
-      "article_ids": [
-        "Asample0011"
       ]
     }
   ],

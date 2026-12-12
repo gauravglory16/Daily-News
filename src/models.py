@@ -19,7 +19,8 @@ class Article:
     published: datetime | None       # UTC; None when the feed gives no date
     summary: str = ""
     region_hint: str = "World"
-    section_hint: str = ""
+    topic_hint: str = ""             # politics | economy | society | science | sports (topical feeds)
+    image: str = ""                  # picture URL from the feed or the article page (https only)
     provider: str = ""               # rss | gdelt | newsapi
     language: str = "en"
     tier: int = 3                    # source reputation tier (1 best)
@@ -78,6 +79,7 @@ class Story:
     story_status: str = "new"        # new | ongoing | concluded
     key_figures: list[dict[str, str]] = field(default_factory=list)
     article_ids: list[str] = field(default_factory=list)
+    image: str = ""
 
     @property
     def primary_url(self) -> str:
@@ -93,7 +95,9 @@ class Newsletter:
     edition: int
     period_start: str
     period_end: str
-    sections: list[dict[str, Any]]   # [{key, title, stories: [Story]}]
+    sections: list[dict[str, Any]]   # [{key, title, country, stories: [Story]}]
+    countries: list[dict[str, Any]] = field(default_factory=list)  # [{key, title, flag, sections}]
+    show_images: bool = True
     executive_summary: str = ""
     top_developments: list[dict[str, Any]] = field(default_factory=list)
     biggest_issue: dict[str, Any] = field(default_factory=dict)

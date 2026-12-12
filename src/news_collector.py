@@ -37,6 +37,43 @@ def clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+_IMG_SRC = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
+
+
+def safe_image(url: str | None) -> str:
+    """Only absolute https image URLs (the site is served over https)."""
+    url = (url or "").strip()
+    if not url.startswith("https://") or len(url) > 1000 or " " in url:
+        return ""
+    lowered = url.lower().split("?")[0]
+    if any(lowered.endswith(ext) for ext in (".mp4", ".mp3", ".m3u8", ".pdf")):
+        return ""
+    if any(bad in lowered for bad in ("pixel", "tracking", "1x1", "spacer", "blank.gif", "feedburner")):
+        return ""
+    return url
+
+
+def entry_image(entry: Any) -> str:
+    """Picture from an RSS/Atom entry: media:content, media:thumbnail, enclosure, or <img> in the HTML."""
+    candidates: list[str] = []
+    for media in entry.get("media_content", []) or []:
+        if media.get("medium", "image") == "image" or "image" in (media.get("type") or ""):
+            candidates.append(media.get("url"))
+    for thumb in entry.get("media_thumbnail", []) or []:
+        candidates.append(thumb.get("url"))
+    for enc in entry.get("enclosures", []) or entry.get("links", []) or []:
+        if "image" in (enc.get("type") or ""):
+            candidates.append(enc.get("href") or enc.get("url"))
+    for html_field in [entry.get("summary", "")] + [c.get("value", "") for c in entry.get("content", []) or []]:
+        m = _IMG_SRC.search(html_field or "")
+        if m:
+            candidates.append(html.unescape(m.group(1)))
+    for c in candidates:
+        if safe_image(c):
+            return safe_image(c)
+    return ""
+
+
 def domain_of(url: str) -> str:
     host = (urlparse(url).hostname or "").lower()
     return host[4:] if host.startswith("www.") else host
@@ -141,10 +178,11 @@ class RSSSource(NewsSource):
             published=published,
             summary=truncate(summary, 600),
             region_hint=feed.get("region", "World"),
-            section_hint=feed.get("section", ""),
+            topic_hint=feed.get("topic", ""),
             provider="rss",
             language=feed.get("language", "en"),
             tier=self.settings.source_tier(domain),
+            image=entry_image(entry),
         )
 
 
@@ -220,6 +258,7 @@ class GDELTSource(NewsSource):
             provider="gdelt",
             language="en" if language == "english" else language,
             tier=self.settings.source_tier(domain),
+            image=safe_image(item.get("socialimage")),
         )
 
 
@@ -292,6 +331,7 @@ class NewsAPISource(NewsSource):
             region_hint=region,
             provider="newsapi",
             tier=self.settings.source_tier(domain),
+            image=safe_image(item.get("urlToImage")),
         )
 
 

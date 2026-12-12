@@ -2,18 +2,16 @@
 
 Stories are chosen by transparent rules instead of a language model:
 
-* Section: the feed's section, with keyword rules that move clearly topical
-  items (sport, cybersecurity, technology, science) to their own sections,
-  and region hints (Australia, Nepal, US) for items from GDELT/NewsAPI.
-* Importance score: source reputation tier + how many other outlets reported
-  the same story (from de-duplication) + recency + "hard news" keywords.
-  Soft content (quizzes, recipes, reviews, podcasts, live blogs, celebrity) is skipped.
-* Text: the publisher's own headline and summary, clearly labelled as such.
-  Nothing is rewritten, so nothing can be invented.
-
-The trade-off versus AI mode: no "why it matters", impact analysis, executive
-summary or follow-up explanations - just a well-organised, de-duplicated,
-linked list of the most important reporting.
+* Country: the feed's region (Australia / Nepal / United States / World); for
+  World feeds, a story is moved to a country block when its headline clearly
+  concerns that country (e.g. "Kathmandu", "Albanese", "White House").
+* Topic: politics, economy, society, science (incl. technology, cyber and
+  environment) or sports, from the feed's topic or headline keywords.
+* Importance score: source reputation tier + how many outlets reported the
+  same story + recency + "hard news" keywords. Only the highest-scoring stories
+  above ``free_mode.min_score`` are kept. Soft content (quizzes, live blogs,
+  reviews, podcasts...) is skipped.
+* Text and pictures: the publisher's own headline, summary and image, unchanged.
 """
 
 from __future__ import annotations
@@ -51,9 +49,26 @@ TOPIC_KEYWORDS: dict[str, list[str]] = {
 
 # Sections whose keyword match overrides a regional feed hint (an AFL result from
 # ABC's general feed belongs in Sports, an RBA decision stays in Australia).
-OVERRIDE_TOPICS = ("sports", "cybersecurity", "technology", "science")
+TOPIC_ORDER = ("sports", "science", "economy", "politics")   # first keyword match wins; else society
 
-REGION_TO_SECTION = {"australia": "australia", "nepal": "nepal", "united states": "united_states"}
+POLITICS_WORDS = ["government", "minister", "parliament", "election", "elections", "senate", "congress", "president",
+                  "premier", "party", "policy", "court", "law", "bill", "vote", "voters", "campaign", "opposition",
+                  "coalition", "labor", "liberal", "greens", "republican", "republicans", "democrat", "democrats",
+                  "white house", "trump", "albanese", "dutton", "ley", "allan", "prime minister", "mp", "mps",
+                  "council", "ceasefire", "war", "military", "army", "troops", "missile", "strike", "strikes",
+                  "sanctions", "diplomat", "diplomatic", "treaty", "summit", "nato", "un ", "embassy", "envoy",
+                  "corruption", "commission", "ministry", "cabinet", "governor", "mayor", "legislation", "referendum",
+                  "putin", "zelenskyy", "netanyahu", "modi", "xi", "coup", "protest", "protests", "attack"]
+
+COUNTRY_MARKERS = {
+    "nepal": ["nepal", "nepali", "nepalese", "kathmandu", "pokhara", "lalitpur", "rastra bank"],
+    "australia": ["australia", "australian", "australians", "albanese", "canberra", "sydney", "melbourne",
+                  "brisbane", "perth", "adelaide", "hobart", "queensland", "nsw", "new south wales", "tasmania",
+                  "victorian", "rba", "asx", "afl", "nrl", "socceroos", "matildas", "wallabies"],
+    "united_states": ["trump", "white house", "congress", "senate", "pentagon", "washington", "u.s.",
+                      "american", "americans", "federal reserve", "wall street", "biden", "republican",
+                      "democrat", "new york", "california", "texas", "florida", "nba", "nfl"],
+}
 
 HARD_NEWS = ["prime minister", "president", "government", "parliament", "minister", "election", "court",
              "senate", "congress", "law", "bill", "budget", "killed", "dead", "war", "ceasefire", "attack",
@@ -96,34 +111,49 @@ def same_story(a: set[str], b: set[str]) -> bool:
     return shared >= 3 and shared / max(1, min(len(a), len(b))) >= 0.5
 
 
-GENERAL_HINTS = ("", "australia", "nepal", "united_states", "top_global", "world_politics", "other", "society")
+TOPIC_KEYWORDS["science"] = (TOPIC_KEYWORDS["science"] + TOPIC_KEYWORDS["technology"]
+                             + TOPIC_KEYWORDS["cybersecurity"] + TOPIC_KEYWORDS["environment"])
+TOPIC_KEYWORDS["economy"] = TOPIC_KEYWORDS["business"]
+TOPIC_KEYWORDS["politics"] = POLITICS_WORDS
 
-_TOPIC_RE = {topic: re.compile(r"\b(" + "|".join(re.escape(k.strip()) for k in words) + r")\b", re.I)
-             for topic, words in TOPIC_KEYWORDS.items()}
+
+def _word_re(words: list[str]) -> re.Pattern[str]:
+    return re.compile(r"(?<![a-z0-9])(" + "|".join(re.escape(k.strip()) for k in words) + r")(?:s|es)?(?![a-z0-9])", re.I)
+
+
+_TOPIC_RE = {topic: _word_re(TOPIC_KEYWORDS[topic]) for topic in TOPIC_ORDER}
+_COUNTRY_RE = {c: _word_re(words) for c, words in COUNTRY_MARKERS.items()}
+REGION_TO_COUNTRY = {"australia": "australia", "nepal": "nepal", "united states": "united_states", "world": "world"}
 
 
 def _text(a: Article) -> str:
     return f" {a.title} {a.summary} ".lower()
 
 
-def classify_section(a: Article, section_keys: list[str]) -> str:
-    """Topical feeds keep their section; general/regional items are moved to
-    a topical section when the headline clearly belongs there."""
-    if a.section_hint in section_keys and a.section_hint not in GENERAL_HINTS:
-        return a.section_hint
-    headline = a.title
-    for topic in OVERRIDE_TOPICS:
-        if topic in section_keys and _TOPIC_RE[topic].search(headline):
+def classify_country(a: Article, country_keys: list[str]) -> str:
+    country = REGION_TO_COUNTRY.get((a.region_hint or "world").lower(), "world")
+    if country == "world":
+        # A world feed's story that is clearly about one of the focus countries goes there.
+        for c in ("nepal", "australia", "united_states"):
+            if c in country_keys and _COUNTRY_RE[c].search(f" {a.title} "):
+                return c
+    return country if country in country_keys else "world"
+
+
+def classify_topic(a: Article, topic_keys: list[str]) -> str:
+    if a.topic_hint in topic_keys:
+        if a.topic_hint != "politics" or not _TOPIC_RE["sports"].search(a.title):
+            return a.topic_hint
+    for topic in TOPIC_ORDER:
+        if topic in topic_keys and _TOPIC_RE[topic].search(f" {a.title} "):
             return topic
-    if a.section_hint in section_keys:
-        return a.section_hint
-    region_section = REGION_TO_SECTION.get((a.region_hint or "").lower())
-    if region_section:
-        return region_section
-    for topic in OVERRIDE_TOPICS + ("business", "environment"):
-        if topic in section_keys and _TOPIC_RE[topic].search(headline):
-            return topic
-    return "world_politics"
+    return "society" if "society" in topic_keys else topic_keys[0]
+
+
+def classify_section(a: Article, settings: Settings) -> str:
+    country = classify_country(a, [c["key"] for c in settings.countries])
+    topic = classify_topic(a, [t["key"] for t in settings.topics])
+    return f"{country}_{topic}"
 
 
 def score(a: Article, now: datetime) -> float:
@@ -149,12 +179,11 @@ def build_free_digest(
     now: datetime | None = None,
 ) -> tuple[list[Story], dict[str, Any]]:
     now = now or datetime.now(timezone.utc)
-    keys = settings.section_keys
+    min_score = float(settings.get("free_mode.min_score", 3.0))
     usable = [a for a in candidates if not is_soft(a) and (a.language or "en") == "en"]
     scored = sorted(((score(a, now), a) for a in usable), key=lambda x: -x[0])
 
-    buckets: dict[str, list[tuple[float, Article]]] = {k: [] for k in keys}
-    used: set[str] = set()
+    buckets: dict[str, list[tuple[float, Article]]] = {s["key"]: [] for s in settings.sections}
     chosen: list[tuple[set[str], Article]] = []
 
     def merge_if_duplicate(a: Article) -> bool:
@@ -164,41 +193,29 @@ def build_free_digest(
             if same_story(kw, other_kw):
                 if a.domain != other.domain and len(other.corroborating) < 6:
                     other.corroborating.append({"source": a.source, "url": a.url, "title": a.title})
+                if not other.image and a.image:
+                    other.image = a.image
                 return True
         return False
 
-    def take(section: str, sc: float, a: Article) -> None:
-        buckets[section].append((sc, a))
-        used.add(a.id)
-        chosen.append((keywords(a.title), a))
-
-    # Top global: the most widely reported, highest-scoring stories of the day.
-    if "top_global" in keys:
-        top_max = settings.section("top_global")["target_max"]
-        for sc, a in scored:
-            if len(buckets["top_global"]) >= top_max:
-                break
-            if len(a.corroborating) >= 1 and a.tier <= 2 and not merge_if_duplicate(a):
-                take("top_global", sc, a)
-
     for sc, a in scored:
-        if a.id in used or merge_if_duplicate(a):
+        if sc < min_score:
+            break
+        if merge_if_duplicate(a):
             continue
-        section = classify_section(a, keys)
-        if section == "top_global":
-            section = "world_politics"
-        limit = settings.section(section)["target_max"]
-        if len(buckets[section]) < limit:
-            take(section, sc, a)
+        key = classify_section(a, settings)
+        if len(buckets[key]) < settings.section(key)["target_max"]:
+            buckets[key].append((sc, a))
+            chosen.append((keywords(a.title), a))
 
+    tz = ZoneInfo(settings.timezone)
     stories: list[Story] = []
     n = 0
     for section in settings.sections:
         for sc, a in buckets[section["key"]]:
             n += 1
-            stories.append(_to_story(f"S{n:02d}", section, a, sc, ZoneInfo(settings.timezone)))
-
-    return stories, _front_page(settings, stories, buckets)
+            stories.append(_to_story(f"S{n:02d}", section, a, sc, tz))
+    return stories, _front_page(settings, stories)
 
 
 def _to_story(sid: str, section: dict[str, Any], a: Article, sc: float, tz: ZoneInfo) -> Story:
@@ -210,8 +227,8 @@ def _to_story(sid: str, section: dict[str, Any], a: Article, sc: float, tz: Zone
         id=sid,
         section=section["key"],
         headline=a.title,
-        country_region=a.region_hint or "World",
-        category=section["title"],
+        country_region=section["country_title"],
+        category=section["full_title"],
         event_date="",
         event_time="",
         published_date=a.published.astimezone(tz).strftime("%Y-%m-%d %-I:%M %p %Z") if a.published else "Not stated",
@@ -228,10 +245,11 @@ def _to_story(sid: str, section: dict[str, Any], a: Article, sc: float, tz: Zone
         sources=sources,
         importance=int(sc),
         article_ids=[a.id],
+        image=a.image,
     )
 
 
-def _front_page(settings: Settings, stories: list[Story], buckets: dict[str, Any]) -> dict[str, Any]:
+def _front_page(settings: Settings, stories: list[Story]) -> dict[str, Any]:
     def ref(s: Story, **extra: Any) -> dict[str, Any]:
         return {"story_id": s.id, "headline": s.headline, "anchor": f"story-{s.id}", "url": s.primary_url, **extra}
 
@@ -244,7 +262,7 @@ def _front_page(settings: Settings, stories: list[Story], buckets: dict[str, Any
         top.append(ref(s, why_it_matters=why))
 
     tech_watch = []
-    tech_stories = [s for s in stories if s.section in ("technology", "cybersecurity", "top_global", "business")]
+    tech_stories = [s for s in stories if s.section.endswith(("_science", "_economy"))]
     for company in settings.get("technology_watch", []) or []:
         pattern = re.compile(rf"\b{re.escape(company)}\b", re.I)
         match = next((s for s in tech_stories if pattern.search(s.headline + " " + s.what_happened)), None)

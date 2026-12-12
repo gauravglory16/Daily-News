@@ -1,7 +1,8 @@
 # ---------------------------------------------------------------------------
 # RSS / Atom feeds. Official feeds only; no scraping.
-#   region:   Australia | Nepal | United States | World
-#   section:  a hint for the AI (one of the section keys in settings.yaml)
+#   region:   Australia | Nepal | United States | World  (which country block)
+#   topic:    optional, for topical feeds: politics | economy | society | science | sports
+#             (general news feeds leave it out; each story's topic is then detected)
 #   enabled:  set false to switch a feed off
 #
 # Feed URLs change from time to time. Run `python -m src.main --check-feeds`
@@ -10,69 +11,69 @@
 # ---------------------------------------------------------------------------
 feeds:
   # ---------------- Australia ----------------
-  - {name: "ABC News - Top Stories", url: "https://www.abc.net.au/news/feed/2942460/rss.xml", region: Australia, section: australia}
-  - {name: "ABC News - Just In", url: "https://www.abc.net.au/news/feed/51120/rss.xml", region: Australia, section: australia}
-  - {name: "SBS News", url: "https://www.sbs.com.au/news/feed", region: Australia, section: australia}
-  - {name: "Guardian Australia", url: "https://www.theguardian.com/australia-news/rss", region: Australia, section: australia}
-  - {name: "The Age - Victoria", url: "https://www.theage.com.au/rss/national/victoria.xml", region: Australia, section: australia}
-  - {name: "The Age - Business", url: "https://www.theage.com.au/rss/business.xml", region: Australia, section: business}
-  - {name: "The Conversation (AU)", url: "https://theconversation.com/au/articles.atom", region: Australia, section: other}
-  - {name: "RBA Media Releases", url: "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", region: Australia, section: business}
+  - {name: "ABC News - Top Stories", url: "https://www.abc.net.au/news/feed/2942460/rss.xml", region: Australia}
+  - {name: "ABC News - Just In", url: "https://www.abc.net.au/news/feed/51120/rss.xml", region: Australia}
+  - {name: "SBS News", url: "https://www.sbs.com.au/news/feed", region: Australia}
+  - {name: "Guardian Australia", url: "https://www.theguardian.com/australia-news/rss", region: Australia}
+  - {name: "The Age - Victoria", url: "https://www.theage.com.au/rss/national/victoria.xml", region: Australia}
+  - {name: "The Age - Business", url: "https://www.theage.com.au/rss/business.xml", region: Australia, topic: economy}
+  - {name: "The Conversation (AU)", url: "https://theconversation.com/au/articles.atom", region: Australia}
+  - {name: "RBA Media Releases", url: "https://www.rba.gov.au/rss/rss-cb-media-releases.xml", region: Australia, topic: economy}
 
   # ---------------- Nepal ----------------
-  - {name: "The Kathmandu Post", url: "https://kathmandupost.com/rss", region: Nepal, section: nepal}
+  - {name: "The Kathmandu Post", url: "https://kathmandupost.com/rss", region: Nepal}
   # Disabled: feed URL returned 404 on 12 Dec 2026. Replace with a working URL to re-enable.
-  - {name: "The Himalayan Times", url: "https://thehimalayantimes.com/feed", region: Nepal, section: nepal, enabled: false}
-  - {name: "Onlinekhabar English", url: "https://english.onlinekhabar.com/feed", region: Nepal, section: nepal}
-  - {name: "Nepali Times", url: "https://nepalitimes.com/feed", region: Nepal, section: nepal}
+  - {name: "The Himalayan Times", url: "https://thehimalayantimes.com/feed", region: Nepal, enabled: false}
+  - {name: "Onlinekhabar English", url: "https://english.onlinekhabar.com/feed", region: Nepal}
+  - {name: "Nepali Times", url: "https://nepalitimes.com/feed", region: Nepal}
   # Disabled: site blocked automated requests (HTTP 403) on 12 Dec 2026.
-  - {name: "Republica", url: "https://myrepublica.nagariknetwork.com/feed", region: Nepal, section: nepal, enabled: false}
-  - {name: "Setopati (Nepali language)", url: "https://www.setopati.com/feed", region: Nepal, section: nepal}
+  - {name: "Republica", url: "https://myrepublica.nagariknetwork.com/feed", region: Nepal, enabled: false}
+  - {name: "Setopati (Nepali language)", url: "https://www.setopati.com/feed", region: Nepal}
 
   # ---------------- United States ----------------
-  - {name: "NPR News", url: "https://feeds.npr.org/1001/rss.xml", region: United States, section: united_states}
-  - {name: "NPR Politics", url: "https://feeds.npr.org/1014/rss.xml", region: United States, section: united_states}
-  - {name: "New York Times - US", url: "https://rss.nytimes.com/services/xml/rss/nyt/US.xml", region: United States, section: united_states}
-  - {name: "Washington Post - Politics", url: "https://feeds.washingtonpost.com/rss/politics", region: United States, section: united_states}
-  - {name: "CNBC - Top News", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", region: United States, section: business}
-  - {name: "CNBC - Economy", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html", region: United States, section: business}
-  - {name: "CNN - US", url: "http://rss.cnn.com/rss/cnn_us.rss", region: United States, section: united_states}
-  - {name: "Federal Reserve - Press Releases", url: "https://www.federalreserve.gov/feeds/press_all.xml", region: United States, section: business}
+  - {name: "NPR News", url: "https://feeds.npr.org/1001/rss.xml", region: United States}
+  - {name: "NPR Politics", url: "https://feeds.npr.org/1014/rss.xml", region: United States}
+  - {name: "New York Times - US", url: "https://rss.nytimes.com/services/xml/rss/nyt/US.xml", region: United States}
+  - {name: "Washington Post - Politics", url: "https://feeds.washingtonpost.com/rss/politics", region: United States}
+  - {name: "CNBC - Top News", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", region: United States, topic: economy}
+  - {name: "CNBC - Economy", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html", region: United States, topic: economy}
+  - {name: "CNN - US", url: "http://rss.cnn.com/rss/cnn_us.rss", region: United States}
+  - {name: "Federal Reserve - Press Releases", url: "https://www.federalreserve.gov/feeds/press_all.xml", region: United States, topic: economy}
 
   # ---------------- World ----------------
-  - {name: "BBC News - World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", region: World, section: top_global}
-  - {name: "BBC News - Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml", region: World, section: business}
-  - {name: "Guardian - World", url: "https://www.theguardian.com/world/rss", region: World, section: world_politics}
-  - {name: "New York Times - World", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", region: World, section: world_politics}
-  - {name: "Washington Post - World", url: "https://feeds.washingtonpost.com/rss/world", region: World, section: world_politics}
-  - {name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", region: World, section: world_politics}
-  - {name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", region: World, section: society}
-  - {name: "Financial Times - Home", url: "https://www.ft.com/rss/home", region: World, section: business}
+  - {name: "BBC News - World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", region: World}
+  - {name: "BBC News - Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml", region: World, topic: economy}
+  - {name: "Guardian - World", url: "https://www.theguardian.com/world/rss", region: World, topic: politics}
+  - {name: "New York Times - World", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", region: World, topic: politics}
+  - {name: "Washington Post - World", url: "https://feeds.washingtonpost.com/rss/world", region: World, topic: politics}
+  - {name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", region: World, topic: politics}
+  - {name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", region: World, topic: society}
+  - {name: "Financial Times - Home", url: "https://www.ft.com/rss/home", region: World, topic: economy}
 
   # ---------------- Science ----------------
-  - {name: "BBC - Science & Environment", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", region: World, section: science}
-  - {name: "Nature - News", url: "https://www.nature.com/nature.rss", region: World, section: science}
-  - {name: "ScienceDaily - Top Science", url: "https://www.sciencedaily.com/rss/top/science.xml", region: World, section: science}
-  - {name: "NASA News Releases", url: "https://www.nasa.gov/news-release/feed/", region: World, section: science}
-  - {name: "Guardian - Environment", url: "https://www.theguardian.com/environment/rss", region: World, section: environment}
+  - {name: "BBC - Science & Environment", url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", region: World, topic: science}
+  - {name: "Nature - News", url: "https://www.nature.com/nature.rss", region: World, topic: science}
+  - {name: "ScienceDaily - Top Science", url: "https://www.sciencedaily.com/rss/top/science.xml", region: World, topic: science}
+  - {name: "NASA News Releases", url: "https://www.nasa.gov/news-release/feed/", region: World, topic: science}
+  - {name: "Guardian - Environment", url: "https://www.theguardian.com/environment/rss", region: World, topic: science}
 
   # ---------------- Technology & AI ----------------
-  - {name: "BBC - Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml", region: World, section: technology}
-  - {name: "Guardian - Technology", url: "https://www.theguardian.com/technology/rss", region: World, section: technology}
-  - {name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", region: World, section: technology}
-  - {name: "The Verge", url: "https://www.theverge.com/rss/index.xml", region: World, section: technology}
-  - {name: "OpenAI News", url: "https://openai.com/news/rss.xml", region: World, section: technology}
-  - {name: "Google - The Keyword", url: "https://blog.google/rss/", region: World, section: technology}
-  - {name: "Microsoft - Official Blog", url: "https://blogs.microsoft.com/feed/", region: World, section: technology}
+  - {name: "BBC - Technology", url: "https://feeds.bbci.co.uk/news/technology/rss.xml", region: World, topic: science}
+  - {name: "Guardian - Technology", url: "https://www.theguardian.com/technology/rss", region: World, topic: science}
+  - {name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index", region: World, topic: science}
+  - {name: "The Verge", url: "https://www.theverge.com/rss/index.xml", region: World, topic: science}
+  - {name: "OpenAI News", url: "https://openai.com/news/rss.xml", region: World, topic: science}
+  - {name: "Google - The Keyword", url: "https://blog.google/rss/", region: World, topic: science}
+  - {name: "Microsoft - Official Blog", url: "https://blogs.microsoft.com/feed/", region: World, topic: science}
 
   # ---------------- Cybersecurity ----------------
-  - {name: "CISA Cybersecurity Advisories", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", region: United States, section: cybersecurity}
-  - {name: "UK NCSC", url: "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml", region: World, section: cybersecurity}
-  - {name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", region: World, section: cybersecurity}
-  - {name: "The Record", url: "https://therecord.media/feed", region: World, section: cybersecurity}
-  - {name: "Krebs on Security", url: "https://krebsonsecurity.com/feed/", region: World, section: cybersecurity}
+  - {name: "CISA Cybersecurity Advisories", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", region: United States, topic: science}
+  - {name: "UK NCSC", url: "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml", region: World, topic: science}
+  - {name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", region: World, topic: science}
+  - {name: "The Record", url: "https://therecord.media/feed", region: World, topic: science}
+  - {name: "Krebs on Security", url: "https://krebsonsecurity.com/feed/", region: World, topic: science}
 
   # ---------------- Sports ----------------
-  - {name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml", region: World, section: sports}
-  - {name: "ESPNcricinfo", url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", region: World, section: sports}
-  - {name: "Guardian - Sport", url: "https://www.theguardian.com/sport/rss", region: World, section: sports}
+  - {name: "BBC Sport", url: "https://feeds.bbci.co.uk/sport/rss.xml", region: World, topic: sports}
+  - {name: "ESPNcricinfo", url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", region: World, topic: sports}
+  - {name: "Guardian - Sport", url: "https://www.theguardian.com/sport/rss", region: World, topic: sports}

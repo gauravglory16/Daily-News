@@ -47,8 +47,9 @@ Rules:
 - Do not place the same development in more than one section.
 - Section targets are guides, not quotas. If there is not enough important news
   for a section, select fewer stories. Never pad with trivial items.
-- "top_global" is for the most consequential developments worldwide (they may
-  concern any country, including Australia, Nepal or the US).
+- Sections are "<country>_<topic>". Put a story in the block of the country it
+  is mainly about (australia, nepal, united_states); everything else goes in
+  world. Sections hold only a few stories: choose only the most important.
 - Nepal coverage is thin in international media: include significant Nepal
   stories from Nepali outlets when they are genuinely important.
 - If a story continues one of the tracked ongoing stories, set follow_up_of to
@@ -194,9 +195,9 @@ def editorial_schema() -> dict[str, Any]:
 
 
 def sections_block(sections: list[dict[str, Any]]) -> str:
-    lines = ["SECTIONS (key - title - target range - scope):"]
+    lines = ["SECTIONS (key - title - max stories - scope):"]
     for s in sections:
-        lines.append(f"- {s['key']} - {s['title']} - {s['target_min']}-{s['target_max']} stories - {s['description']}")
+        lines.append(f"- {s['key']} - {s.get('full_title', s['title'])} - up to {s['target_max']} - {s['description']}")
     return "\n".join(lines)
 
 

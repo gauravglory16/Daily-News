@@ -49,7 +49,13 @@ def build_newsletter(
     for section in settings.sections:
         items = [s for s in stories if s.section == section["key"]]
         if items:
-            sections.append({"key": section["key"], "title": section["title"], "stories": items})
+            sections.append({"key": section["key"], "title": section["title"], "stories": items,
+                             "country": section["country"]})
+    countries = []
+    for c in settings.countries:
+        subs = [s for s in sections if s["country"] == c["key"]]
+        if subs:
+            countries.append({"key": c["key"], "title": c["title"], "flag": c.get("flag", ""), "sections": subs})
     fmt = "%a %d %b %Y, %-I:%M %p %Z"
     return Newsletter(
         title=settings.get("newsletter.title", "GLOBAL DAILY INTELLIGENCE"),
@@ -60,6 +66,8 @@ def build_newsletter(
         period_start=period[0].astimezone(tz).strftime(fmt),
         period_end=period[1].astimezone(tz).strftime(fmt),
         sections=sections,
+        countries=countries,
+        show_images=bool(settings.get("layout.show_images", True)),
         executive_summary=editorial.get("executive_summary", ""),
         top_developments=editorial.get("top_developments", []),
         biggest_issue=editorial.get("biggest_issue", {}),

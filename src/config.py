@@ -73,8 +73,34 @@ class Settings:
         return node
 
     @property
+    def countries(self) -> list[dict[str, Any]]:
+        return self.raw["layout"]["countries"]
+
+    @property
+    def topics(self) -> list[dict[str, Any]]:
+        return self.raw["layout"]["topics"]
+
+    @property
     def sections(self) -> list[dict[str, Any]]:
-        return self.raw["sections"]
+        """Flattened country x topic grid, in display order."""
+        if "_sections" not in self.__dict__:
+            extra = int(self.get("layout.world_extra_stories", 0) or 0)
+            out = []
+            for c in self.countries:
+                for t in self.topics:
+                    out.append({
+                        "key": f"{c['key']}_{t['key']}",
+                        "country": c["key"],
+                        "country_title": c["title"],
+                        "topic": t["key"],
+                        "title": t["title"],
+                        "full_title": f"{c['title']} - {t['title']}",
+                        "description": f"{c['title']}: {t['description']} Focus: {c.get('focus', '')}",
+                        "target_min": 0,
+                        "target_max": int(t.get("max_stories", 3)) + (extra if c["key"] == "world" else 0),
+                    })
+            self.__dict__["_sections"] = out
+        return self.__dict__["_sections"]
 
     @property
     def section_keys(self) -> list[str]:
@@ -155,9 +181,10 @@ def _validate(settings: Settings) -> None:
     keys = settings.section_keys
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate section keys in settings.yaml")
+    topics = [t["key"] for t in settings.topics]
     for feed in settings.feeds:
-        if feed.get("section") and feed["section"] not in keys:
-            raise ValueError(f"Feed {feed.get('name')} has unknown section {feed['section']!r}")
+        if feed.get("topic") and feed["topic"] not in topics:
+            raise ValueError(f"Feed {feed.get('name')} has unknown topic {feed['topic']!r}")
     for stage in ("selection", "writing", "editorial"):
         if not settings.get(f"ai.stages.{stage}.model"):
             raise ValueError(f"ai.stages.{stage}.model is not configured")

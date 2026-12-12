@@ -12,73 +12,58 @@ newsletter:
   attach_html_copy: true            # when emailing: attach the full HTML (useful if Gmail clips a long email)
   output_dir: "output"
 
-# Sections, in display order. Targets are flexible upper/lower guides, not quotas.
-sections:
-  - key: top_global
-    title: "Top Global Headlines"
-    description: "The most significant international developments of the last 24 hours."
-    target_min: 5
-    target_max: 8
-  - key: australia
-    title: "Australia"
-    description: "Federal, state and territory politics (especially Victoria), economy, RBA and interest rates, employment, immigration and visas, housing, education, health, business, cybersecurity, infrastructure, public safety, environment."
-    target_min: 3
-    target_max: 5
-  - key: nepal
-    title: "Nepal"
-    description: "Federal politics, parties and parliament, elections, policy, economy, Nepal Rastra Bank, foreign employment and remittances, international relations, infrastructure, education, health, tourism, corruption and governance, social issues, technology."
-    target_min: 3
-    target_max: 5
-  - key: united_states
-    title: "United States"
-    description: "White House, Congress and Senate, federal and state politics, economy, inflation and the Federal Reserve, markets, technology companies, immigration and foreign policy, healthcare, education, military."
-    target_min: 3
-    target_max: 5
-  - key: world_politics
-    title: "World Politics & Geopolitics"
-    description: "International relations, diplomacy, conflicts, elections and government decisions (UK, EU, China, India, Japan, South Korea, Russia/Ukraine, Middle East, Africa, Southeast Asia and others)."
-    target_min: 2
-    target_max: 4
-  - key: science
-    title: "Science & Research"
-    description: "Scientific discoveries, medical research, space exploration, climate research, physics, biology and important peer-reviewed studies."
-    target_min: 2
-    target_max: 4
-  - key: technology
-    title: "Technology & Artificial Intelligence"
-    description: "AI developments; OpenAI, Anthropic, Microsoft, Google, Apple, Amazon, Meta, NVIDIA; cloud, software, robotics and emerging technology."
-    target_min: 2
-    target_max: 4
-  - key: cybersecurity
-    title: "Cybersecurity"
-    description: "Major cyberattacks, ransomware, data breaches, vulnerabilities, security advisories and government cybersecurity announcements."
-    target_min: 1
-    target_max: 3
-  - key: business
-    title: "Business & Economy"
-    description: "Global markets, banking, inflation, interest rates, major businesses, trade, investment and economic policy."
-    target_min: 2
-    target_max: 4
-  - key: sports
-    title: "Sports"
-    description: "Cricket, football/soccer, AFL, NRL, basketball, tennis, Formula 1, Olympics; Australian, Nepali and international sport."
-    target_min: 2
-    target_max: 4
-  - key: society
-    title: "Society & Social Issues"
-    description: "Human rights, education, healthcare, migration, employment, community developments and significant social movements."
-    target_min: 1
-    target_max: 3
-  - key: environment
-    title: "Environment & Climate"
-    description: "Climate change, natural disasters, renewable energy, conservation and environmental policy."
-    target_min: 1
-    target_max: 3
-  - key: other
-    title: "Other Important Developments"
-    description: "Significant news that does not fit the other sections."
-    target_min: 0
-    target_max: 4
+# Page layout: one block per country (in this order), each split into the
+# same topic sections. Each section is "<country>_<topic>", e.g. nepal_sports.
+# max_stories keeps only the most important stories; sections with no
+# important news are left out on that day.
+layout:
+  countries:
+    - key: australia
+      title: "Australia"
+      flag: "🇦🇺"
+      focus: "Federal, state and territory news (especially Victoria): parliament, RBA and interest rates, inflation, jobs, immigration and visas, housing, health, education, crime and public safety, cybersecurity, AFL/NRL/cricket."
+    - key: nepal
+      title: "Nepal"
+      flag: "🇳🇵"
+      focus: "Federal politics, parties and parliament, elections, Nepal Rastra Bank, remittances and foreign employment, corruption and governance, infrastructure, tourism, cricket and football."
+    - key: united_states
+      title: "United States"
+      flag: "🇺🇸"
+      focus: "White House, Congress, federal and state politics, Federal Reserve and markets, big tech and AI, immigration, foreign policy, healthcare, sports."
+    - key: world
+      title: "World News"
+      flag: "🌍"
+      focus: "Everything else of international significance: UK, EU, China, India, Japan, Korea, Russia/Ukraine, Middle East, Africa, Southeast Asia, global markets, science, technology and sport."
+  topics:
+    - key: politics
+      title: "Politics & Government"
+      description: "Government, parliament/congress, elections, policy, courts, diplomacy, conflict and security."
+      max_stories: 3
+    - key: economy
+      title: "Economy & Business"
+      description: "Economy, inflation, interest rates, markets, banking, trade, jobs and major companies."
+      max_stories: 3
+    - key: society
+      title: "Society & Social Issues"
+      description: "Health, education, migration, crime and public safety, human rights, community and social movements."
+      max_stories: 3
+    - key: science
+      title: "Science, Technology & Environment"
+      description: "Research, space, health science, AI and technology, cybersecurity, climate, disasters and environment."
+      max_stories: 3
+    - key: sports
+      title: "Sports"
+      description: "Cricket, football, AFL, NRL, tennis, basketball, Formula 1, Olympics and other major sport."
+      max_stories: 3
+  # The World block can hold a few more stories per section.
+  world_extra_stories: 1
+  # Pictures: from the feed (media:content / thumbnail / enclosure), else the
+  # article page's og:image. Hotlinked from the publisher; no downloads.
+  show_images: true
+
+# Free mode only: stories scoring below this are left out (see src/free_digest.py).
+free_mode:
+  min_score: 3.0
 
 # Companies tracked in the Technology Watch panel.
 technology_watch:

@@ -195,6 +195,11 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
     if mode == "free":
         stories, editorial = build_free_digest(settings, candidates)
         stories, _ = SourceValidator(settings).validate_stories(stories)
+        if settings.get("layout.show_images", True):
+            leads = [articles_by_id[s.article_ids[0]] for s in stories]
+            ArticleFetcher(settings).add_images(leads)
+            for story, lead in zip(stories, leads):
+                story.image = story.image or lead.image
     if not stories:
         raise RuntimeError("No stories to publish (no usable articles were collected)")
 
@@ -241,6 +246,8 @@ def run_ai_analysis(settings, secrets, candidates, articles_by_id, period, track
     chosen = [articles_by_id[aid] for s in selected for aid in s.article_ids]
     ArticleFetcher(settings).enrich(chosen)
     stories = analyser.write(selected, articles_by_id, {t["id"]: t for t in tracker.data["stories"]}, local_date)
+    for story in stories:
+        story.image = articles_by_id[story.article_ids[0]].image
     stories, link_notes = SourceValidator(settings).validate_stories(stories)
     log.info("%d stories after link validation (%s)", len(stories), "; ".join(link_notes) or "no drops")
     if not stories:
