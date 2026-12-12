@@ -82,7 +82,8 @@ HARD_NEWS = ["prime minister", "president", "government", "parliament", "ministe
 SOFT_CONTENT = re.compile(
     r"\b(quiz|recipe|horoscope|crossword|wordle|podcast|watch live|live updates|live:|as it happened|"
     r"in pictures|photos of the|review:|best .* to buy|deals?|celebrity|kardashian|royal baby|"
-    r"opinion|editorial|letters?:|newsletter|sponsored|advertisement|what to stream|tv guide|apod)\b"
+    r"opinion|editorial|letters?:|newsletter|sponsored|advertisement|what to stream|tv guide|apod|"
+    r"telethon|donate|christmas events|gift guide|competition|giveaway|subscribe)\b"
     r"|[–—-]\s*live\s*$"
     r"|\|\s*[A-Z][a-z]+(?:\s+[A-Z][a-z'’-]+)+\s*$",   # "Headline | Author Name" = opinion column
     re.I,
