@@ -1,12 +1,12 @@
 {
   "articles": [
     {
-      "canonical_url": "https://theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt",
-      "title": "Heatwave warnings issued across every part of Australia as hot weather intensifies",
+      "canonical_url": "https://abc.net.au/news/2026-12-12/tasmanian-government-cyber-attack/107493074",
+      "title": "'Personal data not compromised' in Tasmanian government cyber attack",
       "story_id": "S01",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://abc.net.au/news/2026-12-12/victoria-treaty-anniversary-overshadowed-by-wilson-tear-up/107489196",
@@ -14,15 +14,15 @@
       "story_id": "S02",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html",
-      "title": "Cyberattacks Hit Australia Every Six Minutes, Authorities Say",
+      "canonical_url": "https://abc.net.au/news/2026-12-12/liberals-win-sunbury-victoria-election/107493222",
+      "title": "Liberal candidate wins Sunbury in Victorian election",
       "story_id": "S03",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://theage.com.au/business/companies/woolworths-restores-everyday-rewards-spending-as-political-fight-erupts-over-hacking-20261212-p61lxa.html",
@@ -30,7 +30,7 @@
       "story_id": "S04",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://abc.net.au/news/2026-12-12/commonwealth-bank-online-banking-issues/107493094",
@@ -38,455 +38,351 @@
       "story_id": "S05",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://theguardian.com/australia-news/commentisfree/2026/dec/12/the-rba-was-once-required-to-ensure-australia-had-jobs-for-all-what-happened",
-      "title": "The RBA was once required to ensure Australia had ‘jobs for all’ – what happened? | Owen Bennett and Shireen Morris",
+      "canonical_url": "https://nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html",
+      "title": "Cyberattacks Hit Australia Every Six Minutes, Authorities Say",
       "story_id": "S06",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://theguardian.com/australia-news/commentisfree/2026/dec/12/mid-year-budget-myefo-jim-chalmers-albanese-labor-budget-cost-of-living-inflation-savings-tax",
-      "title": "Myefo was long on politics and short on steps to repair the budget. A gas tax would be a good place to start | Tom McIlroy",
-      "story_id": "S07",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://abc.net.au/news/2026-12-12/woolworths-hack-impacts-supply-everyday-rewards-points-back/107492774",
       "title": "Woolworths hit by supply shortages as reward points return, pork deliveries slashed",
+      "story_id": "S07",
+      "edition": 1,
+      "local_date": "2026-12-13",
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2026/dec/12/heatwave-warnings-australia-hot-weather-nsw-victoria-wa-nt",
+      "title": "Heatwave warnings issued across every part of Australia as hot weather intensifies",
       "story_id": "S08",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://abc.net.au/news/2026-12-12/tasmanian-government-cyber-attack/107493074",
-      "title": "'Personal data not compromised' in Tasmanian government cyber attack",
-      "story_id": "S09",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://theguardian.com/technology/2026/dec/12/supermarkets-banks-government-departments-australia-reels-from-a-week-of-relentless-cyber-attacks",
-      "title": "Supermarkets, banks, government departments: Australia reels from a week of relentless cyber-attacks",
-      "story_id": "S10",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478",
       "title": "Victims, witnesses confidential information accessed in Qld cyber incident",
-      "story_id": "S11",
+      "story_id": "S09",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://theguardian.com/football/2026/dec/11/matildas-draw-world-champions-spain-and-argentina-in-world-cup-group",
       "title": "Matildas’ World Cup group with Spain and Argentina could be a blessing in disguise",
-      "story_id": "S12",
+      "story_id": "S10",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/sport/cricket/articles/crq8l97dgvkpo",
       "title": "Australia face battle to save first Test against New Zealand",
-      "story_id": "S13",
+      "story_id": "S11",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://abc.net.au/news/2026-12-12/perth-bears-ceo-says-sacking-coach-mal-meninga-never-considered/107492814",
-      "title": "Perth Bears CEO says sacking coach Mal Meninga never considered",
-      "story_id": "S14",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://kathmandupost.com/world/2026/12/12/kyiv-car-bomb-kills-general-25-people-dead-in-insane-bus-strikes",
-      "title": "Kyiv car bomb kills general, 25 people dead in ‘insane’ bus strikes",
-      "story_id": "S15",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/national/2026/12/12/election-commission-for-may-local-polls-says-march-deadline-not-feasible",
       "title": "Election Commission for May local polls, says March deadline not feasible",
-      "story_id": "S16",
+      "story_id": "S12",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/national/2026/12/11/government-orders-ride-hailing-firms-to-ensure-services-at-hospitals-airports",
       "title": "Government orders ride-hailing firms to ensure services at hospitals, airports",
-      "story_id": "S17",
+      "story_id": "S13",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/11/nepal-s-procurement-laws-favour-chinese-companies-us-envoy-told-government-minister",
+      "title": "Nepal’s procurement laws favour Chinese companies, US envoy told government minister",
+      "story_id": "S14",
+      "edition": 1,
+      "local_date": "2026-12-13",
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/money/2026/12/12/bank-shareholders-with-over-1-percent-stake-deemed-significant-owners",
       "title": "Bank shareholders with over 1 percent stake deemed significant owners",
-      "story_id": "S18",
+      "story_id": "S15",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/money/2026/12/11/nepal-opens-electricity-trade-and-transmission-projects-to-private-sector",
       "title": "Nepal opens electricity trade and transmission projects to private sector",
-      "story_id": "S19",
+      "story_id": "S16",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/national/2026/12/12/nepali-youth-killed-by-indian-car-protesters-shut-birgunj-border",
       "title": "Nepali youth killed by Indian car, protesters shut Birgunj border",
-      "story_id": "S20",
+      "story_id": "S17",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://kathmandupost.com/world/2026/12/12/around-700-injured-others-killed-in-serbian-defence-facility-blast",
-      "title": "Around 700 injured, others killed in Serbian defence facility blast",
-      "story_id": "S21",
+      "canonical_url": "https://kathmandupost.com/national/2026/12/12/police-dismissal-of-women-s-calls-for-help-often-leads-to-tragedy",
+      "title": "Police dismissal of women’s calls for help often leads to tragedy",
+      "story_id": "S18",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://kathmandupost.com/sports/2026/12/12/nepal-need-169-runs-to-win-against-jersey",
-      "title": "Nepal need 169 runs to win against Jersey",
-      "story_id": "S22",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/nepali-diaspora/2026/12/12/meet-the-nepali-engineer-who-helped-power-the-international-space-station",
       "title": "Meet the Nepali engineer who helped power the International Space Station",
-      "story_id": "S23",
+      "story_id": "S19",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://english.onlinekhabar.com/hard-to-control-ai-use.html",
-      "title": "Learning to use AI is not the same as learning to control it",
-      "story_id": "S24",
+      "canonical_url": "https://kathmandupost.com/sports/2026/12/12/nepal-need-169-runs-to-win-against-jersey",
+      "title": "Nepal need 169 runs to win against Jersey",
+      "story_id": "S20",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://nepalitimes.com/nepal-crowdsources-bird-conservation",
-      "title": "Nepal crowdsources bird conservation",
-      "story_id": "S25",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://kathmandupost.com/sports/2026/12/12/nepal-close-in-on-world-cup-qualifier-after-third-straight-win",
       "title": "Nepal close in on World Cup Qualifier after third straight win",
-      "story_id": "S26",
+      "story_id": "S21",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://kathmandupost.com/sports/2026/12/12/nepal-defeat-jersey-by-three-wickets",
-      "title": "Nepal defeat Jersey by three wickets",
-      "story_id": "S27",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/news/articles/cwj0538ngd21o",
       "title": "Senate passes funding bill to avert US government shutdown",
-      "story_id": "S28",
+      "story_id": "S22",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://nytimes.com/2026/12/11/us/milwaukee-islamic-center-shooting-mosque.html",
       "title": "One Killed in ‘Targeted Attack’ at Milwaukee Mosque, Police Say",
-      "story_id": "S29",
+      "story_id": "S23",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://nytimes.com/2026/12/12/us/politics/trump-political-appointees-federal-government.html",
       "title": "Trump Expands Use of Political Appointees Across Federal Government",
-      "story_id": "S30",
+      "story_id": "S24",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://ft.com/content/1f659276-6b8d-47a9-8eab-72d02a3b3b73?syn-25a6b1a6=1",
-      "title": "Trump, Putin and Zelenskyy agree to Ukraine ‘holiday ceasefire’",
-      "story_id": "S31",
+      "canonical_url": "https://cnbc.com/2026/12/12/trump-inflation-approval-cnbc-survey.html",
+      "title": "Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows",
+      "story_id": "S25",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://cnbc.com/2026/12/11/passport-data-cyber-hack-altman-gates-royals.html",
-      "title": "Border cybersecurity flaws exposed passport data of Sam Altman, Bill Gates and British royals, U.S. researcher finds",
-      "story_id": "S32",
+      "canonical_url": "https://cnbc.com/2026/12/12/kalshi-block-trades-sports-contracts.html",
+      "title": "From sports combos to election contracts, here’s where Kalshi’s big block trades happen",
+      "story_id": "S26",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://cnbc.com/2026/12/12/cyberattack-onslaught-has-companies-shuffling-staff-and-racing-to-hire.html",
-      "title": "Cyberattack onslaught has companies shuffling staff and racing to hire",
-      "story_id": "S33",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://nytimes.com/2026/12/12/us/politics/the-final-midterms-what-to-know-about-louisianas-house-runoffs-on-saturday.html",
       "title": "The Final Midterms: What to Know About Louisiana’s House Runoffs on Saturday.",
-      "story_id": "S34",
+      "story_id": "S27",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
-      "title": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
-      "story_id": "S35",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://npr.org/2026/12/11/nx-s1-6076311/two-people-dead-including-suspect-in-shooting-at-a-milwaukee-mosque",
       "title": "What we know about the Milwaukee Islamic center shooting",
-      "story_id": "S36",
+      "story_id": "S28",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://npr.org/2026/12/12/nx-s1-6070616/week-in-politics-government-spending-bill-passes-nvidia-ceo-testifies-to-house",
-      "title": "Week in Politics: Government spending bill passes; Nvidia CEO testifies to House",
-      "story_id": "S37",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://nature.com/articles/d41586-026-04068-x",
       "title": "US lawmakers block controversial White House science overhaul",
-      "story_id": "S38",
+      "story_id": "S29",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://washingtonpost.com/politics/2026/12/11/trump-orders-accelerated-ai-effort-protect-against-cyberattacks",
       "title": "Trump orders accelerated effort to use AI to protect against cyberattacks",
-      "story_id": "S39",
+      "story_id": "S30",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://theguardian.com/sport/2026/dec/12/celtics-spurs-nba-cup-final-victor-wembanyama-jayson-tatum",
       "title": "Wembanyama denied in latest trophy bid as Celtics top Spurs for NBA Cup",
-      "story_id": "S40",
+      "story_id": "S31",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027",
       "title": "U.S. draw sets up Sweden showdown at 2027 Women's World Cup",
-      "story_id": "S41",
+      "story_id": "S32",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://nytimes.com/2026/12/12/world/europe/oldest-person-dies-england.html",
-      "title": "Ethel Caterham, World’s Oldest Person, Dies at 117",
-      "story_id": "S42",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://theguardian.com/business/2026/dec/12/90bn-of-water-firms-debts-could-be-reclassified-as-uk-governments",
       "title": "£90bn of water firms’ debts could be reclassified as UK government’s",
-      "story_id": "S43",
+      "story_id": "S33",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://nytimes.com/2026/12/12/world/middleeast/yemen-prison-strike-fatalities.html",
       "title": "Strike on Yemen Prison Kills Dozens, Houthi Health Ministry Says",
-      "story_id": "S44",
+      "story_id": "S34",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/news/articles/c6y4jkvm2lkvo",
       "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
-      "story_id": "S45",
+      "story_id": "S35",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/politics/2026/dec/12/zarah-sultana-quits-your-party-after-accusing-its-leaders-of-bullying",
+      "title": "Zarah Sultana quits Your Party after accusing its leaders of ‘bullying’",
+      "story_id": "S36",
+      "edition": 1,
+      "local_date": "2026-12-13",
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://ft.com/content/f0e20b05-819b-4aae-bb88-bfa0ab69d0b0?syn-25a6b1a6=1",
       "title": "Meloni scuppers extension of EU carbon trading system",
-      "story_id": "S46",
+      "story_id": "S37",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://ft.com/content/d7447077-db41-4790-8a3f-ba792c1fad45?syn-25a6b1a6=1",
-      "title": "Anthropic’s first major investor says AI labs are ‘walking off the cliff’",
-      "story_id": "S47",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/news/articles/c3qj51gwwv2eo",
       "title": "Jensen Huang was unsure if he had security clearance. How is that possible?",
-      "story_id": "S48",
+      "story_id": "S38",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://ft.com/content/6ef8e7a7-37ca-4677-ae57-76dec6e21fd8?syn-25a6b1a6=1",
-      "title": "Hundreds injured as Serbian arms factory rocked by explosions",
-      "story_id": "S49",
+      "canonical_url": "https://bbc.co.uk/news/articles/cqx2wd0rxzjlo",
+      "title": "Free kids' Christmas events at 'challenging time'",
+      "story_id": "S39",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/12/world/europe/oldest-person-dies-england.html",
+      "title": "Ethel Caterham, World’s Oldest Person, Dies at 117",
+      "story_id": "S40",
+      "edition": 1,
+      "local_date": "2026-12-13",
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/news/articles/cjr4g9q5k1eko",
       "title": "Ex-Catalan separatist leader returns to Spain from self-imposed exile",
-      "story_id": "S50",
+      "story_id": "S41",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://bbc.co.uk/news/videos/c9772gv4elk3o",
-      "title": "'It's a catastrophe': Moment blast rips through Serbia explosives factory",
-      "story_id": "S51",
+      "canonical_url": "https://npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
+      "title": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
+      "story_id": "S42",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://bbc.co.uk/news/articles/ck3wg3yd3yp4o",
-      "title": "Can Nigeria's 'Obidient' movement turn their online energy into political power again?",
-      "story_id": "S52",
+      "canonical_url": "https://theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks",
+      "title": "Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks",
+      "story_id": "S43",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://bbc.co.uk/news/articles/cwz0kj5xe02ro",
-      "title": "A woman who killed her husband escaped jail by impersonating her daughter. Then she vanished",
-      "story_id": "S53",
+      "canonical_url": "https://theguardian.com/society/2026/dec/12/the-guardian-charity-telethon-2026-speak-to-our-journalists-and-donate",
+      "title": "The Guardian charity telethon 2026: speak to our journalists and donate",
+      "story_id": "S44",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
-      "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
-      "story_id": "S54",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://theguardian.com/environment/2026/dec/12/bee-killing-pesticides-uk-being-approved-wildlife-trusts",
       "title": "Use of bee-killing pesticides in UK being approved ‘in secret’, campaigners say",
-      "story_id": "S55",
+      "story_id": "S45",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://bbc.co.uk/news/articles/c3n0lvylpgevo",
-      "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
-      "story_id": "S56",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://bbc.co.uk/news/articles/c6gm3dmwye4yo",
-      "title": "Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems",
-      "story_id": "S57",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/news/articles/ckreglqz01e2o",
       "title": "Burnham releases list of 54 events showing dealings with Manchester City",
-      "story_id": "S58",
+      "story_id": "S46",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
-    },
-    {
-      "canonical_url": "https://theguardian.com/politics/2026/dec/12/the-key-questions-about-andy-burnhams-meetings-with-manchester-city-officials",
-      "title": "The key questions about Andy Burnham’s meetings with Manchester City officials",
-      "story_id": "S59",
-      "edition": 1,
-      "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
       "canonical_url": "https://bbc.co.uk/sport/football/articles/cm93r5p34ld0o",
       "title": "Man City auditor investigated by finance regulator",
-      "story_id": "S60",
+      "story_id": "S47",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     },
     {
-      "canonical_url": "https://theguardian.com/sport/2026/dec/12/anthony-joshua-fury-fight-mike-tyson-inspiration",
-      "title": "‘Inspiration from Mike Tyson’: Joshua reveals plot to take down ‘rangy’ Fury",
-      "story_id": "S61",
+      "canonical_url": "https://theguardian.com/sport/2026/dec/12/cardiff-the-big-winner-of-joshua-fury-fight-despite-anticlimactic-showdown",
+      "title": "Cardiff the big winner of Joshua-Fury fight despite anticlimactic showdown",
+      "story_id": "S48",
       "edition": 1,
       "local_date": "2026-12-13",
-      "sent_at": "2026-12-12T13:48:00.022749+00:00"
+      "sent_at": "2026-12-12T13:52:30.299667+00:00"
     }
   ]
 }
