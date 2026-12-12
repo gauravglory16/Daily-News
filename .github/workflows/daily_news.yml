@@ -113,7 +113,7 @@ jobs:
           git commit -m "Daily edition $(TZ=Australia/Sydney date +%Y-%m-%d) [skip ci]"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
-            git pull --rebase
+            git pull --rebase -X theirs  # on conflict keep this run's new edition
           done
           echo "::error::Could not push the new edition"
           exit 1
