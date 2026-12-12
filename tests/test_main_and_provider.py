@@ -186,3 +186,18 @@ def test_refusal_raises(settings, monkeypatch):
     monkeypatch.setattr(provider.client.beta.messages, "stream", lambda **kw: Stream())
     with pytest.raises(AIRefusal):
         provider.generate_json(stage="selection", system="s", user="u", schema={})
+
+
+def test_forced_redo_reuses_articles_and_edition_number(wired):
+    settings, secrets, sent, _ = wired
+    settings.raw["delivery"]["send_email"] = False
+    settings.raw["ai"]["enabled"] = False
+    first = {}
+    main_mod.run_pipeline(settings, secrets, _args(), first)
+    hist = main_mod.RunHistory(settings.path("history.run_history_file"))
+    hist.record(first)
+    hist.save()
+    redo = {}
+    main_mod.run_pipeline(settings, secrets, _args(force=True), redo)
+    assert redo["status"] == "published" and redo["edition"] == first["edition"]
+    assert redo["stories"] == first["stories"]

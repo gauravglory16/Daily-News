@@ -64,9 +64,36 @@ HARD_NEWS = ["prime minister", "president", "government", "parliament", "ministe
 SOFT_CONTENT = re.compile(
     r"\b(quiz|recipe|horoscope|crossword|wordle|podcast|watch live|live updates|live:|as it happened|"
     r"in pictures|photos of the|review:|best .* to buy|deals?|celebrity|kardashian|royal baby|"
-    r"opinion|editorial|letters?:|newsletter|sponsored|advertisement|what to stream|tv guide)\b",
+    r"opinion|editorial|letters?:|newsletter|sponsored|advertisement|what to stream|tv guide|apod)\b"
+    r"|[–—-]\s*live\s*$",
     re.I,
 )
+
+STOPWORDS = set("""about after again against also amid among another because been before being between both
+could does doing during each from further have having here into just last like made make many more most much
+must near next once only other over said says same should since some such than that their them then there these
+they this those through under until very what when where which while will with would your know year years week
+first""".split())
+
+
+def keywords(title: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", title.lower())
+    out = set()
+    for w in words:
+        if len(w) < 4 or w in STOPWORDS:
+            continue
+        for suffix in ("ing", "es", "s"):
+            if w.endswith(suffix) and len(w) - len(suffix) >= 4:
+                w = w[: -len(suffix)]
+                break
+        out.add(w)
+    return out
+
+
+def same_story(a: set[str], b: set[str]) -> bool:
+    """Different headlines about the same event share most of their key words."""
+    shared = len(a & b)
+    return shared >= 3 and shared / max(1, min(len(a), len(b))) >= 0.5
 
 
 GENERAL_HINTS = ("", "australia", "nepal", "united_states", "top_global", "world_politics", "other", "society")
@@ -128,6 +155,22 @@ def build_free_digest(
 
     buckets: dict[str, list[tuple[float, Article]]] = {k: [] for k in keys}
     used: set[str] = set()
+    chosen: list[tuple[set[str], Article]] = []
+
+    def merge_if_duplicate(a: Article) -> bool:
+        """If an already-chosen story covers the same event, add this one as an extra source."""
+        kw = keywords(a.title)
+        for other_kw, other in chosen:
+            if same_story(kw, other_kw):
+                if a.domain != other.domain and len(other.corroborating) < 6:
+                    other.corroborating.append({"source": a.source, "url": a.url, "title": a.title})
+                return True
+        return False
+
+    def take(section: str, sc: float, a: Article) -> None:
+        buckets[section].append((sc, a))
+        used.add(a.id)
+        chosen.append((keywords(a.title), a))
 
     # Top global: the most widely reported, highest-scoring stories of the day.
     if "top_global" in keys:
@@ -135,20 +178,18 @@ def build_free_digest(
         for sc, a in scored:
             if len(buckets["top_global"]) >= top_max:
                 break
-            if len(a.corroborating) >= 1 and a.tier <= 2:
-                buckets["top_global"].append((sc, a))
-                used.add(a.id)
+            if len(a.corroborating) >= 1 and a.tier <= 2 and not merge_if_duplicate(a):
+                take("top_global", sc, a)
 
     for sc, a in scored:
-        if a.id in used:
+        if a.id in used or merge_if_duplicate(a):
             continue
         section = classify_section(a, keys)
         if section == "top_global":
             section = "world_politics"
         limit = settings.section(section)["target_max"]
         if len(buckets[section]) < limit:
-            buckets[section].append((sc, a))
-            used.add(a.id)
+            take(section, sc, a)
 
     stories: list[Story] = []
     n = 0

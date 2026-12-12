@@ -136,6 +136,14 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
         run["status"] = "skipped_already_sent"
         return 0
 
+    if history.already_sent(local_date):  # --force: redo today's edition with the same number
+        previous = history.edition_for(local_date)
+        processed.forget(local_date, previous)
+        if previous:
+            edition = previous
+            run["edition"] = edition
+        run["redo"] = True
+
     use_ai = settings.ai_enabled
     send_email = settings.send_email
     publish_site = settings.publish_site
@@ -211,7 +219,7 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
     if send_email:
         send_newsletter(settings, secrets, renderer, nl, html)
     run["status"] = ("published" if publish_site else "sent") + ("_fallback" if fallback else "")
-    processed.record(stories, articles_by_id, edition)
+    processed.record(stories, articles_by_id, edition, local_date=local_date)
     if mode == "ai":
         tracker.update(stories, local_date)
     processed.save()

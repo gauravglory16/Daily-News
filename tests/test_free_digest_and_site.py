@@ -72,3 +72,19 @@ def test_site_publisher_archive_and_pruning(settings, tmp_path):
     index = (site / "index.html").read_text()
     assert index.index("2026-12-12/") < index.index("2026-12-11/")   # newest first
     assert (site / ".nojekyll").exists()
+
+
+def test_same_event_with_different_headlines_is_merged(settings):
+    items = [
+        art("Senate passes funding bill to avert US government shutdown", hint="united_states",
+            region="United States", corr=1, domain="npr.org"),
+        art("Senate passes stopgap bill, narrowly averting government shutdown", hint="united_states",
+            region="United States", domain="nytimes.com"),
+        art("US Senate averts shutdown by passing short-term funding bill", hint="world_politics", domain="bbc.co.uk"),
+        art("Chelsea v London City Lionesses: Women's Super League – live", hint="sports", domain="theguardian.com"),
+        art("Heatwave warnings issued across every part of Australia", hint="australia", region="Australia"),
+    ]
+    stories, _ = build_free_digest(settings, items, now=NOW)
+    senate = [s for s in stories if "Senate" in s.headline]
+    assert len(senate) == 1 and len(senate[0].sources) == 4   # lead + original corroboration + 2 merged
+    assert not any("– live" in s.headline for s in stories)

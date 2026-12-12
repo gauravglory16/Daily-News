@@ -42,7 +42,16 @@ class ProcessedArticles:
     def sent_titles(self) -> list[str]:
         return [a["title"] for a in self.data["articles"] if a.get("title")]
 
-    def record(self, stories: list[Story], articles_by_id: dict[str, Any], edition: int, now: datetime | None = None) -> None:
+    def forget(self, local_date: str, edition: int | None = None) -> None:
+        """Used when an edition is redone: its articles become available again."""
+        before = len(self.data["articles"])
+        self.data["articles"] = [a for a in self.data["articles"]
+                                 if a.get("local_date") != local_date
+                                 and not (edition is not None and a.get("edition") == edition)]
+        log.info("Redoing %s: %d previously used articles released", local_date, before - len(self.data["articles"]))
+
+    def record(self, stories: list[Story], articles_by_id: dict[str, Any], edition: int,
+               now: datetime | None = None, local_date: str = "") -> None:
         stamp = (now or utcnow()).isoformat()
         known = self.sent_urls
         for story in stories:
@@ -59,6 +68,7 @@ class ProcessedArticles:
                     "title": art.title,
                     "story_id": story.id,
                     "edition": edition,
+                    "local_date": local_date,
                     "sent_at": stamp,
                 })
 
@@ -156,6 +166,12 @@ class RunHistory:
         editions = [r.get("edition", 0) for r in self.data["runs"]
                     if r.get("status") in DELIVERED_STATUSES and not r.get("sample")]
         return (max(editions) if editions else 0) + 1
+
+    def edition_for(self, local_date: str) -> int | None:
+        for r in reversed(self.data["runs"]):
+            if r.get("local_date") == local_date and r.get("status") in DELIVERED_STATUSES and not r.get("sample"):
+                return r.get("edition")
+        return None
 
     def record(self, entry: dict[str, Any]) -> None:
         self.data["runs"].append(entry)
