@@ -42,19 +42,19 @@ layout:
     - key: economy
       title: "Economy & Business"
       description: "Economy, inflation, interest rates, markets, banking, trade, jobs and major companies."
-      max_stories: 3
+      max_stories: 2
     - key: society
       title: "Society & Social Issues"
       description: "Health, education, migration, crime and public safety, human rights, community and social movements."
-      max_stories: 3
+      max_stories: 2
     - key: science
       title: "Science, Technology & Environment"
       description: "Research, space, health science, AI and technology, cybersecurity, climate, disasters and environment."
-      max_stories: 3
+      max_stories: 2
     - key: sports
       title: "Sports"
       description: "Cricket, football, AFL, NRL, tennis, basketball, Formula 1, Olympics and other major sport."
-      max_stories: 3
+      max_stories: 2
   # The World block can hold a few more stories per section.
   world_extra_stories: 1
   # Pictures: from the feed (media:content / thumbnail / enclosure), else the
@@ -63,7 +63,7 @@ layout:
 
 # Free mode only: stories scoring below this are left out (see src/free_digest.py).
 free_mode:
-  min_score: 3.0
+  min_score: 3.5
 
 # Companies tracked in the Technology Watch panel.
 technology_watch:

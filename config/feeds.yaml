@@ -35,7 +35,7 @@ feeds:
   - {name: "NPR Politics", url: "https://feeds.npr.org/1014/rss.xml", region: United States}
   - {name: "New York Times - US", url: "https://rss.nytimes.com/services/xml/rss/nyt/US.xml", region: United States}
   - {name: "Washington Post - Politics", url: "https://feeds.washingtonpost.com/rss/politics", region: United States}
-  - {name: "CNBC - Top News", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", region: United States, topic: economy}
+  - {name: "CNBC - Top News", url: "https://www.cnbc.com/id/100003114/device/rss/rss.html", region: United States}
   - {name: "CNBC - Economy", url: "https://www.cnbc.com/id/20910258/device/rss/rss.html", region: United States, topic: economy}
   - {name: "CNN - US", url: "http://rss.cnn.com/rss/cnn_us.rss", region: United States}
   - {name: "Federal Reserve - Press Releases", url: "https://www.federalreserve.gov/feeds/press_all.xml", region: United States, topic: economy}
@@ -43,10 +43,10 @@ feeds:
   # ---------------- World ----------------
   - {name: "BBC News - World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", region: World}
   - {name: "BBC News - Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml", region: World, topic: economy}
-  - {name: "Guardian - World", url: "https://www.theguardian.com/world/rss", region: World, topic: politics}
-  - {name: "New York Times - World", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", region: World, topic: politics}
-  - {name: "Washington Post - World", url: "https://feeds.washingtonpost.com/rss/world", region: World, topic: politics}
-  - {name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", region: World, topic: politics}
+  - {name: "Guardian - World", url: "https://www.theguardian.com/world/rss", region: World}
+  - {name: "New York Times - World", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", region: World}
+  - {name: "Washington Post - World", url: "https://feeds.washingtonpost.com/rss/world", region: World}
+  - {name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml", region: World}
   - {name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", region: World, topic: society}
   - {name: "Financial Times - Home", url: "https://www.ft.com/rss/home", region: World, topic: economy}
 

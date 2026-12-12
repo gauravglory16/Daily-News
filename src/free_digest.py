@@ -28,7 +28,9 @@ TOPIC_KEYWORDS: dict[str, list[str]] = {
     "sports": ["cricket", "football", "soccer", "afl", "nrl", "a-league", "tennis", "formula 1", "formula one",
                "grand prix", "f1", "olympic", "fifa", "world cup", "premier league", "test match", "t20", "odi",
                "wicket", "innings", "nba", "basketball", "rugby", "golf", "grand slam", "socceroos", "matildas",
-               "wallabies", "kangaroos", "big bash", "ipl", "champions league", "coach", "batting", "bowler"],
+               "wallabies", "kangaroos", "big bash", "ipl", "champions league", "coach", "batting", "bowler",
+               "runs", "qualifier", "squad", "striker", "medal", "championship", "tournament", "match",
+               "semi-final", "quarter-final", "nba cup", "wembanyama", "boxing", "fury"],
     "cybersecurity": ["cyber", "ransomware", "data breach", "hacker", "hackers", "hacked", "malware", "phishing",
                       "vulnerability", "vulnerabilities", "zero-day", "cve-", "ddos", "spyware", "botnet",
                       "security advisory", "infostealer", "exploit"],
@@ -51,14 +53,15 @@ TOPIC_KEYWORDS: dict[str, list[str]] = {
 # ABC's general feed belongs in Sports, an RBA decision stays in Australia).
 TOPIC_ORDER = ("sports", "science", "economy", "politics")   # first keyword match wins; else society
 
-POLITICS_WORDS = ["government", "minister", "parliament", "election", "elections", "senate", "congress", "president",
+POLITICS_WORDS = ["politics", "political", "politician", "government", "minister", "parliament", "election", "elections", "senate", "congress", "president",
                   "premier", "party", "policy", "court", "law", "bill", "vote", "voters", "campaign", "opposition",
                   "coalition", "labor", "liberal", "greens", "republican", "republicans", "democrat", "democrats",
                   "white house", "trump", "albanese", "dutton", "ley", "allan", "prime minister", "mp", "mps",
                   "council", "ceasefire", "war", "military", "army", "troops", "missile", "strike", "strikes",
                   "sanctions", "diplomat", "diplomatic", "treaty", "summit", "nato", "un ", "embassy", "envoy",
                   "corruption", "commission", "ministry", "cabinet", "governor", "mayor", "legislation", "referendum",
-                  "putin", "zelenskyy", "netanyahu", "modi", "xi", "coup", "protest", "protests", "attack"]
+                  "putin", "zelenskyy", "netanyahu", "modi", "xi", "coup", "protest", "protests", "attack",
+                  "bomb", "bombing", "terror", "terrorist", "militant", "militants", "rebel", "airstrike", "hostage"]
 
 COUNTRY_MARKERS = {
     "nepal": ["nepal", "nepali", "nepalese", "kathmandu", "pokhara", "lalitpur", "rastra bank"],
@@ -80,7 +83,8 @@ SOFT_CONTENT = re.compile(
     r"\b(quiz|recipe|horoscope|crossword|wordle|podcast|watch live|live updates|live:|as it happened|"
     r"in pictures|photos of the|review:|best .* to buy|deals?|celebrity|kardashian|royal baby|"
     r"opinion|editorial|letters?:|newsletter|sponsored|advertisement|what to stream|tv guide|apod)\b"
-    r"|[–—-]\s*live\s*$",
+    r"|[–—-]\s*live\s*$"
+    r"|\|\s*[A-Z][a-z]+(?:\s+[A-Z][a-z'’-]+)+\s*$",   # "Headline | Author Name" = opinion column
     re.I,
 )
 
@@ -91,24 +95,34 @@ they this those through under until very what when where which while will with w
 first""".split())
 
 
+SYNONYMS = {
+    "explosion": "blast", "explosive": "blast", "explode": "blast", "exploded": "blast",
+    "killed": "dead", "kill": "dead", "die": "dead", "dies": "dead", "died": "dead", "death": "dead",
+    "deaths": "dead", "fatal": "dead", "wounded": "injured", "injuries": "injured", "injure": "injured",
+    "facility": "factory", "plant": "factory", "shooting": "attack", "gunman": "attack", "stopgap": "funding",
+    "averting": "avert", "averted": "avert", "averts": "avert", "polls": "election", "poll": "election",
+}
+
+
 def keywords(title: str) -> set[str]:
-    words = re.findall(r"[a-z0-9]+", title.lower())
+    words = re.findall(r"[a-z]+", title.lower().replace("’", "'"))
     out = set()
     for w in words:
+        w = SYNONYMS.get(w, w)
         if len(w) < 4 or w in STOPWORDS:
             continue
         for suffix in ("ing", "es", "s"):
             if w.endswith(suffix) and len(w) - len(suffix) >= 4:
                 w = w[: -len(suffix)]
                 break
-        out.add(w)
+        out.add(SYNONYMS.get(w, w))
     return out
 
 
 def same_story(a: set[str], b: set[str]) -> bool:
     """Different headlines about the same event share most of their key words."""
     shared = len(a & b)
-    return shared >= 3 and shared / max(1, min(len(a), len(b))) >= 0.5
+    return shared >= 3 and shared / max(1, min(len(a), len(b))) >= 0.4
 
 
 TOPIC_KEYWORDS["science"] = (TOPIC_KEYWORDS["science"] + TOPIC_KEYWORDS["technology"]
@@ -123,6 +137,15 @@ def _word_re(words: list[str]) -> re.Pattern[str]:
 
 _TOPIC_RE = {topic: _word_re(TOPIC_KEYWORDS[topic]) for topic in TOPIC_ORDER}
 _COUNTRY_RE = {c: _word_re(words) for c, words in COUNTRY_MARKERS.items()}
+FOREIGN_PLACES = _word_re([
+    "ukraine", "ukrainian", "kyiv", "russia", "russian", "moscow", "kremlin", "serbia", "serbian", "gaza", "israel",
+    "israeli", "palestinian", "iran", "iranian", "tehran", "syria", "yemen", "houthi", "lebanon", "iraq", "saudi",
+    "china", "chinese", "beijing", "taiwan", "japan", "japanese", "korea", "korean", "pakistan", "bangladesh",
+    "sri lanka", "afghanistan", "myanmar", "thailand", "vietnam", "indonesia", "philippines", "malaysia",
+    "uk", "britain", "british", "london", "england", "scotland", "france", "french", "paris", "germany", "german",
+    "italy", "italian", "spain", "spanish", "europe", "european", "eu", "nato", "africa", "african", "nigeria",
+    "sudan", "kenya", "egypt", "brazil", "mexico", "canada", "venezuela", "argentina", "jersey", "zealand",
+])
 REGION_TO_COUNTRY = {"australia": "australia", "nepal": "nepal", "united states": "united_states", "world": "world"}
 
 
@@ -132,6 +155,12 @@ def _text(a: Article) -> str:
 
 def classify_country(a: Article, country_keys: list[str]) -> str:
     country = REGION_TO_COUNTRY.get((a.region_hint or "world").lower(), "world")
+    title = f" {a.title} "
+    if country != "world" and country in _COUNTRY_RE and not _COUNTRY_RE[country].search(title):
+        # A national outlet's foreign-news story ("Kyiv car bomb...") belongs in World,
+        # unless it is about another focus country.
+        if FOREIGN_PLACES.search(title) or any(_COUNTRY_RE[c].search(title) for c in _COUNTRY_RE if c != country):
+            country = "world"
     if country == "world":
         # A world feed's story that is clearly about one of the focus countries goes there.
         for c in ("nepal", "australia", "united_states"):
@@ -141,12 +170,20 @@ def classify_country(a: Article, country_keys: list[str]) -> str:
 
 
 def classify_topic(a: Article, topic_keys: list[str]) -> str:
-    if a.topic_hint in topic_keys:
-        if a.topic_hint != "politics" or not _TOPIC_RE["sports"].search(a.title):
-            return a.topic_hint
+    """The topic whose keywords appear most often in the headline; the feed's
+    topic counts as one extra match. Ties: sports > science > economy > politics."""
+    title = f" {a.title} "
+    best, best_count = "", 0
     for topic in TOPIC_ORDER:
-        if topic in topic_keys and _TOPIC_RE[topic].search(f" {a.title} "):
-            return topic
+        if topic not in topic_keys:
+            continue
+        count = len(_TOPIC_RE[topic].findall(title)) + (1 if a.topic_hint == topic else 0)
+        if count > best_count:
+            best, best_count = topic, count
+    if best:
+        return best
+    if a.topic_hint in topic_keys:
+        return a.topic_hint
     return "society" if "society" in topic_keys else topic_keys[0]
 
 

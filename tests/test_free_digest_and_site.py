@@ -131,3 +131,26 @@ def test_og_image():
     from src.article_fetcher import find_og_image
     head = '<head><meta property="og:image" content="/img/hero.jpg"></head>'
     assert find_og_image(head, "https://news.example.com/story") == "https://news.example.com/img/hero.jpg"
+
+
+def test_national_outlets_foreign_news_goes_to_world(settings):
+    def c(*a, **k):
+        return classify_section(art(*a, **k), settings)
+    assert c("Kyiv car bomb kills general, 25 people dead", region="Nepal") == "world_politics"
+    assert c("Around 700 injured, others killed in Serbian defence facility blast", region="Nepal").startswith("world_")
+    assert c("Nepal defeat Jersey by three wickets", region="Nepal") == "nepal_sports"
+    assert c("Election Commission for May local polls, says March deadline not feasible", region="Nepal") == "nepal_politics"
+    assert c("Trump, Putin and Zelenskyy agree to Ukraine holiday ceasefire", hint="economy", region="United States") \
+        == "united_states_politics"
+
+
+def test_opinion_columns_skipped():
+    assert is_soft(art("The RBA was once required to ensure jobs for all – what happened? | Owen Bennett"))
+
+
+def test_serbian_blast_variants_merge():
+    from src.free_digest import keywords, same_story
+    a = keywords("Seven dead and 1,300 injured after huge blasts at Serbian explosives factory")
+    assert same_story(a, keywords("Hundreds injured as Serbian arms factory rocked by explosions"))
+    assert same_story(a, keywords("Around 700 injured, others killed in Serbian defence facility blast"))
+    assert not same_story(keywords("Senate passes funding bill"), keywords("Serbian factory blast injures hundreds"))
