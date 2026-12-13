@@ -3,13 +3,14 @@ name: Daily News Briefing
 on:
   schedule:
     # GitHub cron is UTC only. Two slots cover Sydney daylight saving:
-    #   19:07 UTC = 06:07 AEDT (summer, UTC+11)
-    #   20:07 UTC = 06:07 AEST (winter, UTC+10)
-    # The schedule guard step lets only the slot that is 06:07 in Sydney run.
-    # GitHub often starts scheduled jobs late (up to an hour at busy times), so
-    # starting just after 6 AM gives the page the best chance to be up by 7.
-    - cron: "7 19 * * *"
-    - cron: "7 20 * * *"
+    #   18:37 UTC = 05:37 AEDT (summer, UTC+11)
+    #   19:37 UTC = 05:37 AEST (winter, UTC+10)
+    # The schedule guard step lets only the slot that is 05:37 in Sydney run.
+    # GitHub usually starts scheduled jobs late (over an hour has been seen),
+    # so the cron is set well before 7 AM. The news window still ends when the
+    # job actually runs.
+    - cron: "37 18 * * *"
+    - cron: "37 19 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -48,7 +49,7 @@ jobs:
     timeout-minutes: 60
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -132,6 +133,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         if: steps.run.outcome == 'success' && inputs.dry_run != true
+        continue-on-error: true   # GitHub Pages deploys occasionally fail transiently; retried below
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Notify on failure (email, only if configured)
