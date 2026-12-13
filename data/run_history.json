@@ -230,6 +230,16 @@
       "status": "published",
       "duration_s": 133,
       "finished": "2026-12-13T20:21:38.535090+00:00"
+    },
+    {
+      "started": "2026-12-13T20:46:32.793439+00:00",
+      "trigger": "workflow_dispatch",
+      "github_run_id": "49161681782",
+      "dry_run": false,
+      "local_date": "2026-12-14",
+      "edition": 3,
+      "status": "skipped_already_sent",
+      "finished": "2026-12-13T20:46:32.811250+00:00"
     }
   ]
 }
