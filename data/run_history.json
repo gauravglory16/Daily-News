@@ -203,6 +203,33 @@
       "status": "published",
       "duration_s": 154,
       "finished": "2026-12-13T06:28:33.572738+00:00"
+    },
+    {
+      "started": "2026-12-13T20:19:25.979538+00:00",
+      "trigger": "schedule",
+      "github_run_id": "49158793159",
+      "dry_run": false,
+      "local_date": "2026-12-14",
+      "edition": 2,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 403,
+        "sources_ok": 50,
+        "sources_failed": 1,
+        "failed": {
+          "GDELT: sourcecountry:AS sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AAS+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=HybridRe"
+        }
+      },
+      "candidates": 363,
+      "stories": 43,
+      "html_bytes": 103580,
+      "output": "newsletter-2026-12-14.html",
+      "page": "2026-12-14/index.html",
+      "status": "published",
+      "duration_s": 133,
+      "finished": "2026-12-13T20:21:38.535090+00:00"
     }
   ]
 }

@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-14",
+      "label": "Monday, 14 December 2026",
+      "edition": 2,
+      "stories": 43,
+      "mode": "free",
+      "highlights": [
+        "Serbia begins three days of mourning after deadly blast at explosives factory",
+        "Kane is crowned BBC's Sports Personality of the Year",
+        "Judge blocks Trump’s attempt to redesign historic public golf course"
+      ]
+    },
+    {
       "date": "2026-12-13",
       "label": "Sunday, 13 December 2026",
       "edition": 1,
