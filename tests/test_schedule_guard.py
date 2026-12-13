@@ -45,3 +45,21 @@ def test_exactly_one_slot_runs_every_day_of_year():
 
 def test_intended_fire_time_previous_day():
     assert intended_fire_time("30 20 * * *", utc(2026, 7, 2, 1, 0)) == utc(2026, 7, 1, 20, 30)
+
+
+def test_workflow_crons_match_configured_local_time():
+    """Exactly one of the workflow's two crons must run each day at the configured local time."""
+    import re
+    from datetime import timedelta
+    from pathlib import Path
+
+    from src.config import load_settings
+
+    root = Path(__file__).resolve().parent.parent
+    crons = re.findall(r'cron:\s*"([^"]+)"', (root / ".github/workflows/daily_news.yml").read_text())
+    target = load_settings().get("schedule.run_local_time")
+    assert len(crons) == 2
+    day = utc(2026, 1, 1, 22, 0)
+    for _ in range(366):
+        assert sum(should_run(c, day, TZ, target)[0] for c in crons) == 1, day
+        day += timedelta(days=1)

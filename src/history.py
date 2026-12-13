@@ -158,8 +158,11 @@ class RunHistory:
         self.data: dict[str, Any] = load_json(path, {"runs": []})
         self.data.setdefault("runs", [])
 
-    def already_sent(self, local_date: str) -> bool:
-        return any(r.get("local_date") == local_date and r.get("status") in DELIVERED_STATUSES and not r.get("sample")
+    def already_sent(self, local_date: str, scheduled_only: bool = False) -> bool:
+        """True if that date's edition exists. With scheduled_only, only an edition made by the
+        daily schedule counts, so a manual test run late at night never blocks the morning edition."""
+        return any(r.get("local_date") == local_date and r.get("status") in DELIVERED_STATUSES
+                   and not r.get("sample") and (not scheduled_only or r.get("trigger") == "schedule")
                    for r in self.data["runs"])
 
     def next_edition(self) -> int:

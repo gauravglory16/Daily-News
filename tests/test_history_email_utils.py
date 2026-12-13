@@ -86,3 +86,12 @@ def test_missing_secrets_reported(settings):
     s = Secrets(None, None, None, None, [], [])
     assert "ANTHROPIC_API_KEY" in s.missing_for_run(send_email=True)
     assert "RECIPIENT_EMAIL" in s.missing_for_email()
+
+
+def test_manual_run_does_not_block_scheduled_edition(tmp_path):
+    h = RunHistory(tmp_path / "runs.json")
+    h.record({"local_date": "2026-12-13", "status": "published", "edition": 1, "trigger": "workflow_dispatch"})
+    assert h.already_sent("2026-12-13")                          # a second manual run is skipped
+    assert not h.already_sent("2026-12-13", scheduled_only=True)  # but the morning schedule still runs
+    h.record({"local_date": "2026-12-13", "status": "published", "edition": 1, "trigger": "schedule"})
+    assert h.already_sent("2026-12-13", scheduled_only=True)

@@ -139,14 +139,14 @@ Secrets are never printed: GitHub masks them, and the app also redacts them from
 ## 3. Schedule and daylight saving time
 
 GitHub's cron runs in UTC only, and Sydney/Melbourne switch between AEST (UTC+10) and AEDT (UTC+11).
-The workflow therefore has **two** daily triggers, at 19:30 and 20:30 UTC. A guard step
+The workflow therefore has **two** daily triggers, at 19:07 and 20:07 UTC. A guard step
 (`src/schedule_guard.py`) converts the trigger time to `Australia/Sydney` for that day and lets only the one
-that equals **06:30 local** proceed. The pipeline starts at 06:30 and the new page is
-usually online a few minutes later (comfortably before 7:00 AM in free mode). This works on DST changeover days too, and is covered by tests that check every day of the year.
+that equals **06:07 local** proceed. The build takes about 3 minutes, but GitHub often starts scheduled
+jobs late (sometimes up to an hour), which is why it is scheduled just after 6 AM. This works on DST changeover days too, and is covered by tests that check every day of the year.
 
 To change the time, edit `schedule.run_local_time` in `config/settings.yaml` **and** both cron lines (they must
-be the same local time in AEDT and AEST respectively). Note that GitHub may start scheduled jobs late during
-busy periods (often 5-30 minutes); the guard uses the intended time, so a late start still runs. A safety
+be the same local time in AEDT and AEST respectively). The guard uses the intended time, so a late start still runs. Manual runs never block the scheduled
+morning edition: if you run it manually late at night, the 6 AM run still rebuilds that date with fresh news. A safety
 check also prevents a second edition on the same day (tick **force** to redo it).
 
 GitHub disables scheduled workflows in repositories with no activity for 60 days. The daily history commit

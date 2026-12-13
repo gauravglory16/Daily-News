@@ -131,7 +131,8 @@ def run_pipeline(settings: Settings, secrets: Secrets, args: argparse.Namespace,
         return 0
 
     # ---------- Duplicate protection
-    if history.already_sent(local_date) and not args.force:
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    if history.already_sent(local_date, scheduled_only=scheduled) and not args.force:
         log.info("Edition for %s was already published - nothing to do (use --force / FORCE_SEND to redo)", local_date)
         run["status"] = "skipped_already_sent"
         return 0

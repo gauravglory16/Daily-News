@@ -302,4 +302,4 @@ email:
 # ---------------------------------------------------------------------------
 schedule:
   timezone: "Australia/Sydney"
-  run_local_time: "06:30"            # pipeline starts here; the new page is up around 7:00 AM
+  run_local_time: "06:07"            # pipeline starts here; the new page is up around 7:00 AM

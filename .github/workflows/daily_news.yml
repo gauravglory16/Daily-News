@@ -3,12 +3,13 @@ name: Daily News Briefing
 on:
   schedule:
     # GitHub cron is UTC only. Two slots cover Sydney daylight saving:
-    #   19:30 UTC = 06:30 AEDT (summer, UTC+11)
-    #   20:30 UTC = 06:30 AEST (winter, UTC+10)
-    # The schedule guard step lets only the slot that is 06:30 in Sydney run,
-    # so the new page is online around 7:00 AM all year.
-    - cron: "30 19 * * *"
-    - cron: "30 20 * * *"
+    #   19:07 UTC = 06:07 AEDT (summer, UTC+11)
+    #   20:07 UTC = 06:07 AEST (winter, UTC+10)
+    # The schedule guard step lets only the slot that is 06:07 in Sydney run.
+    # GitHub often starts scheduled jobs late (up to an hour at busy times), so
+    # starting just after 6 AM gives the page the best chance to be up by 7.
+    - cron: "7 19 * * *"
+    - cron: "7 20 * * *"
   workflow_dispatch:
     inputs:
       force:
