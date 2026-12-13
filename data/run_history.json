@@ -174,6 +174,35 @@
       "edition": 2,
       "status": "skipped_already_sent",
       "finished": "2026-12-12T20:41:17.846313+00:00"
+    },
+    {
+      "started": "2026-12-13T06:25:59.895699+00:00",
+      "trigger": "workflow_dispatch",
+      "github_run_id": "49076575651",
+      "dry_run": false,
+      "local_date": "2026-12-13",
+      "edition": 1,
+      "redo": true,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 388,
+        "sources_ok": 49,
+        "sources_failed": 2,
+        "failed": {
+          "GDELT: sourcecountry:AS sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AAS+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=HybridRe",
+          "GDELT: (domain:reuters.com OR domain:apnews.com)": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28domain%3Areuters.com+OR+domain%3Aapnews.com%29&mode=ArtList&format=json&maxrecords=75&timespan=24h&sor"
+        }
+      },
+      "candidates": 367,
+      "stories": 47,
+      "html_bytes": 110982,
+      "output": "newsletter-2026-12-13.html",
+      "page": "2026-12-13/index.html",
+      "status": "published",
+      "duration_s": 154,
+      "finished": "2026-12-13T06:28:33.572738+00:00"
     }
   ]
 }
