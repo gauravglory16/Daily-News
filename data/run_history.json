@@ -240,6 +240,33 @@
       "edition": 3,
       "status": "skipped_already_sent",
       "finished": "2026-12-13T20:46:32.811250+00:00"
+    },
+    {
+      "started": "2026-12-14T19:55:51.068492+00:00",
+      "trigger": "schedule",
+      "github_run_id": "49378450677",
+      "dry_run": false,
+      "local_date": "2026-12-15",
+      "edition": 3,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 548,
+        "sources_ok": 50,
+        "sources_failed": 1,
+        "failed": {
+          "GDELT: (Nepal OR Kathmandu) sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28Nepal+OR+Kathmandu%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=Hy"
+        }
+      },
+      "candidates": 512,
+      "stories": 48,
+      "html_bytes": 115478,
+      "output": "newsletter-2026-12-15.html",
+      "page": "2026-12-15/index.html",
+      "status": "published",
+      "duration_s": 155,
+      "finished": "2026-12-14T19:58:25.661576+00:00"
     }
   ]
 }

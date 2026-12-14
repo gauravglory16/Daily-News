@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-15",
+      "label": "Tuesday, 15 December 2026",
+      "edition": 3,
+      "stories": 48,
+      "mode": "free",
+      "highlights": [
+        "Earthquake in Northwest China Kills at Least 62",
+        "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+        "U.K. Leader Blames Russia for Cyber Attack on Energy Sector"
+      ]
+    },
+    {
       "date": "2026-12-14",
       "label": "Monday, 14 December 2026",
       "edition": 2,
