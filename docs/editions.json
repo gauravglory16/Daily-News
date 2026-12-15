@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-16",
+      "label": "Wednesday, 16 December 2026",
+      "edition": 4,
+      "stories": 49,
+      "mode": "free",
+      "highlights": [
+        "Russia and Ukraine begin largest prisoner exchange of the war",
+        "President summons House of Representatives session for December 23",
+        "Western leaders confront Putin over Ukraine at Trump’s G20 summit"
+      ]
+    },
+    {
       "date": "2026-12-15",
       "label": "Tuesday, 15 December 2026",
       "edition": 3,
