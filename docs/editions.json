@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-17",
+      "label": "Thursday, 17 December 2026",
+      "edition": 5,
+      "stories": 47,
+      "mode": "free",
+      "highlights": [
+        "Two UN peacekeepers killed by Israeli artillery in southern Syria, Guterres says",
+        "US immigration agent charged over death of Alex Pretti still being sought",
+        "Nvidia CEO Jensen Huang 'acknowledged more affairs with foreigners'"
+      ]
+    },
+    {
       "date": "2026-12-16",
       "label": "Wednesday, 16 December 2026",
       "edition": 4,

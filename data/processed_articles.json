@@ -1495,6 +1495,382 @@
       "edition": 4,
       "local_date": "2026-12-16",
       "sent_at": "2026-12-15T20:01:13.356046+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/militants-kill-civilians-in-pakistan-military-says/107509552",
+      "title": "Militants launch deadly attack in Pakistan days after killing an Australian",
+      "story_id": "S01",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2026/dec/17/anthony-albaneses-popularity-has-steadily-declined-over-the-past-year-can-labor-turn-things-around-in-2027",
+      "title": "Anthony Albanese’s popularity has steadily declined over the past year. Can Labor turn things around in 2027?",
+      "story_id": "S02",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/vic-election-major-party-marginal-seat-casey-briggs-analysis/107502632",
+      "title": "We have to change how we think about elections in Australia",
+      "story_id": "S03",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theage.com.au/business/companies/calls-to-force-health-funds-to-support-ailing-private-hospitals-20261217-p61mki.html",
+      "title": "Calls to force health funds to support ailing private hospitals",
+      "story_id": "S04",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theage.com.au/business/markets/asx-hit-by-cybercrime-and-recession-fears-big-four-banks-retailers-slump-20261216-p61mra.html",
+      "title": "ASX hit by cybercrime and recession fears; big four banks, retailers slump",
+      "story_id": "S05",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/domestic-gas-fear-amid-santos-takeover-speculation/107498218",
+      "title": "US, Saudi interests circling major Australian gas producer sparks concern",
+      "story_id": "S06",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/business/2026/dec/17/game-console-prices-rise-20-percent-abs-australia",
+      "title": "Cost of giving: games and console prices rise by 20% in past year, ABS finds",
+      "story_id": "S07",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/jensen-huang-multiple-affairs-nvidia/107509628",
+      "title": "Nvidia CEO Jensen Huang 'acknowledged more affairs with foreigners'",
+      "story_id": "S08",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update",
+      "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+      "story_id": "S09",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/sport/2026/dec/16/young-australian-paceman-mahli-beardman-bought-for-750000-in-ipl-auction",
+      "title": "Young Australian paceman Mahli Beardman bought for $750,000 in IPL auction",
+      "story_id": "S10",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/adelaide-oval-beer-politics-spill-into-golf-course/107507162",
+      "title": "Adelaide Oval beer backlash spills into golf course controversy",
+      "story_id": "S11",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/money/2026/12/16/government-scraps-vat-on-monthly-household-electricity-consumption-up-to-150-units",
+      "title": "Government scraps VAT on monthly household electricity consumption up to 150 units",
+      "story_id": "S12",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/politics/2026/12/16/two-koshi-ministers-announce-resignations-amid-move-to-oust-chief-minister-as-uml-parliamentary-party-leader",
+      "title": "Two Koshi ministers announce resignations amid move to oust chief minister as UML parliamentary party leader",
+      "story_id": "S13",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/visual-stories/2026/12/16/revisiting-the-sites-of-the-26-11-mumbai-terrorist-attacks",
+      "title": "Revisiting the sites of the 26/11 Mumbai terrorist attacks",
+      "story_id": "S14",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/revenue-collection-exceeds-monthly-target-in-mangsir-reaches-94-4-of-5-month-target.html",
+      "title": "Revenue collection exceeds monthly target in Mangsir, reaches 94.4% of 5-month target",
+      "story_id": "S15",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/gunfire-outside-ekta-kapoors-office-raises-security-concerns-in-bollywood.html",
+      "title": "Gunfire outside Ekta Kapoor’s office raises security concerns in Bollywood",
+      "story_id": "S16",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/16/nepal-to-deport-76-chinese-and-japanese-nationals-arrested-in-kavre",
+      "title": "Nepal to deport 76 Chinese and Japanese nationals arrested in Kavre",
+      "story_id": "S17",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/16/more-water-greater-risks-climate-change-threatens-nepal-s-water-security",
+      "title": "More water, greater risks: Climate change threatens Nepal’s water security",
+      "story_id": "S18",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/ai-faster-than-regulators.html",
+      "title": "AI is advancing faster than its regulators can keep up",
+      "story_id": "S19",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/sports/2026/12/16/barcelona-team-bus-attacked-before-match-against-zaragoza",
+      "title": "Barcelona team bus attacked before match against Zaragoza",
+      "story_id": "S20",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/16/supreme-court-hear-trumps-bid-toss-83m-judgment-e-jean-carroll-case",
+      "title": "Supreme Court to hear bid to toss $83M judgment against Trump in E. Jean Carroll case",
+      "story_id": "S21",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/16/house-democrats-unveil-an-ai-bill-rights",
+      "title": "House Democrats unveil an ‘AI Bill of Rights’",
+      "story_id": "S22",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-17/putin-loomed-large-over-g20-despite-europe-s-outrage/107507738",
+      "title": "Trump's embrace of Russia at G20 was not welcomed by Europe",
+      "story_id": "S23",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://npr.org/2026/12/15/nx-s1-6068123/tired-of-bailouts-and-tariff-losses-farmers-want-a-farm-bill-that-delivers-long-term-stability",
+      "title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability",
+      "story_id": "S24",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/16/familys-stock-trades-are-complicating-populists-path-presidency",
+      "title": "A family’s stock trades are complicating a populist’s path to the presidency",
+      "story_id": "S25",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/16/us/politics/mike-johnson-speakership.html",
+      "title": "Mike Johnson’s Tumultuous Run as House Speaker Concludes",
+      "story_id": "S26",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/15/us/federal-agents-ice-prosecutions.html",
+      "title": "State Prosecutions of Federal Agents Face Legal and Practical Hurdles",
+      "story_id": "S27",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/7113f4f7-7e41-493f-be6a-20a53878bc6b?syn-25a6b1a6=1",
+      "title": "Howard Lutnick: Trump’s hard-charging dealmaker in the hot seat over Nvidia",
+      "story_id": "S28",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
+      "title": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+      "story_id": "S29",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/sport/football/articles/cm0ev00gwz47o",
+      "title": "Fifa to revamp Peace Prize after Trump controversy",
+      "story_id": "S30",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/15/us/politics/justice-dept-ethics-inquiry-golf.html",
+      "title": "Justice Dept. Opposes Ethics Inquiry in East Potomac Golf Course Case",
+      "story_id": "S31",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/ckj05l606jggo",
+      "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
+      "story_id": "S32",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c6j9mkke711no",
+      "title": "Two UN peacekeepers killed by Israeli artillery in southern Syria, Guterres says",
+      "story_id": "S33",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/uk-news/2026/dec/16/terrorist-plot-behead-soldier-attack-royal-family-sentence",
+      "title": "Terrorist who plotted to behead soldier and attack royals jailed for 20 years",
+      "story_id": "S34",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/16/world/americas/brazil-supreme-court-online-disinformation.html",
+      "title": "Brazil’s Top Court, Shaken by Scandal, Ends Its War on ‘Fake News’",
+      "story_id": "S35",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/4cd7dc53-ae26-4334-bc1f-3c11f7c075c6?syn-25a6b1a6=1",
+      "title": "Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade",
+      "story_id": "S36",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/ck782pyp35jeo",
+      "title": "Two arrested in fraud investigation at Evri",
+      "story_id": "S37",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c91436106dleo",
+      "title": "Travelodge criticised for ending bookings for rough sleepers",
+      "story_id": "S38",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c8wy599yl94no",
+      "title": "US immigration agent charged over death of Alex Pretti still being sought",
+      "story_id": "S39",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/media/2026/dec/16/bbc-calculates-better-off-new-funding-plans-licence-fee",
+      "title": "BBC scrambles to work out if it will be better off with new £150 universal licence fee",
+      "story_id": "S40",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c9rkgy38xz4ko",
+      "title": "Ex-Goldman Sachs banker jailed for 10 years in US for bribing Ghanaian officials",
+      "story_id": "S41",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cm742kd8j9qyo",
+      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "story_id": "S42",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/environment/2026/dec/16/mp-deeply-disturbed-uk-no-plan-for-food-supply-disruptions",
+      "title": "MPs ‘deeply disturbed’ UK’s has no plan for food supply disruptions",
+      "story_id": "S43",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/technology/2026/dec/16/cyber-attacks-uk-bank-accounts-andy-burnham-warning",
+      "title": "British PM Andy Burnham warns cyber-attacks could cut off access to bank accounts",
+      "story_id": "S44",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/sport/2026/dec/16/england-sonny-baker-signed-delhi-capitals-ipl-auction-cricket",
+      "title": "Fast-rising Sonny Baker becomes IPL’s most expensive England player",
+      "story_id": "S45",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/sport/2026/dec/16/golf-rory-mcilroy-design-2031-ryder-cup-course-camiral",
+      "title": "‘Create real drama’: Rory McIlroy to help design 2031 Ryder Cup course at Camiral",
+      "story_id": "S46",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/football/2026/dec/16/tnt-sports-premier-league-prem-rugby-champions-league-paramount",
+      "title": "TNT keeps Premier League and Prem Rugby in UK but Champions League nears Paramount+ switch",
+      "story_id": "S47",
+      "edition": 5,
+      "local_date": "2026-12-17",
+      "sent_at": "2026-12-16T19:20:01.780250+00:00"
     }
   ]
 }
