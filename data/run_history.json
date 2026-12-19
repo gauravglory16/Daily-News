@@ -376,6 +376,34 @@
       "status": "published",
       "duration_s": 144,
       "finished": "2026-12-18T19:24:59.746481+00:00"
+    },
+    {
+      "started": "2026-12-19T19:15:06.474601+00:00",
+      "trigger": "schedule",
+      "github_run_id": "50528479097",
+      "dry_run": false,
+      "local_date": "2026-12-20",
+      "edition": 8,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 403,
+        "sources_ok": 49,
+        "sources_failed": 2,
+        "failed": {
+          "GDELT: (Nepal OR Kathmandu) sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28Nepal+OR+Kathmandu%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=Hy",
+          "GDELT: (domain:reuters.com OR domain:apnews.com)": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28domain%3Areuters.com+OR+domain%3Aapnews.com%29&mode=ArtList&format=json&maxrecords=75&timespan=24h&sor"
+        }
+      },
+      "candidates": 371,
+      "stories": 38,
+      "html_bytes": 92609,
+      "output": "newsletter-2026-12-20.html",
+      "page": "2026-12-20/index.html",
+      "status": "published",
+      "duration_s": 124,
+      "finished": "2026-12-19T19:17:10.066218+00:00"
     }
   ]
 }
