@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-21",
+      "label": "Monday, 21 December 2026",
+      "edition": 9,
+      "stories": 45,
+      "mode": "free",
+      "highlights": [
+        "Israel’s Eisenkot condemns violence at anti-government protests",
+        "Hezbollah Supporters Protest Lebanese Government in Beirut",
+        "Congress Approves Landmark College Sports Bill, Sending It to Trump"
+      ]
+    },
+    {
       "date": "2026-12-20",
       "label": "Sunday, 20 December 2026",
       "edition": 8,
