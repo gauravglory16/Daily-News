@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-23",
+      "label": "Wednesday, 23 December 2026",
+      "edition": 11,
+      "stories": 47,
+      "mode": "free",
+      "highlights": [
+        "Eisenkot to Meet Trump Just 12 Days After Becoming Israeli Prime Minister",
+        "Democrats vow to block Trump administration’s cut-price sale of Red Cross HQ",
+        "US passes bill to ban prediction market bets on death and war"
+      ]
+    },
+    {
       "date": "2026-12-22",
       "label": "Tuesday, 22 December 2026",
       "edition": 10,
