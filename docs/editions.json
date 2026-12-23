@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-24",
+      "label": "Thursday, 24 December 2026",
+      "edition": 12,
+      "stories": 47,
+      "mode": "free",
+      "highlights": [
+        "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+        "Russia Attacks Ukraine Ahead of Christmas Truce",
+        "Former Australia tennis prodigy Akira Santillan handed record seven-year doping ban"
+      ]
+    },
+    {
       "date": "2026-12-23",
       "label": "Wednesday, 23 December 2026",
       "edition": 11,
