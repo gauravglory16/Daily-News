@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-25",
+      "label": "Friday, 25 December 2026",
+      "edition": 13,
+      "stories": 47,
+      "mode": "free",
+      "highlights": [
+        "Hours into holiday ceasefire, Ukraine and Russia allege violations",
+        "Suicide Bombing Kills at Least 21 at Funeral in Pakistan",
+        "Dutch court bans sale of Meta smart glasses over personal privacy concerns"
+      ]
+    },
+    {
       "date": "2026-12-24",
       "label": "Thursday, 24 December 2026",
       "edition": 12,

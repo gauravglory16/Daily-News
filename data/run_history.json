@@ -518,6 +518,35 @@
       "status": "published",
       "duration_s": 151,
       "finished": "2026-12-23T19:30:05.642702+00:00"
+    },
+    {
+      "started": "2026-12-24T19:22:16.444715+00:00",
+      "trigger": "schedule",
+      "github_run_id": "51651987224",
+      "dry_run": false,
+      "local_date": "2026-12-25",
+      "edition": 13,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 442,
+        "sources_ok": 48,
+        "sources_failed": 3,
+        "failed": {
+          "GDELT: sourcecountry:AS sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AAS+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=HybridRe",
+          "GDELT: (Nepal OR Kathmandu) sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28Nepal+OR+Kathmandu%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=Hy",
+          "GDELT: (domain:reuters.com OR domain:apnews.com)": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28domain%3Areuters.com+OR+domain%3Aapnews.com%29&mode=ArtList&format=json&maxrecords=75&timespan=24h&sor"
+        }
+      },
+      "candidates": 402,
+      "stories": 47,
+      "html_bytes": 114625,
+      "output": "newsletter-2026-12-25.html",
+      "page": "2026-12-25/index.html",
+      "status": "published",
+      "duration_s": 176,
+      "finished": "2026-12-24T19:25:12.414534+00:00"
     }
   ]
 }
