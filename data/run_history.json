@@ -576,6 +576,34 @@
       "status": "published",
       "duration_s": 153,
       "finished": "2026-12-25T19:23:22.986662+00:00"
+    },
+    {
+      "started": "2026-12-26T19:15:21.104136+00:00",
+      "trigger": "schedule",
+      "github_run_id": "51995520880",
+      "dry_run": false,
+      "local_date": "2026-12-27",
+      "edition": 15,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 317,
+        "sources_ok": 49,
+        "sources_failed": 2,
+        "failed": {
+          "Nature - News": "503 Server Error: Backend is unhealthy for url: https://www.nature.com/nature.rss",
+          "GDELT: (domain:reuters.com OR domain:apnews.com)": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28domain%3Areuters.com+OR+domain%3Aapnews.com%29&mode=ArtList&format=json&maxrecords=75&timespan=24h&sor"
+        }
+      },
+      "candidates": 293,
+      "stories": 42,
+      "html_bytes": 99504,
+      "output": "newsletter-2026-12-27.html",
+      "page": "2026-12-27/index.html",
+      "status": "published",
+      "duration_s": 137,
+      "finished": "2026-12-26T19:17:38.349979+00:00"
     }
   ]
 }

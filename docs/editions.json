@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-27",
+      "label": "Sunday, 27 December 2026",
+      "edition": 15,
+      "stories": 42,
+      "mode": "free",
+      "highlights": [
+        "Boko Haram attack kills dozens of Chadian soldiers",
+        "Pakistan Shuts Down Al Jazeera’s Islamabad Bureau",
+        "At least 14 elderly people killed in retirement home fire in Brazil"
+      ]
+    },
+    {
       "date": "2026-12-26",
       "label": "Saturday, 26 December 2026",
       "edition": 14,
