@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-28",
+      "label": "Monday, 28 December 2026",
+      "edition": 16,
+      "stories": 45,
+      "mode": "free",
+      "highlights": [
+        "Funeral held for Hezbollah commander killed in Israeli strike",
+        "At Least 21 Killed in Crush Before French Rapper’s Concert in Cameroon",
+        "Four killed in Simrik Air helicopter crash in Dolakha"
+      ]
+    },
+    {
       "date": "2026-12-27",
       "label": "Sunday, 27 December 2026",
       "edition": 15,
