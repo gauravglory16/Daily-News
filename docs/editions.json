@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-30",
+      "label": "Wednesday, 30 December 2026",
+      "edition": 18,
+      "stories": 43,
+      "mode": "free",
+      "highlights": [
+        "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
+        "IndiGo to begin international operations from Navi Mumbai airport on Feb 15 ; shifts UAE flights from Mumbai",
+        "US isolated as UN security council members condemn attack on Cuba"
+      ]
+    },
+    {
       "date": "2026-12-29",
       "label": "Tuesday, 29 December 2026",
       "edition": 17,
