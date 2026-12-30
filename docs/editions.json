@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2026-12-31",
+      "label": "Thursday, 31 December 2026",
+      "edition": 19,
+      "stories": 43,
+      "mode": "free",
+      "highlights": [
+        "Google says hacker stole code of two Gemini AI models in data breach",
+        "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+        "Adoption rights campaigner who inspired Oscar - winner , Philomena Lee , dies"
+      ]
+    },
+    {
       "date": "2026-12-30",
       "label": "Wednesday, 30 December 2026",
       "edition": 18,
