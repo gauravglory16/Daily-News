@@ -6903,6 +6903,350 @@
       "edition": 19,
       "local_date": "2026-12-31",
       "sent_at": "2026-12-30T19:31:46.040871+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2027-01-01/the-2006-super-surprise-that-shocked-the-finance-minister/107507444",
+      "title": "The 2006 super 'surprise' that shocked the finance minister",
+      "story_id": "S01",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2027/jan/01/australian-military-were-authorised-to-shoot-down-hijacked-planes-at-2006-commonwealth-games-cabinet-papers-reveal",
+      "title": "Australian military were authorised to shoot down hijacked planes at 2006 Commonwealth Games, cabinet papers reveal",
+      "story_id": "S02",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2027/jan/01/john-howard-australia-timor-leste-security-mission",
+      "title": "Australia pushed to lead 2006 Timor-Leste military operation, cabinet papers show",
+      "story_id": "S03",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theage.com.au/business/consumer-affairs/three-day-window-fraudsters-breach-loan-provider-to-access-customers-credit-data-20261231-p61phb.html",
+      "title": "Fraudsters gain access to Australians’ credit data; CommSec hit in separate attack",
+      "story_id": "S04",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/australia-news/2026/dec/31/one-million-set-to-descend-on-sydney-harbour-for-new-years-eve-fireworks",
+      "title": "Huge crowds brave the rain for Sydney’s New Year celebrations",
+      "story_id": "S05",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2027-01-01/new-year-alternative-calendars-thailand-2570-ethiopia-2019/107548276",
+      "title": "Welcome to the year 2570! Or is it 2019?",
+      "story_id": "S06",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026",
+      "title": "Challenging states, datacentres and fossil fuel offenders: a year of climate court wins",
+      "story_id": "S07",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cm933gg8dwl2o",
+      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "story_id": "S08",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2027-01-01/tony-popovic-south-korea/107548838",
+      "title": "Popovic named coach of South Korean club after Socceroos exit",
+      "story_id": "S09",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2026-12-31/australia-coach-addresses-smith-retirement-speculation/106796836",
+      "title": "Aussie coach addresses Smith's retirement speculation",
+      "story_id": "S10",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/political-leadership-fast-track.html",
+      "title": "Political leadership responsible for delays in Fast Track construction: Minister Lamsal",
+      "story_id": "S11",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/government-unveils-17-point-plan.html",
+      "title": "Government unveils 17-point plan on disaster preparedness and recovery",
+      "story_id": "S12",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/international-relations-committee-endorses-report-on-intangible-cultural-heritage-bill.html",
+      "title": "International Relations Committee endorses report on Intangible Cultural Heritage Bill",
+      "story_id": "S13",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/politics/2026/12/31/madhav-nepal-ordered-to-post-rs10m-bail-in-land-swap-case",
+      "title": "Madhav Nepal ordered to post Rs10m bail in land-swap case",
+      "story_id": "S14",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/sports/2026/12/31/anfa-warns-clubs-against-fielding-unauthorised-foreign-players",
+      "title": "ANFA warns clubs against fielding unauthorised foreign players",
+      "story_id": "S15",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://english.onlinekhabar.com/durga-prasai-home-bhotekoshi-flood.html",
+      "title": "Durga Prasai seeks land from government to build 20 homes for Bhotekoshi flood victims",
+      "story_id": "S16",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://kathmandupost.com/national/2026/12/31/a-year-of-political-transformation-and-climate-tragedy",
+      "title": "A year of political transformation and climate tragedy",
+      "story_id": "S17",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/31/trump-signs-bill-banning-chinese-car-sales-until-least-2042",
+      "title": "Trump signs bill banning Chinese car sales until at least 2042",
+      "story_id": "S18",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/2026/12/31/trumps-allies-holding-new-years-eve-session-rush-presidents-projects",
+      "title": "Trump’s allies hold New Year’s Eve session to rush president’s projects",
+      "story_id": "S19",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://abc.net.au/news/2027-01-01/iran-ready-for-war-trump-strikes/107548990",
+      "title": "Iran 'ready for war' as Trump weighs fresh military action",
+      "story_id": "S20",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
+      "title": "Canada faces looming Trump tariff deadline",
+      "story_id": "S21",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/31/us/tariffs-airplanes-brazil-trump.html",
+      "title": "U.S. Airlines Ask Trump Not to Impose Tariffs on Brazilian Jets",
+      "story_id": "S22",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/politics/interactive/2026/12/31/24-black-lawmakers-power-unraveling-voting-rights-act",
+      "title": "24 Black lawmakers on the power — and unraveling — of the Voting Rights Act",
+      "story_id": "S23",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://npr.org/2026/12/31/nx-s1-6090545/morning-news-brief",
+      "title": "Morning news brief",
+      "story_id": "S24",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/31/us/california-fires-insurance-settlement.html",
+      "title": "California Fines State Farm $2.5 Million Over 2025 Wildfires",
+      "story_id": "S25",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cm2kkvd35dldo",
+      "title": "California's Rose Parade postponed for first time ever over relentless storm",
+      "story_id": "S26",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/sport/2026/dec/31/best-worst-us-sports-media-2026-year-in-review-awards",
+      "title": "The best, worst and weirdest of American sports in 2026",
+      "story_id": "S27",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/31/world/middleeast/netanyahu-prime-minister-apartment-eisenkot.html",
+      "title": "Netanyahu Refuses to Leave Israeli Prime Minister’s Home, Forcing Eisenkot to Stay at a Hotel",
+      "story_id": "S28",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
+      "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
+      "story_id": "S29",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/business/2026/dec/31/uk-rise-energy-bills-gas-electricity-price-cap",
+      "title": "Millions of households in Great Britain face ‘intolerable’ rise in energy bills",
+      "story_id": "S30",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://washingtonpost.com/world/2026/12/31/irans-foreign-minister-says-country-is-primed-more-war-2027",
+      "title": "Iran’s foreign minister says country is primed for more war in 2027",
+      "story_id": "S31",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+      "title": "Why has the US banned Chinese cars?",
+      "story_id": "S32",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://ft.com/content/10bbd699-4882-493e-ab41-cad1e4869f1c",
+      "title": "My top 10 investing ‘duhs’ of 2026",
+      "story_id": "S33",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cvj66889373do",
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "story_id": "S34",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/world/2026/dec/31/hungarian-police-arrest-man-roma-girl-shot-killed",
+      "title": "Hungarian police arrest man after nine-year-old Roma girl shot and killed",
+      "story_id": "S35",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://nytimes.com/2026/12/31/world/europe/turkey-bus-crash.html",
+      "title": "Tour Bus Crash in Turkey Kills at Least 23",
+      "story_id": "S36",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/c39ww88kpjpro",
+      "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+      "story_id": "S37",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cwlyy8dexke3o",
+      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "story_id": "S38",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/news/articles/cmx22y85enewo",
+      "title": "Wildcats breed in England for first time in a century",
+      "story_id": "S39",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
+      "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+      "story_id": "S40",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo",
+      "title": "Maguire penalty award at Arsenal was incorrect - panel",
+      "story_id": "S41",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://theguardian.com/sport/2026/dec/31/falcons-release-james-pearce-jr-zadarius-smith",
+      "title": "Falcons cut former first-round pick James Pearce Jr after reported fight left teammate injured",
+      "story_id": "S42",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
+    },
+    {
+      "canonical_url": "https://bbc.co.uk/sport/football/videos/cq999pnzr3r7o",
+      "title": "How Alisson and Nyoni inspired Liverpool's comeback win over Villa",
+      "story_id": "S43",
+      "edition": 20,
+      "local_date": "2027-01-01",
+      "sent_at": "2026-12-31T19:24:32.106881+00:00"
     }
   ]
 }

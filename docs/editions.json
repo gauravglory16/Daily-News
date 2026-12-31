@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2027-01-01",
+      "label": "Friday, 1 January 2027",
+      "edition": 20,
+      "stories": 43,
+      "mode": "free",
+      "highlights": [
+        "Trump signs bill banning Chinese car sales until at least 2042",
+        "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+        "Iran 'ready for war' as Trump weighs fresh military action"
+      ]
+    },
+    {
       "date": "2026-12-31",
       "label": "Thursday, 31 December 2026",
       "edition": 19,
