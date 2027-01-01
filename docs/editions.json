@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2027-01-02",
+      "label": "Saturday, 2 January 2027",
+      "edition": 21,
+      "stories": 44,
+      "mode": "free",
+      "highlights": [
+        "Israeli Strikes Kill 18 People in Gaza, Health Officials Say",
+        "Trump raises US auto tariffs on Canada in trade war escalation",
+        "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations"
+      ]
+    },
+    {
       "date": "2027-01-01",
       "label": "Friday, 1 January 2027",
       "edition": 20,

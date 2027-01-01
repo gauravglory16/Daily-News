@@ -744,6 +744,34 @@
       "status": "published",
       "duration_s": 176,
       "finished": "2026-12-31T19:24:32.112152+00:00"
+    },
+    {
+      "started": "2027-01-01T19:21:38.907662+00:00",
+      "trigger": "schedule",
+      "github_run_id": "53187091525",
+      "dry_run": false,
+      "local_date": "2027-01-02",
+      "edition": 21,
+      "mode": "free",
+      "publish_site": true,
+      "send_email": false,
+      "collection": {
+        "articles": 402,
+        "sources_ok": 49,
+        "sources_failed": 2,
+        "failed": {
+          "GDELT: sourcecountry:AS sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=sourcecountry%3AAS+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=HybridRe",
+          "GDELT: (Nepal OR Kathmandu) sourcelang:english": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28Nepal+OR+Kathmandu%29+sourcelang%3Aenglish&mode=ArtList&format=json&maxrecords=75&timespan=24h&sort=Hy"
+        }
+      },
+      "candidates": 362,
+      "stories": 44,
+      "html_bytes": 108170,
+      "output": "newsletter-2027-01-02.html",
+      "page": "2027-01-02/index.html",
+      "status": "published",
+      "duration_s": 157,
+      "finished": "2027-01-01T19:24:15.869484+00:00"
     }
   ]
 }
